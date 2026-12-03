@@ -2,7 +2,7 @@
 // like an app release: small fixes go into the current version, a new feature set gets the next number (3.5 → 3.6),
 // a big change starts a new major (3.x → 4.0)
 // FEKT has its own version line: it shares the FIT and FSI trackers' code but is a new app, so it starts at 1.0.0
-const APP_VER="1.0.0",APP_DATE="2026-12-03";
+const APP_VER="1.0.1",APP_DATE="2026-12-03";
 // every major version is named after a Brno landmark, the way macOS versions are named after places in California:
 // its x.0 opens with the name in big letters, and the updates after it (x.1, x.2 …) wear the same colours, quieter
 const CODENAMES={1:{n:"Mahen",why:["Named after Brno's Mahen Theatre, in 1882 the first theatre in Europe lit entirely by Edison's electric light, because version 1 is where the FEKT tracker switches on.","Pomenovaná podľa brnianskeho Mahenovho divadla, ktoré v roku 1882 ako prvé divadlo v Európe svietilo celé Edisonovým elektrickým svetlom, lebo verzia 1 je miesto, kde sa tracker pre FEKT zapína."]}};
@@ -12,6 +12,9 @@ const codeOf=e=>CODENAMES[parseInt(e.v,10)];
    v = version; major = a major update (glows in the list and opens with its codename); n / i / f = new / improved /
    fixed, each item [English, Slovak, Czech] */
 const CHANGELOG=[
+ {v:"1.0.1",d:"2026-12-03",t:["Right semester after a move", "Správny semester po presune", "Správný semestr po přesunu"],
+  f:[["Moving to another device with a transfer code or QR code could put your courses into year 1 winter when the new device hadn't picked your programme yet; they now keep their semester", "Pri presune na iné zariadenie kódom alebo QR kódom sa predmety mohli ocitnúť v zimnom semestri 1. ročníka, keď nové zariadenie ešte nemalo vybraný tvoj program; teraz si svoj semester ponechajú", "Při přesunu na jiné zařízení kódem nebo QR kódem se předměty mohly ocitnout v zimním semestru 1. ročníku, když nové zařízení ještě nemělo vybraný tvůj program; teď si svůj semestr ponechají"],
+     ["When Hulko starts without a connection, it now checks for a new version as soon as you come back to it online, not an hour later", "Keď sa Hulko spustí bez pripojenia, novú verziu teraz hľadá hneď, ako sa k nemu vrátiš online, a nie až o hodinu", "Když se Hulko spustí bez připojení, novou verzi teď hledá hned, jak se k němu vrátíš online, a ne až za hodinu"]]},
  {v:"1.0.0",d:"2026-12-03",major:1,t:["Hulko for FEKT","Hulko pre FEKT","Hulko pro FEKT"],
   n:[["Hulko comes to FEKT: the tracker FIT and FSI students use, now for all twelve FEKT bachelor's programmes. Points, course credits, exams and credits in one place, in English, Slovak and Czech","Hulko prichádza na FEKT: tracker, ktorý používajú študenti FIT a FSI, teraz pre všetkých dvanásť bakalárskych programov FEKT. Body, zápočty, skúšky a kredity na jednom mieste, po anglicky, slovensky a česky","Hulko přichází na FEKT: tracker, který používají studenti FIT a FSI, teď pro všech dvanáct bakalářských programů FEKT. Body, zápočty, zkoušky a kredity na jednom místě, anglicky, slovensky a česky"],
      ["Every programme from VUT's 2026/27 plans, with both specialisations of Audio Engineering and of Electrical Engineering (in English): pick yours when you first open Hulko, or later in Settings","Každý program podľa plánov VUT na 2026/27, aj s oboma špecializáciami Audio inžinierstva a Electrical Engineering (po anglicky): svoj si vyberieš pri prvom otvorení Hulka alebo neskôr v Nastaveniach","Každý program podle plánů VUT na 2026/27, i s oběma specializacemi Audio inženýrství a Electrical Engineering (anglicky): svůj si vybereš při prvním otevření Hulka nebo později v Nastavení"],

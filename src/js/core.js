@@ -62,7 +62,8 @@ const prog=()=>typeof S!=="undefined"&&S&&PROGS[S.prog]?S.prog:DEF_PROG,PG=()=>P
 const specsOf=(pg=prog())=>PROGS[pg].specs||{},hasSpecs=()=>Object.keys(specsOf()).length>0;
 const sem1=()=>PG().sem1,total=()=>PG().total;
 // a course's definition in the picked programme for the picked specialisation (or one every specialisation has)
-const courseDef=(c,sp)=>COURSES.find(d=>d.c===c&&d.pg===prog()&&(!d.sp||d.sp===sp));
+// pg: data from elsewhere (a transfer code, a backup) names its own programme, which may not be the one picked on this device
+const courseDef=(c,sp,pg=prog())=>COURSES.find(d=>d.c===c&&d.pg===pg&&(!d.sp||d.sp===sp));
 // every programme's catalogue: slot ("*W"/"*S" = any year) -> [code, English name, Czech name, credits, ends with,
 // T (PV) | E (optional), course id, specialisations ("" = all), PV group]
 const PCAT={};

@@ -7,7 +7,7 @@ colors:
   mark-deep-blue: "#00356c"
   signal-orange: "#e2700b"
   signal-orange-ink: "#b45309"
-  cool-ground: "#edf1f6"
+  cool-ground: "#f8fafd"
   card-white: "#ffffff"
   night-ink: "#0b1a2e"
   slate-muted: "#4a5c72"
@@ -146,7 +146,7 @@ components:
 
 **Creative North Star: "The Colour Code"**
 
-Every course wears its credits as a resistor's colour bands (IEC 60062): violet is 7, brown black is 10. Every FEKT student reads that code without thinking. The rest of the system stays quiet so the code can speak. A full-width FEKT-blue band carries the mark, the programme line and the tools. Below it sits a cool blue-grey ground with white sheets drawn in single 1px hairlines and 6px corners. Every fill is flat. One grotesque, Archivo, sets everything from the wordmark down to the smallest caption.
+Every course wears its credits as a resistor's colour bands (IEC 60062): violet is 7, brown black is 10. Every FEKT student reads that code without thinking. The rest of the system stays quiet so the code can speak. A full-width FEKT-blue band carries the mark, the programme line and the tools. Below it sits a near-white ground with a faint blue cast, and white sheets drawn in single 1px hairlines and 6px corners. Every fill is flat. One grotesque, Archivo, sets everything from the wordmark down to the smallest caption.
 
 Density is that of an operating tool for brief checks on a phone between lectures. Each course card has a fixed name plate: code with its resistor, name, status and credits, a points bar, and one line saying what is still needed. Colour is rationed by meaning. Blue is the faculty, orange is the next deadline, green is passed, red is failed, amber is at risk. The band colours stay on resistors.
 
@@ -176,7 +176,7 @@ A faculty blue and a cool neutral ground, with saturated colour reserved for the
 - **Resistor Body** and **Lead Wire**: the pale-blue metal-film body and its grey leads (body #6f93b8 and lead #5d6b7c in dark).
 
 ### Neutral
-- **Cool Ground** (cool-ground): the page background.
+- **Cool Ground** (cool-ground): the page background, a near-white with a faint blue cast (it was a blue-grey #edf1f6 until 1.1.1, which read as grey rather than light).
 - **Card White** (card-white): sheets, cards, plain buttons, chips.
 - **Night Ink** (night-ink): text, focus outlines, pass-mark ticks on bars, the frame of an open card (ink mixed 38% into the hairline).
 - **Slate Muted** (slate-muted): secondary text, group headings, meta lines.

@@ -2,12 +2,12 @@
 @font-face{font-family:"Archivo";font-style:normal;font-weight:300 900;font-display:swap;src:url(../fonts/archivo-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:"Archivo";font-style:normal;font-weight:300 900;font-display:swap;src:url(../fonts/archivo-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 /* FEKT 1.0 (Mahen), the colour code: FEKT blue #004E9B (the faculty logo's) owns the header band and the primary
-   controls on a cool blue-grey ground; white cards in 1px hairlines, flat fills only. Every course wears its credits
+   controls on a near-white, faintly blue ground; white cards in 1px hairlines, flat fills only. Every course wears its credits
    as a resistor's colour bands (IEC 60062, --b0 … --b9) whose last band turns gold once passed. Signal orange (--sig)
    belongs to the next deadline alone; amber says due soon or at risk, green only passed, red only failed.
    Archivo, one grotesque, for everything */
 :root{
-  --paper:#edf1f6; --card:#ffffff; --ink:#0b1a2e; --muted:#4a5c72; --line:#cdd6e2; --accent:#004e9b;
+  --paper:#f8fafd; --card:#ffffff; --ink:#0b1a2e; --muted:#4a5c72; --line:#cdd6e2; --accent:#004e9b;
   --accent-soft:#e0eaf6; --blue:#17406e; --blue-soft:#e7edf5; --hot:#004e9b; --inv-hot:#004e9b; --ok:#13703a;
   --ok-soft:#dcf2e3; --warn:#8a6400; --warn-soft:#fbf0cc; --bad:#c3132f; --bad-soft:#fbe2e6; --save:#004e9b;
   --pri:#004e9b; --on-pri:#ffffff; --band:#004e9b; --on-band:#ffffff; --sig:#e2700b; --sig-ink:#b45309;
@@ -34,7 +34,7 @@
   --rbody:#6f93b8; --lead:#5d6b7c; color-scheme:dark}
 /* the page's own Light / Dark switch wins over the system and viewer theme */
 :root[data-mode="light"]{
-  --paper:#edf1f6; --card:#ffffff; --ink:#0b1a2e; --muted:#4a5c72; --line:#cdd6e2; --accent:#004e9b;
+  --paper:#f8fafd; --card:#ffffff; --ink:#0b1a2e; --muted:#4a5c72; --line:#cdd6e2; --accent:#004e9b;
   --accent-soft:#e0eaf6; --blue:#17406e; --blue-soft:#e7edf5; --hot:#004e9b; --inv-hot:#004e9b; --ok:#13703a;
   --ok-soft:#dcf2e3; --warn:#8a6400; --warn-soft:#fbf0cc; --bad:#c3132f; --bad-soft:#fbe2e6; --save:#004e9b;
   --pri:#004e9b; --on-pri:#ffffff; --band:#004e9b; --on-band:#ffffff; --sig:#e2700b; --sig-ink:#b45309;

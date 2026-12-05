@@ -2,7 +2,7 @@
 // like an app release: small fixes go into the current version, a new feature set gets the next number (3.5 → 3.6),
 // a big change starts a new major (3.x → 4.0)
 // FEKT has its own version line: it shares the FIT and FSI trackers' code but is a new app, so it starts at 1.0.0
-const APP_VER="1.1.0",APP_DATE="2026-12-04";
+const APP_VER="1.1.1",APP_DATE="2026-12-05";
 // every major version is named after a Brno landmark, the way macOS versions are named after places in California:
 // its x.0 opens with the name in big letters, and the updates after it (x.1, x.2 …) wear the same colours, quieter
 const CODENAMES={1:{n:"Mahen",why:["Named after Brno's Mahen Theatre, in 1882 the first theatre in Europe lit entirely by Edison's electric light, because version 1 is where the FEKT tracker switches on.","Pomenovaná podľa brnianskeho Mahenovho divadla, ktoré v roku 1882 ako prvé divadlo v Európe svietilo celé Edisonovým elektrickým svetlom, lebo verzia 1 je miesto, kde sa tracker pre FEKT zapína."]}};
@@ -12,6 +12,8 @@ const codeOf=e=>CODENAMES[parseInt(e.v,10)];
    v = version; major = a major update (glows in the list and opens with its codename); n / i / f = new / improved /
    fixed, each item [English, Slovak, Czech] */
 const CHANGELOG=[
+ {v:"1.1.1",d:"2026-12-05",t:["A lighter light mode", "Svetlejší svetlý režim", "Světlejší světlý režim"],
+  i:[["Light mode is now actually light: the page behind your courses was a blue-grey and is now almost white, with only a hint of blue", "Svetlý režim je teraz naozaj svetlý: stránka za tvojimi predmetmi bola modrosivá a teraz je takmer biela, len s náznakom modrej", "Světlý režim je teď opravdu světlý: stránka za tvými předměty byla modrošedá a teď je téměř bílá, jen s náznakem modré"]]},
  {v:"1.1.0",d:"2026-12-04",t:["Fewer surprises", "Menej prekvapení", "Méně překvapení"],
   n:[["Settings → Auto-lock: Hulko hides your points after 15 minutes without use, after an hour, or never", "Nastavenia → Automatické zamknutie: Hulko skryje body po 15 minútach bez používania, po hodine alebo nikdy", "Nastavení → Automatické zamknutí: Hulko skryje body po 15 minutách bez používání, po hodině nebo nikdy"],
      ["Theme has a third choice, Auto, so Hulko follows your system's light or dark mode again", "Motív má tretiu možnosť, Auto, takže Hulko znova nasleduje svetlý alebo tmavý režim systému", "Motiv má třetí možnost, Auto, takže Hulko znovu následuje světlý nebo tmavý režim systému"],

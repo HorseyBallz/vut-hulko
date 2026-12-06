@@ -34,8 +34,8 @@ Your points stay **in your own browser** on your device and are never sent anywh
 ## Run it yourself
 
 ```sh
-git clone https://github.com/HorseyBallz/fsi-hulko.git
-cd fsi-hulko
+git clone https://github.com/HorseyBallz/vut-hulko.git
+cd vut-hulko/fsi-hulko
 ./build.sh
 python3 -m http.server -d site 8000
 ```
@@ -57,11 +57,11 @@ Then open http://localhost:8000. `build.sh` copies `src/` and `pwa/` into `site/
 
 ## Versions
 
-FSI has its own version line, starting at `v1.0.0`. See the [releases](../../releases).
+FSI has its own version line, starting at `v1.0.0`. Tags: `fsi-v1.0.1` … in [this repository](https://github.com/HorseyBallz/vut-hulko/tags); the release notes up to v1.1.0 are on the old [fsi-hulko](https://github.com/HorseyBallz/fsi-hulko/releases) repository.
 
 ## Credits
 
-Made by Filipko & Claude ❤️. Rules are based on the BUT Study and Examination Rules, FSI directive 1/2026 and the FSI study plans. Sister app: [fit.hulko.xyz](https://fit.hulko.xyz) ([repo](https://github.com/HorseyBallz/fit-hulko)).
+Made by Filipko & Claude ❤️. Rules are based on the BUT Study and Examination Rules, FSI directive 1/2026 and the FSI study plans. Sister app: [fit.hulko.xyz](https://fit.hulko.xyz) ([repo](https://github.com/HorseyBallz/vut-hulko/tree/main/fit-hulko)).
 
 ## License
 

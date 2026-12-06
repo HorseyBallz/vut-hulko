@@ -1,11 +1,14 @@
-# Hulko for the rest of VUT
+# Hulko for VUT
 
 **Hulko** is an unofficial study index for students at Brno University of Technology (VUT): enter your points and it works out course credits, grades, credits and what you still need. Your data stays in your own browser.
 
-This repository holds six of the trackers, one folder each. Every folder builds and deploys on its own (`./build.sh`, then `npm run deploy`); its README has the details in English and Slovak.
+This repository holds all nine trackers, one folder each; every folder's README has the details in English and Slovak. Eight of them build and deploy on their own (`./build.sh`, then `npm run deploy`). `fit-hulko/` is different: it is the FIT tracker exactly as deployed (no build step), copied here at each release.
 
 | Faculty | Open it | Folder |
 |---|---|---|
+| FIT, Faculty of Information Technology | [fit.hulko.xyz](https://fit.hulko.xyz) | [`fit-hulko/`](fit-hulko) |
+| FSI, Faculty of Mechanical Engineering | [fsi.hulko.xyz](https://fsi.hulko.xyz) | [`fsi-hulko/`](fsi-hulko) |
+| FEKT, Faculty of Electrical Engineering and Communication | [fekt.hulko.xyz](https://fekt.hulko.xyz) | [`fekt-hulko/`](fekt-hulko) |
 | FA, Faculty of Architecture | [fa.hulko.xyz](https://fa.hulko.xyz) | [`fa-hulko/`](fa-hulko) |
 | FaVU, Faculty of Fine Arts | [favu.hulko.xyz](https://favu.hulko.xyz) | [`favu-hulko/`](favu-hulko) |
 | FAST, Faculty of Civil Engineering | [fast.hulko.xyz](https://fast.hulko.xyz) | [`fast-hulko/`](fast-hulko) |
@@ -13,10 +16,10 @@ This repository holds six of the trackers, one folder each. Every folder builds 
 | FP, Faculty of Business and Management | [fp.hulko.xyz](https://fp.hulko.xyz) | [`fp-hulko/`](fp-hulko) |
 | ÚSI, Institute of Forensic Engineering | [usi.hulko.xyz](https://usi.hulko.xyz) | [`usi-hulko/`](usi-hulko) |
 
-FIT, FSI and FEKT have their own repositories: [fit-hulko](https://github.com/HorseyBallz/fit-hulko), [fsi-hulko](https://github.com/HorseyBallz/fsi-hulko), [fekt-hulko](https://github.com/HorseyBallz/fekt-hulko). All nine are listed at [hulko.xyz](https://hulko.xyz).
+All nine are listed at [hulko.xyz](https://hulko.xyz). FIT, FSI and FEKT came from their own repositories (fit-hulko, fsi-hulko, fekt-hulko) with their whole history; their older GitHub release notes stay there.
 
 Found a wrong rule or points scheme? [Open an issue](https://github.com/HorseyBallz/vut-hulko/issues/new) and put the faculty in the title, e.g. `[FCH]`.
 
-Versions are tagged per tracker: `fa-v1.0.0`, `fch-v1.0.0` and so on.
+Versions are tagged per tracker: `fit-v5.1.0`, `fsi-v1.1.0`, `fa-v1.0.0` and so on.
 
 Made by Filipko & Claude. MIT License, see [LICENSE](LICENSE); faculty logo files and fonts keep their own terms (see each folder's README).

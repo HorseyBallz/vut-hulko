@@ -57,7 +57,7 @@ Then open http://localhost:8000. `build.sh` copies `src/` and `pwa/` into `site/
 
 ## Versions
 
-FSI has its own version line, starting at `v1.0.0`. Tags: `fsi-v1.0.1` … in [this repository](https://github.com/HorseyBallz/vut-hulko/tags); the release notes up to v1.1.0 are on the old [fsi-hulko](https://github.com/HorseyBallz/fsi-hulko/releases) repository.
+FSI has its own version line, starting at `v1.0.0`. See the [releases](https://github.com/HorseyBallz/vut-hulko/releases) (tags `fsi-v…`).
 
 ## Credits
 

@@ -16,7 +16,7 @@ This repository holds all nine trackers, one folder each; every folder's README 
 | FP, Faculty of Business and Management | [fp.hulko.xyz](https://fp.hulko.xyz) | [`fp-hulko/`](fp-hulko) |
 | ÚSI, Institute of Forensic Engineering | [usi.hulko.xyz](https://usi.hulko.xyz) | [`usi-hulko/`](usi-hulko) |
 
-All nine are listed at [hulko.xyz](https://hulko.xyz). FIT, FSI and FEKT came from their own repositories (fit-hulko, fsi-hulko, fekt-hulko) with their whole history; their older GitHub release notes stay there.
+All nine are listed at [hulko.xyz](https://hulko.xyz). FIT, FSI and FEKT came from their own repositories with their whole history. FSI and FEKT release notes are in this repository's [releases](https://github.com/HorseyBallz/vut-hulko/releases); FIT's up to 5.1.0 stay on the old [fit-hulko](https://github.com/HorseyBallz/fit-hulko/releases) repository.
 
 Found a wrong rule or points scheme? [Open an issue](https://github.com/HorseyBallz/vut-hulko/issues/new) and put the faculty in the title, e.g. `[FCH]`.
 

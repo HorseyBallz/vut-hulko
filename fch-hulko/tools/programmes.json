@@ -1,0 +1,15 @@
+{"sem1":13,"progs":[
+ {"key":"AAEFCH","id":9883,"sk":"Aplikovaná analytická, environmentálna a forenzná chémia"},
+ {"key":"ECHBM","id":9884,"sk":"Environmentálna chémia, bezpečnosť a manažment"},
+ {"key":"CHTN","id":9888,"sk":"Chemické technológie a nanotechnológie"},
+ {"key":"CHCHTE","id":9885,"sk":"Chémia a chemické technológie"},
+ {"key":"CHTM","id":9887,"sk":"Chémia a technológia materiálov"},
+ {"key":"CHTP","id":9889,"sk":"Chémia a technológia potravín","specs":[
+   {"key":"BT","pages":[18375,18374],"sk":"Biochemická technológia"},
+   {"key":"CHAPL","pages":[18375,18372],"sk":"Chémia a analýza prírodných látok"},
+   {"key":"PCHT","pages":[18375,18373],"sk":"Potravinárska chémia a technológia"}]},
+ {"key":"CHTPO","id":9890,"sk":"Chémia a technológia potravín","specs":[
+   {"key":"BT","pages":[18378],"sk":"Biochemická technológia"},
+   {"key":"CHAPL","pages":[18376],"sk":"Chémia a analýza prírodných látok"},
+   {"key":"PCHT","pages":[18377],"sk":"Potravinárska chémia a technológia"}]},
+ {"key":"CHMA","id":9886,"sk":"Chémia pre medicínske aplikácie"}]}

@@ -1,0 +1,6 @@
+{"sem1":17,"progs":[
+ {"key":"EID","id":9933,"sk":"Expertné inžinierstvo v doprave"},
+ {"key":"REI","id":9934,"sk":"Realitné inžinierstvo"},
+ {"key":"RRTES","id":9935,"sk":"Riadenie rizík technických a ekonomických systémov","specs":[
+   {"key":"RRES","pages":[18432],"sk":"Riadenie rizík ekonomických systémov"},
+   {"key":"RRTS","pages":[18431],"sk":"Riadenie rizík technických systémov"}]}]}

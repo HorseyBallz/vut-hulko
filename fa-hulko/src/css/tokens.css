@@ -1,0 +1,33 @@
+/* the typeface is served with the app (fonts/, SIL Open Font License), so it works offline and asks nobody else */
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/space-grotesk-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/space-grotesk-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* FA 1.0 (Tugendhat), the ground plan. FA owns the header band (#7e9eb3, the faculty logo's), the primary
+   controls wear a deeper shade that keeps white text readable; amber says due soon or at risk, green only passed, red only failed.
+   Contrast is checked by tools/newfac.py (text 4.5:1, body ink 7:1) */
+:root{--paper:#f7f7f5; --card:#ffffff; --ink:#13181d; --muted:#4e5a65; --line:#d4dae0; --accent:#3a5c73; --accent-soft:#e3ebf1; --blue:#2e4a5d; --blue-soft:#eaf0f4; --hot:#3a5c73; --inv-hot:#3a5c73; --ok:#17703a; --ok-soft:#dcf2e3; --warn:#8a6400; --warn-soft:#fbf0cc; --bad:#c3132f; --bad-soft:#fbe2e6; --save:#3a5c73; --pri:#3a5c73; --on-pri:#ffffff; --band:#7e9eb3; --on-band:#0f151d; --sig:#c2410c; --sig-ink:#b43c0b;
+  --f-display:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-body:var(--f-display);
+  --f-mono:var(--f-body); /* numbers sit in the text face, lined up with tabular figures (.mono) */
+  --r:2px; --shadow:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0c1013; --card:#151b20; --ink:#e4e9ee; --muted:#9ba9b5; --line:#2a333b; --accent:#a9c3d6; --accent-soft:#1c2a35; --blue:#b8ccdb; --blue-soft:#19232b; --hot:#8fb2cc; --inv-hot:#a9c3d6; --ok:#4cc585; --ok-soft:#10281b; --warn:#f2c94c; --warn-soft:#342a07; --bad:#ff6b81; --bad-soft:#3a1420; --save:#a9c3d6; --pri:#8fb2cc; --on-pri:#0b1116; --band:#7e9eb3; --on-band:#0f151d; --sig:#ff9a3c; --sig-ink:#ffab5c; color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0c1013; --card:#151b20; --ink:#e4e9ee; --muted:#9ba9b5; --line:#2a333b; --accent:#a9c3d6; --accent-soft:#1c2a35; --blue:#b8ccdb; --blue-soft:#19232b; --hot:#8fb2cc; --inv-hot:#a9c3d6; --ok:#4cc585; --ok-soft:#10281b; --warn:#f2c94c; --warn-soft:#342a07; --bad:#ff6b81; --bad-soft:#3a1420; --save:#a9c3d6; --pri:#8fb2cc; --on-pri:#0b1116; --band:#7e9eb3; --on-band:#0f151d; --sig:#ff9a3c; --sig-ink:#ffab5c; color-scheme:dark}
+/* the page's own Light / Dark switch wins over the system and viewer theme */
+:root[data-mode="light"]{--paper:#f7f7f5; --card:#ffffff; --ink:#13181d; --muted:#4e5a65; --line:#d4dae0; --accent:#3a5c73; --accent-soft:#e3ebf1; --blue:#2e4a5d; --blue-soft:#eaf0f4; --hot:#3a5c73; --inv-hot:#3a5c73; --ok:#17703a; --ok-soft:#dcf2e3; --warn:#8a6400; --warn-soft:#fbf0cc; --bad:#c3132f; --bad-soft:#fbe2e6; --save:#3a5c73; --pri:#3a5c73; --on-pri:#ffffff; --band:#7e9eb3; --on-band:#0f151d; --sig:#c2410c; --sig-ink:#b43c0b;; color-scheme:light}
+:root[data-mode="dark"]{--paper:#0c1013; --card:#151b20; --ink:#e4e9ee; --muted:#9ba9b5; --line:#2a333b; --accent:#a9c3d6; --accent-soft:#1c2a35; --blue:#b8ccdb; --blue-soft:#19232b; --hot:#8fb2cc; --inv-hot:#a9c3d6; --ok:#4cc585; --ok-soft:#10281b; --warn:#f2c94c; --warn-soft:#342a07; --bad:#ff6b81; --bad-soft:#3a1420; --save:#a9c3d6; --pri:#8fb2cc; --on-pri:#0b1116; --band:#7e9eb3; --on-band:#0f151d; --sig:#ff9a3c; --sig-ink:#ffab5c; color-scheme:dark}
+/* credits chart colours: passed green, in progress slate, the race (fun mode) in the signal colour and yellow */
+:root{--c-pass:#17703a;--c-prog:#7f8fa2;--c-org:#c2410c;--c-yel:#f2a900}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-pass:#4cc585;--c-prog:#6c8197;--c-org:#ff9a3c;--c-yel:#ffc940}}
+:root[data-theme="dark"],:root[data-mode="dark"]{--c-pass:#4cc585;--c-prog:#6c8197;--c-org:#ff9a3c;--c-yel:#ffc940}
+:root[data-mode="light"]{--c-pass:#17703a;--c-prog:#7f8fa2;--c-org:#c2410c;--c-yel:#f2a900}
+/* a major version in the version history (1 Tugendhat) */
+:root{--v4a:#e3ebf1;--v4b:#3a5c73;--v4ink:#ffffff;--v4glow:#3a5c73}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--v4a:#1c2a35;--v4b:#8fb2cc;--v4ink:#0b1116;--v4glow:#a9c3d6}}
+:root[data-theme="dark"],:root[data-mode="dark"]{--v4a:#1c2a35;--v4b:#8fb2cc;--v4ink:#0b1116;--v4glow:#a9c3d6}
+:root[data-mode="light"]{--v4a:#e3ebf1;--v4b:#3a5c73;--v4ink:#ffffff;--v4glow:#3a5c73}
+/* the mark: a tile in the primary shade with the white the ground plan of Villa Tugendhat's living space on it; on the header band it takes a shade that
+   stands off the band. A colour theme sets --wmark and --on-wmark itself */
+:root{--wmark:#3a5c73;--on-wmark:#ffffff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--wmark:#8fb2cc;--on-wmark:#0b1116}}
+:root[data-theme="dark"],:root[data-mode="dark"]{--wmark:#8fb2cc;--on-wmark:#0b1116}
+:root[data-mode="light"]{--wmark:#3a5c73;--on-wmark:#ffffff}
+:root{--wmark-band:#3a5c73;--hx-band:#3a5c73}

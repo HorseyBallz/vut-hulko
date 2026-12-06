@@ -1,0 +1,26 @@
+{"sem1":17,"progs":[
+ {"key":"SIS","id":9769,"sk":"Stavebné inžinierstvo","specs":[
+   {"key":"K","pages":[18220,18222],"sk":"Konštrukcie a dopravné stavby"},
+   {"key":"M","pages":[18220,18224],"sk":"Stavebné materiály a technológie"},
+   {"key":"V","pages":[18220,18225],"sk":"Vodné hospodárstvo a vodné stavby"},
+   {"key":"E-ERS","a":"E/ERS","pages":[18220,18223,18217],"sk":"Manažment stavebníctva (Ekonomika riadenia stavieb)"},
+   {"key":"E-MI","a":"E/MI","pages":[18220,18223,18218],"sk":"Manažment stavebníctva (Mestské inžinierstvo)"},
+   {"key":"S-EVB","a":"S/EVB","pages":[18220,18221,18211],"sk":"Pozemné stavby (Environmentálne vyspelé budovy)"},
+   {"key":"S-KSS","a":"S/KSS","pages":[18220,18221,18214],"sk":"Pozemné stavby (Konštrukcie a statika stavieb)"},
+   {"key":"S-NPS","a":"S/NPS","pages":[18220,18221,18219],"sk":"Pozemné stavby (Navrhovanie pozemných stavieb)"},
+   {"key":"S-TZB","a":"S/TZB","pages":[18220,18221,18212],"sk":"Pozemné stavby (Technické zariadenia budov)"},
+   {"key":"S-TRS","a":"S/TRS","pages":[18220,18221,18213],"sk":"Pozemné stavby (Technológia a riadenie stavieb)"}]},
+ {"key":"SI","id":9768,"sk":"Stavebné inžinierstvo","specs":[
+   {"key":"K","pages":[18204,18206],"sk":"Konštrukcie a dopravné stavby"},
+   {"key":"E","pages":[18204,18207],"sk":"Manažment stavebníctva"},
+   {"key":"S","pages":[18204,18205],"sk":"Pozemné stavby"},
+   {"key":"M","pages":[18204,18208],"sk":"Stavebné materiály a technológie"},
+   {"key":"V","pages":[18204,18209],"sk":"Vodné hospodárstvo a vodné stavby"}]},
+ {"key":"APS","id":9713,"sk":"Architektúra pozemných stavieb"},
+ {"key":"EVB","id":9744,"sk":"Environmentálne vyspelé budovy"},
+ {"key":"ENI","id":9743,"sk":"Environmentálne inžinierstvo"},
+ {"key":"GK","id":9746,"sk":"Geodézia a kartografia"},
+ {"key":"SISA","id":9620,"sk":"Civil Engineering (v angličtine)"},
+ {"key":"SIA","id":9752,"sk":"Civil Engineering (v angličtine)"}],
+ "names":{"9620":{"cs":"Civil Engineering (v angličtině) (BPA-SIS)","en":"Civil Engineering (in English) (BPA-SIS)"},
+  "9752":{"cs":"Civil Engineering (v angličtině) (BPA-SI)","en":"Civil Engineering (in English) (BPA-SI)"}}}

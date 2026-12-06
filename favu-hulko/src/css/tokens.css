@@ -1,0 +1,33 @@
+/* the typeface is served with the app (fonts/, SIL Open Font License), so it works offline and asks nobody else */
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/fraunces-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/fraunces-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* FaVU 1.0 (Dům umění), the studio. FaVU owns the header band (#f089b1, the faculty logo's), the primary
+   controls wear a deeper shade that keeps white text readable; amber says due soon or at risk, green only passed, red only failed.
+   Contrast is checked by tools/newfac.py (text 4.5:1, body ink 7:1) */
+:root{--paper:#fdf7f9; --card:#ffffff; --ink:#22121a; --muted:#694f5b; --line:#ecd8e1; --accent:#a32f66; --accent-soft:#fbe3ee; --blue:#7a2c55; --blue-soft:#f8ebf1; --hot:#a32f66; --inv-hot:#a32f66; --ok:#17703a; --ok-soft:#dcf2e3; --warn:#8a6400; --warn-soft:#fbf0cc; --bad:#c3132f; --bad-soft:#fbe2e6; --save:#a32f66; --pri:#a32f66; --on-pri:#ffffff; --band:#f089b1; --on-band:#2a0f1c; --sig:#5b21b6; --sig-ink:#5b21b6;
+  --f-display:"Fraunces",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-body:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:var(--f-body); /* numbers sit in the text face, lined up with tabular figures (.mono) */
+  --r:14px; --shadow:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#140c10; --card:#1e1218; --ink:#f6e8ee; --muted:#c3a5b2; --line:#3a2630; --accent:#f5a3c4; --accent-soft:#3a1a28; --blue:#f0c2d5; --blue-soft:#2a1720; --hot:#f089b1; --inv-hot:#f5a3c4; --ok:#4cc585; --ok-soft:#10281b; --warn:#f2c94c; --warn-soft:#342a07; --bad:#ff6b81; --bad-soft:#3a1420; --save:#f5a3c4; --pri:#f089b1; --on-pri:#2a0f1c; --band:#f089b1; --on-band:#2a0f1c; --sig:#b794f6; --sig-ink:#c4a8ff; color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#140c10; --card:#1e1218; --ink:#f6e8ee; --muted:#c3a5b2; --line:#3a2630; --accent:#f5a3c4; --accent-soft:#3a1a28; --blue:#f0c2d5; --blue-soft:#2a1720; --hot:#f089b1; --inv-hot:#f5a3c4; --ok:#4cc585; --ok-soft:#10281b; --warn:#f2c94c; --warn-soft:#342a07; --bad:#ff6b81; --bad-soft:#3a1420; --save:#f5a3c4; --pri:#f089b1; --on-pri:#2a0f1c; --band:#f089b1; --on-band:#2a0f1c; --sig:#b794f6; --sig-ink:#c4a8ff; color-scheme:dark}
+/* the page's own Light / Dark switch wins over the system and viewer theme */
+:root[data-mode="light"]{--paper:#fdf7f9; --card:#ffffff; --ink:#22121a; --muted:#694f5b; --line:#ecd8e1; --accent:#a32f66; --accent-soft:#fbe3ee; --blue:#7a2c55; --blue-soft:#f8ebf1; --hot:#a32f66; --inv-hot:#a32f66; --ok:#17703a; --ok-soft:#dcf2e3; --warn:#8a6400; --warn-soft:#fbf0cc; --bad:#c3132f; --bad-soft:#fbe2e6; --save:#a32f66; --pri:#a32f66; --on-pri:#ffffff; --band:#f089b1; --on-band:#2a0f1c; --sig:#5b21b6; --sig-ink:#5b21b6;; color-scheme:light}
+:root[data-mode="dark"]{--paper:#140c10; --card:#1e1218; --ink:#f6e8ee; --muted:#c3a5b2; --line:#3a2630; --accent:#f5a3c4; --accent-soft:#3a1a28; --blue:#f0c2d5; --blue-soft:#2a1720; --hot:#f089b1; --inv-hot:#f5a3c4; --ok:#4cc585; --ok-soft:#10281b; --warn:#f2c94c; --warn-soft:#342a07; --bad:#ff6b81; --bad-soft:#3a1420; --save:#f5a3c4; --pri:#f089b1; --on-pri:#2a0f1c; --band:#f089b1; --on-band:#2a0f1c; --sig:#b794f6; --sig-ink:#c4a8ff; color-scheme:dark}
+/* credits chart colours: passed green, in progress slate, the race (fun mode) in the signal colour and yellow */
+:root{--c-pass:#17703a;--c-prog:#7f8fa2;--c-org:#5b21b6;--c-yel:#f2a900}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-pass:#4cc585;--c-prog:#6c8197;--c-org:#b794f6;--c-yel:#ffc940}}
+:root[data-theme="dark"],:root[data-mode="dark"]{--c-pass:#4cc585;--c-prog:#6c8197;--c-org:#b794f6;--c-yel:#ffc940}
+:root[data-mode="light"]{--c-pass:#17703a;--c-prog:#7f8fa2;--c-org:#5b21b6;--c-yel:#f2a900}
+/* a major version in the version history (1 Dům umění) */
+:root{--v4a:#fbe3ee;--v4b:#a32f66;--v4ink:#ffffff;--v4glow:#a32f66}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--v4a:#3a1a28;--v4b:#f089b1;--v4ink:#2a0f1c;--v4glow:#f5a3c4}}
+:root[data-theme="dark"],:root[data-mode="dark"]{--v4a:#3a1a28;--v4b:#f089b1;--v4ink:#2a0f1c;--v4glow:#f5a3c4}
+:root[data-mode="light"]{--v4a:#fbe3ee;--v4b:#a32f66;--v4ink:#ffffff;--v4glow:#a32f66}
+/* the mark: a tile in the primary shade with the white a painter's palette with its thumb hole and three blobs of paint on it; on the header band it takes a shade that
+   stands off the band. A colour theme sets --wmark and --on-wmark itself */
+:root{--wmark:#a32f66;--on-wmark:#ffffff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--wmark:#f089b1;--on-wmark:#2a0f1c}}
+:root[data-theme="dark"],:root[data-mode="dark"]{--wmark:#f089b1;--on-wmark:#2a0f1c}
+:root[data-mode="light"]{--wmark:#a32f66;--on-wmark:#ffffff}
+:root{--wmark-band:#a8336a;--hx-band:#a8336a}

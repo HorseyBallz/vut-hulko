@@ -1,0 +1,33 @@
+/* the typeface is served with the app (fonts/, SIL Open Font License), so it works offline and asks nobody else */
+@font-face{font-family:"Manrope";font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/manrope-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/manrope-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* FP 1.0 (Vlněna), the ledger. FP owns the header band (#85529c, the faculty logo's), the primary
+   controls wear a deeper shade that keeps white text readable; amber says due soon or at risk, green only passed, red only failed.
+   Contrast is checked by tools/newfac.py (text 4.5:1, body ink 7:1) */
+:root{--paper:#faf8fb; --card:#ffffff; --ink:#1b1221; --muted:#5d5167; --line:#ddd4e4; --accent:#6c3b85; --accent-soft:#f0e6f5; --blue:#53306a; --blue-soft:#f3edf7; --hot:#6c3b85; --inv-hot:#6c3b85; --ok:#17703a; --ok-soft:#dcf2e3; --warn:#8a6400; --warn-soft:#fbf0cc; --bad:#c3132f; --bad-soft:#fbe2e6; --save:#6c3b85; --pri:#6c3b85; --on-pri:#ffffff; --band:#85529c; --on-band:#ffffff; --sig:#c2410c; --sig-ink:#b43c0b;
+  --f-display:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-body:var(--f-display);
+  --f-mono:var(--f-body); /* numbers sit in the text face, lined up with tabular figures (.mono) */
+  --r:10px; --shadow:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#100b13; --card:#1a131f; --ink:#efe6f4; --muted:#b3a3bf; --line:#33283b; --accent:#cfa9e2; --accent-soft:#2c1d36; --blue:#dcc4ea; --blue-soft:#231929; --hot:#b78bd0; --inv-hot:#cfa9e2; --ok:#4cc585; --ok-soft:#10281b; --warn:#f2c94c; --warn-soft:#342a07; --bad:#ff6b81; --bad-soft:#3a1420; --save:#cfa9e2; --pri:#b78bd0; --on-pri:#170d1d; --band:#85529c; --on-band:#ffffff; --sig:#ff9a3c; --sig-ink:#ffab5c; color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#100b13; --card:#1a131f; --ink:#efe6f4; --muted:#b3a3bf; --line:#33283b; --accent:#cfa9e2; --accent-soft:#2c1d36; --blue:#dcc4ea; --blue-soft:#231929; --hot:#b78bd0; --inv-hot:#cfa9e2; --ok:#4cc585; --ok-soft:#10281b; --warn:#f2c94c; --warn-soft:#342a07; --bad:#ff6b81; --bad-soft:#3a1420; --save:#cfa9e2; --pri:#b78bd0; --on-pri:#170d1d; --band:#85529c; --on-band:#ffffff; --sig:#ff9a3c; --sig-ink:#ffab5c; color-scheme:dark}
+/* the page's own Light / Dark switch wins over the system and viewer theme */
+:root[data-mode="light"]{--paper:#faf8fb; --card:#ffffff; --ink:#1b1221; --muted:#5d5167; --line:#ddd4e4; --accent:#6c3b85; --accent-soft:#f0e6f5; --blue:#53306a; --blue-soft:#f3edf7; --hot:#6c3b85; --inv-hot:#6c3b85; --ok:#17703a; --ok-soft:#dcf2e3; --warn:#8a6400; --warn-soft:#fbf0cc; --bad:#c3132f; --bad-soft:#fbe2e6; --save:#6c3b85; --pri:#6c3b85; --on-pri:#ffffff; --band:#85529c; --on-band:#ffffff; --sig:#c2410c; --sig-ink:#b43c0b;; color-scheme:light}
+:root[data-mode="dark"]{--paper:#100b13; --card:#1a131f; --ink:#efe6f4; --muted:#b3a3bf; --line:#33283b; --accent:#cfa9e2; --accent-soft:#2c1d36; --blue:#dcc4ea; --blue-soft:#231929; --hot:#b78bd0; --inv-hot:#cfa9e2; --ok:#4cc585; --ok-soft:#10281b; --warn:#f2c94c; --warn-soft:#342a07; --bad:#ff6b81; --bad-soft:#3a1420; --save:#cfa9e2; --pri:#b78bd0; --on-pri:#170d1d; --band:#85529c; --on-band:#ffffff; --sig:#ff9a3c; --sig-ink:#ffab5c; color-scheme:dark}
+/* credits chart colours: passed green, in progress slate, the race (fun mode) in the signal colour and yellow */
+:root{--c-pass:#17703a;--c-prog:#7f8fa2;--c-org:#c2410c;--c-yel:#f2a900}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-pass:#4cc585;--c-prog:#6c8197;--c-org:#ff9a3c;--c-yel:#ffc940}}
+:root[data-theme="dark"],:root[data-mode="dark"]{--c-pass:#4cc585;--c-prog:#6c8197;--c-org:#ff9a3c;--c-yel:#ffc940}
+:root[data-mode="light"]{--c-pass:#17703a;--c-prog:#7f8fa2;--c-org:#c2410c;--c-yel:#f2a900}
+/* a major version in the version history (1 Vlněna) */
+:root{--v4a:#f0e6f5;--v4b:#6c3b85;--v4ink:#ffffff;--v4glow:#6c3b85}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--v4a:#2c1d36;--v4b:#b78bd0;--v4ink:#170d1d;--v4glow:#cfa9e2}}
+:root[data-theme="dark"],:root[data-mode="dark"]{--v4a:#2c1d36;--v4b:#b78bd0;--v4ink:#170d1d;--v4glow:#cfa9e2}
+:root[data-mode="light"]{--v4a:#f0e6f5;--v4b:#6c3b85;--v4ink:#ffffff;--v4glow:#6c3b85}
+/* the mark: a tile in the primary shade with the white a rising bar chart on its baseline under the arrow of growth on it; on the header band it takes a shade that
+   stands off the band. A colour theme sets --wmark and --on-wmark itself */
+:root{--wmark:#6c3b85;--on-wmark:#ffffff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--wmark:#b78bd0;--on-wmark:#170d1d}}
+:root[data-theme="dark"],:root[data-mode="dark"]{--wmark:#b78bd0;--on-wmark:#170d1d}
+:root[data-mode="light"]{--wmark:#6c3b85;--on-wmark:#ffffff}
+:root{--wmark-band:#5c3170;--hx-band:#e6d3ef}

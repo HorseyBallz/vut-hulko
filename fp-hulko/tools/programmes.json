@@ -1,0 +1,13 @@
+{"sem1":17,"progs":[
+ {"key":"EAM","id":9911,"sk":"Ekonomika a manažment","specs":[
+   {"key":"EP","pages":[18407],"sk":"Ekonomika podniku","en":"Business Economics"},
+   {"key":"UAD","pages":[18406],"sk":"Účtovníctvo a dane"}]},
+ {"key":"EP","id":9912,"sk":"Ekonomika podniku"},
+ {"key":"ESBD","id":10032,"sk":"Entrepreneurship and Small Business Development (v angličtine)"},
+ {"key":"ESBDD","id":9913,"sk":"Entrepreneurship and Small Business Development (v angličtine)"},
+ {"key":"MIN","id":10031,"sk":"Manažérska informatika"},
+ {"key":"MIND","id":9914,"sk":"Manažérska informatika"},
+ {"key":"PM","id":9915,"sk":"Procesný manažment"},
+ {"key":"UAD","id":9916,"sk":"Účtovníctvo a dane"}],
+ "names":{"10032":{"cs":"Entrepreneurship and Small Business Development (v angličtině) (BAK-ESBD)","en":"Entrepreneurship and Small Business Development (in English) (BAK-ESBD)"},
+  "9913":{"cs":"Entrepreneurship and Small Business Development (v angličtině) (BAK-ESBD-D)","en":"Entrepreneurship and Small Business Development (in English) (BAK-ESBD-D)"}}}

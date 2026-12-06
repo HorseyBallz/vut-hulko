@@ -1,0 +1,19 @@
+{"sem1":17,"progs":[
+ {"key":"DES","id":9729,"sk":"Dizajn","specs":[
+   {"key":"GD1","pages":[18130],"sk":"Ateliér grafického dizajnu 1"},
+   {"key":"GD2","pages":[18133],"sk":"Ateliér grafického dizajnu 2"},
+   {"key":"HM","pages":[18132],"sk":"Ateliér herných médií"},
+   {"key":"PD","pages":[18131],"sk":"Ateliér produktového dizajnu"}]},
+ {"key":"VUM","id":9736,"sk":"Voľné umenie","specs":[
+   {"key":"ENV","pages":[18147],"sk":"Ateliér environmentu"},
+   {"key":"FOT","pages":[18148],"sk":"Ateliér fotografie"},
+   {"key":"INT","pages":[18149],"sk":"Ateliér intermédií"},
+   {"key":"KG","pages":[18150],"sk":"Ateliér kresby a grafiky"},
+   {"key":"MAL1","pages":[18151],"sk":"Ateliér maliarstva 1"},
+   {"key":"MAL2","pages":[18146],"sk":"Ateliér maliarstva 2"},
+   {"key":"MAL3","pages":[18153],"sk":"Ateliér maliarstva 3"},
+   {"key":"PER","pages":[18154],"sk":"Ateliér performance"},
+   {"key":"PT","pages":[18144],"sk":"Ateliér priestorovej tvorby"},
+   {"key":"SOCH","pages":[18143],"sk":"Ateliér sochárstva"},
+   {"key":"TD","pages":[18145],"sk":"Ateliér telového dizajnu"},
+   {"key":"VID","pages":[18152],"sk":"Ateliér video"}]}]}

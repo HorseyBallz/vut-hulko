@@ -1,0 +1,33 @@
+/* the typeface is served with the app (fonts/, SIL Open Font License), so it works offline and asks nobody else */
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/ibm-plex-sans-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/ibm-plex-sans-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* FCH 1.0 (Mendel), the lab. FCH owns the header band (#00a590, the faculty logo's), the primary
+   controls wear a deeper shade that keeps white text readable; amber says due soon or at risk, green only passed, red only failed.
+   Contrast is checked by tools/newfac.py (text 4.5:1, body ink 7:1) */
+:root{--paper:#f4f8f7; --card:#ffffff; --ink:#0c1a18; --muted:#495f5b; --line:#cddedb; --accent:#006b62; --accent-soft:#dbf0ec; --blue:#0a5850; --blue-soft:#e5f3f0; --hot:#006b62; --inv-hot:#006b62; --ok:#17703a; --ok-soft:#dcf2e3; --warn:#8a6400; --warn-soft:#fbf0cc; --bad:#c3132f; --bad-soft:#fbe2e6; --save:#006b62; --pri:#006b62; --on-pri:#ffffff; --band:#00a590; --on-band:#00211c; --sig:#c2410c; --sig-ink:#b43c0b;
+  --f-display:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-body:var(--f-display);
+  --f-mono:var(--f-body); /* numbers sit in the text face, lined up with tabular figures (.mono) */
+  --r:8px; --shadow:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#08110f; --card:#0f1a18; --ink:#e0eeeb; --muted:#93aca7; --line:#213430; --accent:#56d4bd; --accent-soft:#0f2c27; --blue:#a5e6da; --blue-soft:#10221f; --hot:#2bbfa4; --inv-hot:#56d4bd; --ok:#4cc585; --ok-soft:#10281b; --warn:#f2c94c; --warn-soft:#342a07; --bad:#ff6b81; --bad-soft:#3a1420; --save:#56d4bd; --pri:#2bbfa4; --on-pri:#00211c; --band:#00a590; --on-band:#00211c; --sig:#ff9a3c; --sig-ink:#ffab5c; color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#08110f; --card:#0f1a18; --ink:#e0eeeb; --muted:#93aca7; --line:#213430; --accent:#56d4bd; --accent-soft:#0f2c27; --blue:#a5e6da; --blue-soft:#10221f; --hot:#2bbfa4; --inv-hot:#56d4bd; --ok:#4cc585; --ok-soft:#10281b; --warn:#f2c94c; --warn-soft:#342a07; --bad:#ff6b81; --bad-soft:#3a1420; --save:#56d4bd; --pri:#2bbfa4; --on-pri:#00211c; --band:#00a590; --on-band:#00211c; --sig:#ff9a3c; --sig-ink:#ffab5c; color-scheme:dark}
+/* the page's own Light / Dark switch wins over the system and viewer theme */
+:root[data-mode="light"]{--paper:#f4f8f7; --card:#ffffff; --ink:#0c1a18; --muted:#495f5b; --line:#cddedb; --accent:#006b62; --accent-soft:#dbf0ec; --blue:#0a5850; --blue-soft:#e5f3f0; --hot:#006b62; --inv-hot:#006b62; --ok:#17703a; --ok-soft:#dcf2e3; --warn:#8a6400; --warn-soft:#fbf0cc; --bad:#c3132f; --bad-soft:#fbe2e6; --save:#006b62; --pri:#006b62; --on-pri:#ffffff; --band:#00a590; --on-band:#00211c; --sig:#c2410c; --sig-ink:#b43c0b;; color-scheme:light}
+:root[data-mode="dark"]{--paper:#08110f; --card:#0f1a18; --ink:#e0eeeb; --muted:#93aca7; --line:#213430; --accent:#56d4bd; --accent-soft:#0f2c27; --blue:#a5e6da; --blue-soft:#10221f; --hot:#2bbfa4; --inv-hot:#56d4bd; --ok:#4cc585; --ok-soft:#10281b; --warn:#f2c94c; --warn-soft:#342a07; --bad:#ff6b81; --bad-soft:#3a1420; --save:#56d4bd; --pri:#2bbfa4; --on-pri:#00211c; --band:#00a590; --on-band:#00211c; --sig:#ff9a3c; --sig-ink:#ffab5c; color-scheme:dark}
+/* credits chart colours: passed green, in progress slate, the race (fun mode) in the signal colour and yellow */
+:root{--c-pass:#17703a;--c-prog:#7f8fa2;--c-org:#c2410c;--c-yel:#f2a900}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-pass:#4cc585;--c-prog:#6c8197;--c-org:#ff9a3c;--c-yel:#ffc940}}
+:root[data-theme="dark"],:root[data-mode="dark"]{--c-pass:#4cc585;--c-prog:#6c8197;--c-org:#ff9a3c;--c-yel:#ffc940}
+:root[data-mode="light"]{--c-pass:#17703a;--c-prog:#7f8fa2;--c-org:#c2410c;--c-yel:#f2a900}
+/* a major version in the version history (1 Mendel) */
+:root{--v4a:#dbf0ec;--v4b:#006b62;--v4ink:#ffffff;--v4glow:#006b62}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--v4a:#0f2c27;--v4b:#2bbfa4;--v4ink:#00211c;--v4glow:#56d4bd}}
+:root[data-theme="dark"],:root[data-mode="dark"]{--v4a:#0f2c27;--v4b:#2bbfa4;--v4ink:#00211c;--v4glow:#56d4bd}
+:root[data-mode="light"]{--v4a:#dbf0ec;--v4b:#006b62;--v4ink:#ffffff;--v4glow:#006b62}
+/* the mark: a tile in the primary shade with the white a benzene ring on it; on the header band it takes a shade that
+   stands off the band. A colour theme sets --wmark and --on-wmark itself */
+:root{--wmark:#006b62;--on-wmark:#ffffff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--wmark:#2bbfa4;--on-wmark:#00211c}}
+:root[data-theme="dark"],:root[data-mode="dark"]{--wmark:#2bbfa4;--on-wmark:#00211c}
+:root[data-mode="light"]{--wmark:#006b62;--on-wmark:#ffffff}
+:root{--wmark-band:#006b5e;--hx-band:#006b5e}

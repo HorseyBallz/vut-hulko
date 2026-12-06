@@ -49,8 +49,8 @@ Your points stay **in your own browser** on your device and are never sent anywh
 No build step. Clone the repo and serve the folder with any static server, then open http://localhost:8000:
 
 ```sh
-git clone https://github.com/HorseyBallz/fit-hulko.git
-cd fit-hulko
+git clone https://github.com/HorseyBallz/vut-hulko.git
+cd vut-hulko/fit-hulko
 python3 -m http.server 8000
 ```
 
@@ -75,11 +75,11 @@ The site is hosted on Cloudflare Pages.
 
 ## Found a mistake?
 
-Wrong points, a rule that doesn't match, or a bug: [open an issue](../../issues/new). The tracker also has a link in **Settings → About**.
+Wrong points, a rule that doesn't match, or a bug: [open an issue](https://github.com/HorseyBallz/vut-hulko/issues/new?title=%5BFIT%5D%20). The tracker also has a link in **Settings → About**.
 
 ## Versions
 
-Every version is its own commit and tag, from `v1.0.0` to the newest, numbered major.minor.patch. See the [tags](../../tags) or the [commit history](../../commits/main).
+Every version is its own commit and tag, from `fit-v1.0.0` to the newest, numbered major.minor.patch. See the [tags](https://github.com/HorseyBallz/vut-hulko/tags) or the [commit history](https://github.com/HorseyBallz/vut-hulko/commits/main/fit-hulko).
 
 ## Credits
 
@@ -129,8 +129,8 @@ Tvoje body ostávajú **v tvojom prehliadači** na tvojom zariadení a nikam sa 
 Netreba nič zostavovať. Naklonuj repozitár, spusti v priečinku ľubovoľný statický server a otvor http://localhost:8000:
 
 ```sh
-git clone https://github.com/HorseyBallz/fit-hulko.git
-cd fit-hulko
+git clone https://github.com/HorseyBallz/vut-hulko.git
+cd vut-hulko/fit-hulko
 python3 -m http.server 8000
 ```
 
@@ -140,11 +140,11 @@ Popis priečinkov je v [anglickej časti](#project-layout).
 
 ## Našiel si chybu?
 
-Nesprávne body, pravidlo, ktoré nesedí, alebo chyba: [otvor issue](../../issues/new). Odkaz je aj v trackeri v **Nastavenia → O aplikácii**.
+Nesprávne body, pravidlo, ktoré nesedí, alebo chyba: [otvor issue](https://github.com/HorseyBallz/vut-hulko/issues/new?title=%5BFIT%5D%20). Odkaz je aj v trackeri v **Nastavenia → O aplikácii**.
 
 ## Verzie
 
-Každá verzia je samostatný commit a tag, od `v1.0.0` po najnovšiu, číslované hlavná.vedľajšia.oprava. Pozri [tagy](../../tags) alebo [históriu commitov](../../commits/main).
+Každá verzia je samostatný commit a tag, od `fit-v1.0.0` po najnovšiu, číslované hlavná.vedľajšia.oprava. Pozri [tagy](https://github.com/HorseyBallz/vut-hulko/tags) alebo [históriu commitov](https://github.com/HorseyBallz/vut-hulko/commits/main/fit-hulko).
 
 ## Autori
 

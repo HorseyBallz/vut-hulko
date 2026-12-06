@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hulko</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f4f6f8;color:#14202e;font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}@media(prefers-color-scheme:dark){body{background:#0f151d;color:#f4f6f8}}
+p{margin:0 16px 14px;text-align:center}button{display:block;margin:0 auto;border:0;border-radius:999px;padding:9px 18px;background:#f5b80c;color:#1d140c;font:inherit;font-weight:600;cursor:pointer}</style>
+<script>
+// hulko.xyz moved to fit.hulko.xyz, which has its own browser storage. hulko.xyz forwards here (functions/_middleware.js); if this
+// browser has no tracker here yet, the data it saved on hulko.xyz is copied over via the hidden hulko.xyz/export, then the tracker opens.
+let to="/";try{const u=new URL(new URLSearchParams(location.search).get("to")||"/",location.origin);if(u.origin===location.origin)to=u.pathname+u.search}catch(e){}
+const go=()=>location.replace(to+location.hash);
+let has=true;try{has=localStorage.getItem("fit-index-state-v1")!==null}catch(e){}
+if(has)go();else{
+  addEventListener("message",e=>{
+    if(e.origin!=="https://hulko.xyz")return;
+    // never overwrites what this site already has
+    try{for(const[k,v]of Object.entries(e.data||{}))if(k.startsWith("fit-")&&typeof v==="string"&&localStorage.getItem(k)===null)localStorage.setItem(k,v)}catch(e){}
+    go();
+  });
+  // a slow hulko.xyz: the tracker doesn't open on its own, because once it saves a fresh start here the old data can't come over
+  // any more (see above); the copy keeps going, and opening without it is the student's choice
+  setTimeout(()=>{
+    const l=(navigator.language||"").slice(0,2),t={cs:["Ještě přenáším tvá data z hulko.xyz…","Otevřít bez nich"],sk:["Ešte prenášam tvoje údaje z hulko.xyz…","Otvoriť bez nich"]}[l]||["Still bringing your data over from hulko.xyz…","Open without it"];
+    const w=document.getElementById("wait"),b=w.querySelector("button");
+    document.documentElement.lang=["cs","sk"].includes(l)?l:"en";w.querySelector("p").textContent=t[0];b.textContent=t[1];b.onclick=go;w.hidden=false;
+  },5000);
+  addEventListener("DOMContentLoaded",()=>{const f=document.createElement("iframe");f.hidden=true;f.src="https://hulko.xyz/export";document.body.append(f)});
+}
+</script>
+<body><div id="wait" role="status" hidden><p></p><button type="button"></button></div></body></html>

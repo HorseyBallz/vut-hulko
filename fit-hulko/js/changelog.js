@@ -1,7 +1,7 @@
 /* ---------- App version: the newest entry of the version log (data auto-saves do not count) ---------- */
 // like an app release: small fixes go into the current version, a new feature set gets the next number (3.5 → 3.6),
 // a big change starts a new major (3.x → 4.0)
-const APP_VER="5.1.0",APP_DATE="2026-12-04";
+const APP_VER="5.1.1",APP_DATE="2026-12-07";
 // every major version is named after a Brno landmark, the way macOS versions are named after places in California:
 // its x.0 opens with the name in big letters, and the updates after it (x.1, x.2 …) wear the same colours, quieter
 const CODENAMES={5:{n:"Tugendhat",why:["Named after Villa Tugendhat in Brno's Černá Pole, the functionalist house by Mies van der Rohe, because version 5 is about order and clarity: a calmer, more official look, with the fun kept in its own mode.","Pomenovaná podľa vily Tugendhat v brnianskych Černých Poliach, funkcionalistického domu od Miesa van der Rohe, lebo verzia 5 je o poriadku a jasnosti: pokojnejší, oficiálnejší vzhľad a zábava v samostatnom režime."]},4:{n:"Orloj",why:["Named after the astronomical clock on Brno's Freedom Square, because version 4 is all about time: exam dates, deadlines and countdowns.","Pomenovaná podľa orloja na náměstí Svobody v Brne, lebo verzia 4 je celá o čase: termíny skúšok, odovzdania a odpočty."]}};
@@ -11,6 +11,9 @@ const codeOf=e=>CODENAMES[parseInt(e.v,10)];
    v = version; major = a major update (glows in the list and opens with its codename); n / i / f = new / improved /
    fixed, each item [English, Slovak] */
 const CHANGELOG=[
+ {v:"5.1.1",d:"2026-12-07",t:["Beta farewell","Rozlúčka s betou"],
+  i:[["Version history: a warning sign next to the Hulko Beta button says the beta site closes after 31 December 2026","História verzií: výstražná značka vedľa tlačidla Hulko Beta hovorí, že beta stránka končí po 31. decembri 2026"],
+     ["Report a problem opens the shared Hulko repository on GitHub, with FIT already in the title","Nahlásiť problém otvorí spoločný repozitár Hulka na GitHube, s FIT už v názve"]]},
  {v:"5.1.0",d:"2026-12-04",t:["Fewer surprises","Menej prekvapení"],
   n:[["Settings → Auto-lock: Hulko hides your points after 15 minutes without use, after an hour, or never","Nastavenia → Automatické zamknutie: Hulko skryje body po 15 minútach bez používania, po hodine alebo nikdy"],
      ["Theme has a third choice, Auto, so Hulko follows your system's light or dark mode again","Motív má tretiu možnosť, Auto, takže Hulko znova nasleduje svetlý alebo tmavý režim systému"],

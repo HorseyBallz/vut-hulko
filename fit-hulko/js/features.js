@@ -112,7 +112,7 @@ function showImport(res){
   const odd=plan.filter(x=>x.exam==null&&((x.key&&x.key[0]==="p"&&x.mxCh)||(!x.key&&x.bm>0)));
   if(odd.length){
     const lines=odd.map(x=>x.key?`- ${x.to}: tracker max ${x.am}, Studis max ${x.bm}`:`- ${x.src}: in Studis (max ${x.bm}), not in the tracker`).join("\n");
-    const url=`https://github.com/HorseyBallz/fit-hulko/issues/new?title=${encodeURIComponent(`Course data: ${code}`)}&body=${encodeURIComponent(`Studis shows a different points scheme for ${code} than the tracker:\n\n${lines}\n`)}`;
+    const url=`https://github.com/HorseyBallz/vut-hulko/issues/new?title=${encodeURIComponent(`Course data: ${code}`)}&body=${encodeURIComponent(`Studis shows a different points scheme for ${code} than the tracker:\n\n${lines}\n`)}`;
     note+=(note?"<br>":"")+t.isOdd(esc(code),url);
   }
   out.innerHTML=(note?`<div class="verdict info">${note}</div>`:"")+`<table class="impt"><tbody>${plan.map(x=>{
@@ -479,7 +479,7 @@ function renderLog(anim){
   m.dataset.maj=parseInt(e.v,10);m.classList.toggle("major",kd==="major");m.classList.toggle("sub",kd==="sub");
   const head=kd==="major"?`<p class="logmajor">${cn?`<em>${t.logFam(parseInt(e.v,10))}</em>`:""}<span>${cn?cn.n:t.logMajor}</span><small>${sum}</small></p>${cn?`<p class="logwhy">${esc(cn.why[k]||cn.why[1])}</p>`:""}`
     :kd==="sub"?`<p class="logmajor sub"><span>${cn.n}</span><small>${t.logUpd(e.v)}</small></p>`:"";
-  m.innerHTML=`${head}<p class="logkicker mono">${logDate(e.d)}</p><h2 class="logtitle"><span class="mono">${e.v}</span> ${esc(e.t[k]||e.t[1])}</h2>${verUse(e.v)}${sec("n","n")}${sec("i","i")}${sec("f","f")}${e.link?`<p style="margin:0"><a class="btn plain" href="${e.link[0]}" target="_blank" rel="noopener" title="${esc(e.link[1][k]||e.link[1][1])}" aria-label="${esc(e.link[1][k]||e.link[1][1])}"><span class="betalogo">${HMARK()}<b>Hulko</b><i>BETA</i></span></a></p>`:""}`;
+  m.innerHTML=`${head}<p class="logkicker mono">${logDate(e.d)}</p><h2 class="logtitle"><span class="mono">${e.v}</span> ${esc(e.t[k]||e.t[1])}</h2>${verUse(e.v)}${sec("n","n")}${sec("i","i")}${sec("f","f")}${e.link?betaBtn():""}`;
   if(anim&&!noMotion())m.animate([{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:260,easing:"cubic-bezier(.2,.8,.2,1)"});
 }
 function openLog(){

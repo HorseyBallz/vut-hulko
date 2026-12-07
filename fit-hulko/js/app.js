@@ -959,8 +959,18 @@ function endHtml(){
 }
 // the whole-study view only adds the game-over line; the year and semester verdicts already say it
 function failNote(){const o=fails().over,t=L();return o?`<div class="verdict bad">${t.crOver(t.overWhy(...o))}</div>`:""}
-// the beta portal button sits under the version list too, so it stays reachable once 4.9.0 is no longer the newest log entry
-const betaBtn=()=>{const e=CHANGELOG.find(x=>x.link),k=LI();if(!e)return"";const l=esc(e.link[1][k]||e.link[1][1]);return`<a class="btn plain logbeta" href="${e.link[0]}" target="_blank" rel="noopener" title="${l}" aria-label="${l}"><span class="betalogo">${HMARK()}<b>Hulko</b><i>BETA</i></span></a>`};
+// the beta portal button sits under the version list too, so it stays reachable once 4.9.0 is no longer the newest log entry;
+// the warning sign beside it (its own button, so it never opens the link) says the beta closes after 31 Dec 2026
+const betaBtn=()=>{const e=CHANGELOG.find(x=>x.link),k=LI(),w=L().betaEndT;if(!e)return"";const l=esc(e.link[1][k]||e.link[1][1]);return`<div class="logbeta"><a class="btn plain" href="${e.link[0]}" target="_blank" rel="noopener" title="${l}" aria-label="${l}"><span class="betalogo">${HMARK()}<b>Hulko</b><i>BETA</i></span></a><button type="button" class="betawarn" data-betaend title="${w}" aria-label="${w}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.5 20h19ZM12 10v4.5M12 17.5v.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`};
+function openBetaEnd(){
+  closeModal();const t=L(),d=new Date(2026,11,31).toLocaleDateString(LOC(),{day:"numeric",month:"long",year:"numeric"});
+  const m=document.createElement("div");m.className="modal";m.id="modal";m.dataset.kind="exit";
+  m.innerHTML=`<div class="mbox imp" role="dialog" aria-modal="true" aria-labelledby="m-title"><h2 id="m-title">${t.betaEndT}</h2><p>${t.betaEndD(d)}</p>
+    <div class="acts"><button class="btn" type="button" id="m-cancel">${t.close}</button></div></div>`;
+  document.body.append(m);
+  m.addEventListener("click",e=>{if(e.target===m)closeModal(true)});m.querySelector("#m-cancel").onclick=()=>closeModal(true);
+  document.addEventListener("keydown",modalKey);m.querySelector("#m-cancel").focus();
+}
 const reorderLink=key=>S.order&&S.order[key]?` <button type="button" class="linkbtn reord" data-reorder="${key}">↺ ${L().resetOrder}</button>`:"";
 // each row takes the height of its tallest closed card; an open card is measured with its next-step line showing, as it looks closed
 function alignRows(){
@@ -1049,7 +1059,7 @@ function render(){
   document.getElementById("sems").innerHTML=h;
   alignRows();syncPulses();requestAnimationFrame(syncPulses);
   renderHistory();
-  document.getElementById("foot-txt").innerHTML=`<h3>${t.gradesH}</h3><div class="grades">${gradeChips()}</div>${advBtn()}<p class="madeby">Made by Filipko &amp; Claude</p><p class="unoff">${t.gateNote}</p>${userCount?`<p class="users" id="users">${t.usersL(userCount)}</p>`:""}<p class="appver mono" title="${t.verTip}">${t.verLbl(APP_VER,new Date(APP_DATE+"T12:00:00").toLocaleDateString(LOC(),{day:"numeric",month:"short",year:"numeric"}))}</p><a class="footrep" href="https://github.com/HorseyBallz/fit-hulko/issues/new" target="_blank" rel="noopener" title="${t.repDesc}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>${t.repT}</a>`;
+  document.getElementById("foot-txt").innerHTML=`<h3>${t.gradesH}</h3><div class="grades">${gradeChips()}</div>${advBtn()}<p class="madeby">Made by Filipko &amp; Claude</p><p class="unoff">${t.gateNote}</p>${userCount?`<p class="users" id="users">${t.usersL(userCount)}</p>`:""}<p class="appver mono" title="${t.verTip}">${t.verLbl(APP_VER,new Date(APP_DATE+"T12:00:00").toLocaleDateString(LOC(),{day:"numeric",month:"short",year:"numeric"}))}</p><a class="footrep" href="https://github.com/HorseyBallz/vut-hulko/issues/new?title=%5BFIT%5D%20" target="_blank" rel="noopener" title="${t.repDesc}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>${t.repT}</a>`;
   animateChanges();
 }
 

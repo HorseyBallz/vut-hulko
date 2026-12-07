@@ -315,6 +315,7 @@ document.addEventListener("click",e=>{
   if(b.id==="inst-btn"){installApp();return}
   if(b.id==="log-open"){openLog();return}
   if(b.id==="log-back"){closeLog();return}
+  if(b.dataset.betaend!=null){openBetaEnd();return}
   if(b.id==="set-btn2"){openSettings();return}
   if(b.dataset.logv!=null){logSel=+b.dataset.logv;renderLog(true);if(innerWidth<760)document.getElementById("logmain").scrollIntoView({behavior:noMotion()?"auto":"smooth",block:"start"});return}
   if(b.id==="ed-done"){exitEdit();return}

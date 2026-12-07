@@ -3,6 +3,9 @@
 const CODENAMES_CS={4:"Pojmenovaná podle orloje na náměstí Svobody v Brně, protože verze 4 je celá o čase: termíny zkoušek, odevzdání a odpočty.",
   5:"Pojmenovaná podle vily Tugendhat v brněnských Černých Polích, funkcionalistického domu od Miese van der Rohe, protože verze 5 je o pořádku a jasnosti: klidnější, oficiálnější vzhled a zábava v samostatném režimu."};
 const CHANGELOG_CS={
+"5.1.1":{t:"Rozloučení s betou",
+ i:["Historie verzí: výstražná značka vedle tlačítka Hulko Beta říká, že beta stránka končí po 31. prosinci 2026",
+  "Nahlásit problém otevře společný repozitář Hulka na GitHubu, s FIT už v názvu"]},
 "5.1.0":{t:"Méně překvapení",
  n:["Nastavení → Automatické zamknutí: Hulko skryje body po 15 minutách bez používání, po hodině nebo nikdy",
   "Motiv má třetí možnost, Auto, takže Hulko znovu následuje světlý nebo tmavý režim systému",

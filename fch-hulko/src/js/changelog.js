@@ -2,7 +2,7 @@
 // like an app release: small fixes go into the current version, a new feature set gets the next number (3.5 → 3.6),
 // a big change starts a new major (3.x → 4.0)
 // FCH has its own version line: it shares the FIT, FSI and FEKT trackers' code but is a new app, so it starts at 1.0.0
-const APP_VER="1.0.0",APP_DATE="2026-12-05";
+const APP_VER="1.0.1",APP_DATE="2026-12-08";
 // every major version is named after a Brno landmark, the way macOS versions are named after places in California:
 // its x.0 opens with the name in big letters, and the updates after it (x.1, x.2 …) wear the same colours, quieter
 const CODENAMES={1:{n:"Mendel",why:["Named after Gregor Mendel, who worked out the laws of heredity in the garden of the Augustinian abbey in Old Brno, because version 1 is where the FCH tracker's line begins.","Pomenovaná podľa Gregora Mendela, ktorý v záhrade augustiniánskeho kláštora na Starom Brne objavil zákony dedičnosti, lebo verzia 1 je miesto, kde sa začína rod trackera pre FCH."]}};
@@ -12,6 +12,13 @@ const codeOf=e=>CODENAMES[parseInt(e.v,10)];
    v = version; major = a major update (glows in the list and opens with its codename); n / i / f = new / improved /
    fixed, each item [English, Slovak, Czech] */
 const CHANGELOG=[
+ {v:"1.0.1",d:"2026-12-08",t:["Smoother details","Plynulejšie detaily","Plynulejší detaily"],
+  i:[["Closing Settings, Search or the advent calendar, or picking a colour, puts keyboard focus back where it was","Po zatvorení Nastavení, Hľadania alebo adventného kalendára a po výbere farby sa fokus klávesnice vráti tam, kde bol","Po zavření Nastavení, Hledání nebo adventního kalendáře a po výběru barvy se fokus klávesnice vrátí tam, kde byl"],
+     ["After you put off an update, its dot also shows on the Settings button in the phone's bottom bar, and the message flies to a button you can see","Keď aktualizáciu odložíš, jej bodka sa ukáže aj na tlačidle Nastavenia v dolnej lište telefónu a správa odletí k tlačidlu, ktoré vidíš","Když aktualizaci odložíš, její tečka se ukáže i na tlačítku Nastavení ve spodní liště telefonu a zpráva odletí k tlačítku, které vidíš"]],
+  f:[["Dark mode shows from the first moment, without a light flash when Hulko opens","Tmavý režim je tu od prvej chvíle, bez svetlého bliknutia pri otvorení Hulka","Tmavý režim je tu od první chvíle, bez světlého bliknutí při otevření Hulka"],
+     ["Switching the theme or the colour changes everything at once, without cards fading through grey","Prepnutie motívu alebo farby zmení všetko naraz, bez toho, aby karty preblikli cez sivú","Přepnutí motivu nebo barvy změní všechno naráz, bez toho, aby karty problikly šedou"],
+     ["Christmas decorations come and go on time, even if Hulko stays open over 1 December or 6 January","Vianočná výzdoba príde a odíde načas, aj keď Hulko zostane otvorené cez 1. december alebo 6. január","Vánoční výzdoba přijde a odejde včas, i když Hulko zůstane otevřené přes 1. prosinec nebo 6. leden"],
+     ["Calendar export: a line break in a date's name no longer breaks the event","Export do kalendára: zalomenie riadka v názve termínu už udalosť nepokazí","Export do kalendáře: zalomení řádku v názvu termínu už událost nepokazí"]]},
  {v:"1.0.0",d:"2026-12-05",major:1,t:["Hulko for FCH","Hulko pre FCH","Hulko pro FCH"],
   n:[["Hulko comes to FCH: the tracker FIT, FSI and FEKT students use, now for all 8 FCH bachelor's programmes. Points, course credits, exams and credits in one place, in English, Slovak and Czech","Hulko prichádza na FCH: tracker, ktorý používajú študenti FIT, FSI a FEKT, teraz pre všetkých 8 bakalárskych programov FCH. Body, zápočty, skúšky a kredity na jednom mieste, po anglicky, slovensky aj česky","Hulko přichází na FCH: tracker, který používají studenti FIT, FSI a FEKT, teď pro všech 8 bakalářských programů FCH. Body, zápočty, zkoušky a kredity na jednom místě, anglicky, slovensky i česky"],
      ["Every programme from VUT's 2026/27 plans, with its specialisations: pick yours when you first open Hulko, or later in Settings","Každý program podľa plánov VUT na 2026/27, aj so špecializáciami: vyber si svoj pri prvom otvorení Hulka alebo neskôr v Nastaveniach","Každý program podle plánů VUT na 2026/27, i se specializacemi: vyber si svůj při prvním otevření Hulka nebo později v Nastavení"],

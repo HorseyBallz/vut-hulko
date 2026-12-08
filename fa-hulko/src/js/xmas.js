@@ -16,9 +16,11 @@ function xApply(){
     const f=(a,b)=>(a+Math.random()*(b-a)).toFixed(1);
     document.body.insertAdjacentHTML("beforeend",`<div class="xlights" aria-hidden="true"></div><div class="xsnow" aria-hidden="true">${
       Array.from({length:18},()=>`<i style="left:${f(0,100)}%;width:${f(4,8)}px;animation-duration:${f(11,22)}s;animation-delay:-${f(0,22)}s"></i>`).join("")}</div>`);
-  }
+  }else if(!on)document.querySelectorAll(".xlights,.xsnow").forEach(e=>e.remove()); // the season ended while the app was open
 }
 xApply();
+// an app left open across 1 December or 6 January (phones keep it for days) looks again whenever it comes back to the screen
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)xApply()});
 // a reset with the settings (resetStudy) turns every part back on
 function xReset(){xOff=[];try{localStorage.removeItem(XOFF_KEY)}catch(e){}xApply()}
 // the switches in Settings and the button in the footer

@@ -51,6 +51,8 @@ async function checkVersion(){
   try{const r=await fetch("/api/version",{cache:"no-store"});if(!r.ok)throw r;const j=await r.json();if(!/^\d+\.\d+\.\d+$/.test(j.latest||""))return;verLatest=j.latest}catch(e){verAt=0;return}
   verShow();
 }
+// every Settings button: the header gear, Version history's, and the phone bottom bar's
+const setBtns=()=>[document.querySelector('#bbar [data-jump="settings"]'),document.getElementById("set-btn"),document.getElementById("set-btn2")];
 function verShow(){
   // Cancel on the band hides it for this visit (verSkip); the next start or a newer version brings it back
   const t=L(),nw=verLatest&&verNewer(verLatest,APP_VER)&&verSkip!==verLatest;
@@ -58,7 +60,7 @@ function verShow(){
   if(nw&&!b){b=document.createElement("div");b.id="updband";b.className="updband";b.setAttribute("role","status");document.body.append(b)}
   // after Cancel the Settings gear keeps a yellow dot until Settings is opened (verSetHint)
   const out=verLatest&&verNewer(verLatest,APP_VER);
-  ["set-btn","set-btn2"].forEach(i=>document.getElementById(i)?.classList.toggle("upddot",!!(out&&verDot)));
+  setBtns().forEach(e=>e?.classList.toggle("upddot",!!(out&&verDot)));
   if(b){b.hidden=!nw;if(nw)b.innerHTML=`<span>${t.upNew(verLatest)}</span><button type="button" class="btn ghost" id="upd-no">${t.upCancel}</button><button type="button" class="btn" id="upd-go">${t.upBtn}</button>`}
   verChip();
 }
@@ -99,7 +101,8 @@ function verCancel(){
   else verShow();
   x.animate([{opacity:0,transform:"translateX(-50%) translateY(8px) scale(.96)"},{opacity:1,transform:"translateX(-50%)"}],{duration:340,delay:120,easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"});
   setTimeout(()=>{
-    const g=["set-btn","set-btn2"].map(i=>document.getElementById(i)).find(e=>e&&e.offsetParent);
+    // the Settings button you can see: the phone's bottom bar, else a gear on screen (the header's scrolls away)
+    const g=setBtns().find(e=>{if(!e||!e.offsetParent)return false;const q=e.getBoundingClientRect();return q.bottom>0&&q.top<innerHeight});
     if(!g){dot();x.animate([{opacity:1},{opacity:0}],{duration:400,easing:"ease-in",fill:"forwards"}).onfinish=bye;return}
     const r=x.getBoundingClientRect(),q=g.getBoundingClientRect(),dx=q.left+q.width/2-(r.left+r.width/2),dy=q.top+q.height/2-(r.top+r.height/2);
     x.animate([{transform:"translateX(-50%)",opacity:1},

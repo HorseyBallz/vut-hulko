@@ -638,7 +638,7 @@ function exportIcs(){
   const t=L(),list=allDates();if(!list.length)return;
   const p=x=>String(x).padStart(2,"0"),now=new Date();
   const stamp=`${now.getUTCFullYear()}${p(now.getUTCMonth()+1)}${p(now.getUTCDate())}T${p(now.getUTCHours())}${p(now.getUTCMinutes())}${p(now.getUTCSeconds())}Z`;
-  const e=v=>String(v).replace(/[\\;,]/g,m=>"\\"+m).replace(/\n/g,"\\n");
+  const e=v=>String(v).replace(/[\\;,]/g,m=>"\\"+m).replace(/\r\n?|\n/g,"\\n"); // a bare CR would end the line early in a calendar
   const ev=list.map(x=>{const [y,m,d]=x.iso.split("-").map(Number),nx=new Date(y,m-1,d+1);
     const when=x.m!=null?[`DTSTART:${y}${p(m)}${p(d)}T${p(Math.floor(x.m/60))}${p(x.m%60)}00`,`DURATION:PT1H`]:[`DTSTART;VALUE=DATE:${y}${p(m)}${p(d)}`,`DTEND;VALUE=DATE:${nx.getFullYear()}${p(nx.getMonth()+1)}${p(nx.getDate())}`];
     // reminders: a day and an hour before; a date without a time gets 9:00 the day before and 7:00 that morning

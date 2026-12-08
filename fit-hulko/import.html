@@ -4,7 +4,8 @@ p{margin:0 16px 14px;text-align:center}button{display:block;margin:0 auto;border
 <script>
 // hulko.xyz moved to fit.hulko.xyz, which has its own browser storage. hulko.xyz forwards here (functions/_middleware.js); if this
 // browser has no tracker here yet, the data it saved on hulko.xyz is copied over via the hidden hulko.xyz/export, then the tracker opens.
-let to="/";try{const u=new URL(new URLSearchParams(location.search).get("to")||"/",location.origin);if(u.origin===location.origin)to=u.pathname+u.search}catch(e){}
+// the full address, not just the path: a path like //example.com (from ?to=/.//example.com) would go to another site
+let to="/";try{const u=new URL(new URLSearchParams(location.search).get("to")||"/",location.origin);if(u.origin===location.origin)to=u.origin+u.pathname+u.search}catch(e){}
 const go=()=>location.replace(to+location.hash);
 let has=true;try{has=localStorage.getItem("fit-index-state-v1")!==null}catch(e){}
 if(has)go();else{

@@ -1,7 +1,7 @@
 /* ---------- App version: the newest entry of the version log (data auto-saves do not count) ---------- */
 // like an app release: small fixes go into the current version, a new feature set gets the next number (3.5 → 3.6),
 // a big change starts a new major (3.x → 4.0)
-const APP_VER="5.1.1",APP_DATE="2026-12-07";
+const APP_VER="5.1.2",APP_DATE="2026-12-08";
 // every major version is named after a Brno landmark, the way macOS versions are named after places in California:
 // its x.0 opens with the name in big letters, and the updates after it (x.1, x.2 …) wear the same colours, quieter
 const CODENAMES={5:{n:"Tugendhat",why:["Named after Villa Tugendhat in Brno's Černá Pole, the functionalist house by Mies van der Rohe, because version 5 is about order and clarity: a calmer, more official look, with the fun kept in its own mode.","Pomenovaná podľa vily Tugendhat v brnianskych Černých Poliach, funkcionalistického domu od Miesa van der Rohe, lebo verzia 5 je o poriadku a jasnosti: pokojnejší, oficiálnejší vzhľad a zábava v samostatnom režime."]},4:{n:"Orloj",why:["Named after the astronomical clock on Brno's Freedom Square, because version 4 is all about time: exam dates, deadlines and countdowns.","Pomenovaná podľa orloja na náměstí Svobody v Brne, lebo verzia 4 je celá o čase: termíny skúšok, odovzdania a odpočty."]}};
@@ -11,6 +11,12 @@ const codeOf=e=>CODENAMES[parseInt(e.v,10)];
    v = version; major = a major update (glows in the list and opens with its codename); n / i / f = new / improved /
    fixed, each item [English, Slovak] */
 const CHANGELOG=[
+ {v:"5.1.2",d:"2026-12-08",t:["Safer links","Bezpečnejšie odkazy"],
+  i:[["Linking a device to sync, by QR code, link or a typed code, now asks first and says that whoever has the code can read and change the synced copy","Pripojenie zariadenia k synchronizácii QR kódom, odkazom alebo zadaným kódom sa najprv opýta a povie, že kto má kód, môže synchronizovanú kópiu čítať aj meniť"],
+     ["An older version opens only when you pick it in Version history; a link straight to one opens the newest instead, so your data stays as it is","Staršia verzia sa otvorí len po výbere v Histórii verzií; odkaz priamo na ňu otvorí radšej najnovšiu, takže tvoje údaje zostanú, ako sú"],
+     ["The user count and cloud sync ask far less of the database, so they keep working on busy days","Počítadlo používateľov a synchronizácia v cloude zaťažujú databázu oveľa menej, takže fungujú aj v rušné dni"]],
+  f:[["Dark mode shows from the first moment, without a light flash when Hulko opens","Tmavý režim je tu od prvej chvíle, bez svetlého bliknutia pri otvorení Hulka"],
+     ["The page that brings your data over from hulko.xyz only ever opens fit.hulko.xyz","Stránka, ktorá prenáša tvoje údaje z hulko.xyz, otvorí vždy len fit.hulko.xyz"]]},
  {v:"5.1.1",d:"2026-12-07",t:["Beta farewell","Rozlúčka s betou"],
   i:[["Version history: a warning sign next to the Hulko Beta button says the beta site closes after 31 December 2026","História verzií: výstražná značka vedľa tlačidla Hulko Beta hovorí, že beta stránka končí po 31. decembri 2026"],
      ["Report a problem opens the shared Hulko repository on GitHub, with FIT already in the title","Nahlásiť problém otvorí spoločný repozitár Hulka na GitHube, s FIT už v názve"]]},

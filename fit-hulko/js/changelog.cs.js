@@ -3,6 +3,12 @@
 const CODENAMES_CS={4:"Pojmenovaná podle orloje na náměstí Svobody v Brně, protože verze 4 je celá o čase: termíny zkoušek, odevzdání a odpočty.",
   5:"Pojmenovaná podle vily Tugendhat v brněnských Černých Polích, funkcionalistického domu od Miese van der Rohe, protože verze 5 je o pořádku a jasnosti: klidnější, oficiálnější vzhled a zábava v samostatném režimu."};
 const CHANGELOG_CS={
+"5.1.2":{t:"Bezpečnější odkazy",
+ i:["Připojení zařízení k synchronizaci QR kódem, odkazem nebo zadaným kódem se nejdřív zeptá a řekne, že kdo má kód, může synchronizovanou kopii číst i měnit",
+  "Starší verze se otevře jen po výběru v Historii verzí; odkaz přímo na ni otevře raději nejnovější, takže tvoje data zůstanou, jak jsou",
+  "Počítadlo uživatelů a synchronizace v cloudu zatěžují databázi mnohem méně, takže fungují i ve vytížené dny"],
+ f:["Tmavý režim je tu od první chvíle, bez světlého bliknutí při otevření Hulka",
+  "Stránka, která přenáší tvoje data z hulko.xyz, otevře vždy jen fit.hulko.xyz"]},
 "5.1.1":{t:"Rozloučení s betou",
  i:["Historie verzí: výstražná značka vedle tlačítka Hulko Beta říká, že beta stránka končí po 31. prosinci 2026",
   "Nahlásit problém otevře společný repozitář Hulka na GitHubu, s FIT už v názvu"]},

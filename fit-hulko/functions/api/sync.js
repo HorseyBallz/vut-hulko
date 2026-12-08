@@ -1,7 +1,7 @@
 // Cloud sync (opt-in in Settings). The browser encrypts its data before sending it, with a key that never leaves the
 // user's devices; this only keeps the encrypted text under an id made from that key, with a revision number so two
 // devices can't overwrite each other unknowingly. GET reads, PUT writes (409 when the revision moved on), DELETE
-// removes. Same D1 database as the user counter (USERS); the table is made on first use.
+// removes. Same D1 database as the user counter (USERS); the table and its index are made on first use.
 const ID = /^[0-9a-f]{32}$/;
 const MAX = 200000;
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
@@ -12,7 +12,9 @@ async function query(db, run) {
   try { return await run(); }
   catch (e) {
     if (!/no such table/i.test(String(e && e.message))) throw e;
-    await db.prepare("CREATE TABLE IF NOT EXISTS sync (id TEXT PRIMARY KEY, rev INTEGER NOT NULL, data TEXT NOT NULL, at INTEGER NOT NULL)").run();
+    // the index lets the hourly cap below read only the last hour's rows instead of the whole table
+    await db.batch([db.prepare("CREATE TABLE IF NOT EXISTS sync (id TEXT PRIMARY KEY, rev INTEGER NOT NULL, data TEXT NOT NULL, at INTEGER NOT NULL)"),
+      db.prepare("CREATE INDEX IF NOT EXISTS sync_at ON sync (at)")]);
     return run();
   }
 }

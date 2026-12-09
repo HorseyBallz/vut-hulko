@@ -193,8 +193,13 @@ function spinMark(svg,D=1400,turns=1){
 }
 document.addEventListener("pointerover",e=>{const s=e.target.closest&&e.target.closest(".hlogo,.tri");if(s)spinMark(s,1800,3)});
 const TRI=()=>HMARK("tri");
+// keyboard focus goes back to where it was when a pop-up or Settings closes (it used to drop to <body>): the last control
+// focused outside them, if it is still there; a pop-up opened right after takes focus as before
+let lastOut=null;document.addEventListener("focusin",e=>{if(!e.target.closest(".modal,#settings"))lastOut=e.target});
+function focusBack(){const a=document.activeElement;if(lastOut&&lastOut.isConnected&&(!a||a===document.body||a.closest(".modal,#settings")))lastOut.focus({preventScroll:true})}
 function closeModal(fall){
   const m=document.getElementById("modal");document.removeEventListener("keydown",modalKey);if(!m)return;
+  focusBack();
   if(!fall||noMotion()){m.remove();return}
   if(m.dataset.closing)return;m.dataset.closing=1;m.id="";
   if(m.dataset.kind==="exit"||!funFx()){fadeOut(m);return}

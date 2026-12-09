@@ -975,9 +975,10 @@ input.optq{width:100%;background:var(--paper);border:1px solid var(--line);borde
 @media (prefers-reduced-motion:no-preference){.updband{animation:updpop .5s cubic-bezier(.2,1.4,.4,1) both}}
 @keyframes updpop{from{opacity:0;transform:translateX(-50%) translateY(28px) scale(.9)}60%{opacity:1}}
 /* after Cancel: the gear the band flew into pings in the button yellow and keeps a dot; Settings' update row lights up */
-.gear.upddot{position:relative}
-.gear.upddot::after{content:"";position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:var(--pri);box-shadow:0 0 0 2px var(--paper)}
-.gear.updping{animation:updping .9s ease-out 3}
+.gear.upddot,.bbar .upddot{position:relative}
+.gear.upddot::after,.bbar .upddot::after{content:"";position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:var(--pri);box-shadow:0 0 0 2px var(--paper)}
+.bbar .upddot::after{top:0;right:calc(50% - 16px)}
+.gear.updping,.bbar .updping{animation:updping .9s ease-out 3}
 @keyframes updping{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--pri) 75%,transparent)}to{box-shadow:0 0 0 14px color-mix(in srgb,var(--pri) 0%,transparent)}}
 .setrow.updflash{position:relative;isolation:isolate}
 .setrow.updflash::before{content:"";position:absolute;inset:4px -8px;border-radius:9px;background:var(--pri);opacity:0;z-index:-1;pointer-events:none;animation:updflash 1.8s ease-out}
@@ -1010,3 +1011,5 @@ input.optq{width:100%;background:var(--paper);border:1px solid var(--line);borde
 :root:not([data-fun]) .gameover .btn{background:var(--pri);border-color:var(--pri);color:var(--on-pri)}
 :root:not([data-fun]) .gameover .btn.plain{background:transparent;border-color:var(--line);color:var(--ink)}
 :root:not([data-fun]) .gameover .linkbtn{color:var(--muted)}
+/* a theme or accent switch is one change (applyTheme sets .theming for two frames) */
+.theming *,.theming *::before,.theming *::after{transition:none!important}

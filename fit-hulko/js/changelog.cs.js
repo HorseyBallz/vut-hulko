@@ -3,6 +3,13 @@
 const CODENAMES_CS={4:"Pojmenovaná podle orloje na náměstí Svobody v Brně, protože verze 4 je celá o čase: termíny zkoušek, odevzdání a odpočty.",
   5:"Pojmenovaná podle vily Tugendhat v brněnských Černých Polích, funkcionalistického domu od Miese van der Rohe, protože verze 5 je o pořádku a jasnosti: klidnější, oficiálnější vzhled a zábava v samostatném režimu."};
 const CHANGELOG_CS={
+"5.1.3":{t:"Plynulejší detaily",
+ i:["Po zavření Nastavení, Hledání nebo adventního kalendáře a po výběru barvy se fokus klávesnice vrátí tam, kde byl",
+  "Když aktualizaci odložíš, její tečka se ukáže i na tlačítku Nastavení ve spodní liště telefonu a zpráva odletí k tlačítku, které vidíš",
+  "Data z Historie verzí a ze synchronizace se před zobrazením kontrolují přísněji"],
+ f:["Přepnutí motivu nebo barvy změní všechno naráz, bez toho, aby karty problikly šedou",
+  "Vánoční výzdoba přijde a odejde včas, i když Hulko zůstane otevřené přes 1. prosinec nebo 6. leden",
+  "Export do kalendáře: zalomení řádku v názvu termínu už událost nepokazí"]},
 "5.1.2":{t:"Bezpečnější odkazy",
  i:["Připojení zařízení k synchronizaci QR kódem, odkazem nebo zadaným kódem se nejdřív zeptá a řekne, že kdo má kód, může synchronizovanou kopii číst i měnit",
   "Starší verze se otevře jen po výběru v Historii verzí; odkaz přímo na ni otevře raději nejnovější, takže tvoje data zůstanou, jak jsou",

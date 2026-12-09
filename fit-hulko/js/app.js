@@ -1106,6 +1106,8 @@ function setFavicon(a){
 // light / dark is kept per device; auto forgets the choice, so the page follows the system again
 function setTheme(m){try{m==="auto"?localStorage.removeItem("fit-theme"):localStorage.setItem("fit-theme",m)}catch(e){}applyTheme()}
 function applyTheme(){
+  // one change, not a 300 ms fade of every card and border through grey: transitions stay off for two frames (app.css .theming)
+  const h=document.documentElement;h.classList.add("theming");requestAnimationFrame(()=>requestAnimationFrame(()=>h.classList.remove("theming")));
   let m=null;try{m=localStorage.getItem("fit-theme")}catch(e){}
   // no saved choice (Auto): the page follows the system's light or dark mode
   if(m)document.documentElement.setAttribute("data-mode",m);else document.documentElement.removeAttribute("data-mode");
@@ -1117,7 +1119,10 @@ function applyTheme(){
   else{const c=ACC[a][dark?1:0];st.setProperty("--pri",c);st.setProperty("--accent",c);st.setProperty("--wmark",c);st.setProperty("--on-pri",dark?"#0c0c0c":a==="yellow"?"#1a1300":"#fff");
     st.setProperty("--accent-soft",`color-mix(in srgb,${c} 14%,var(--card))`)}
   setFavicon(a);
+  // the swatches are drawn again; the one that had focus (just clicked or picked by keyboard) gets it back
+  const fs=document.activeElement?.closest?.(".swatches .sw"),fc=fs?.parentElement,fk=fs?.dataset.acc;
   document.querySelectorAll(".swatches").forEach(e=>{e.innerHTML=swHtml(dark);e.setAttribute("aria-label",L().accT)});
+  if(fc)fc.querySelector(`[data-acc="${fk}"]`)?.focus({preventScroll:true});
   document.getElementById("th-light").setAttribute("aria-pressed",m==="light");
   document.getElementById("th-dark").setAttribute("aria-pressed",m==="dark");
   document.getElementById("th-auto").setAttribute("aria-pressed",!m);

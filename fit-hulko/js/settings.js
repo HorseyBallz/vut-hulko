@@ -55,7 +55,7 @@ function openSettings(){
 // fades out like the exit pop-up; instant when animations are off (or when the page locks)
 function closeSettings(now){
   const m=document.getElementById("settings");if(m.hidden||m.dataset.closing)return;
-  document.removeEventListener("keydown",settingsKey);
+  document.removeEventListener("keydown",settingsKey);focusBack();
   ["set-btn","set-btn2"].forEach(i=>document.getElementById(i).setAttribute("aria-expanded","false"));
   const end=()=>{m.hidden=true;delete m.dataset.closing;m.getAnimations({subtree:true}).forEach(a=>a.cancel())};
   if(now||noMotion())return end();
@@ -94,7 +94,7 @@ function openReset(step){
   closeModal();const t=L(),fac=step==="restore"?bkFac(pendingBk):"";
   if(fac==="bad"){pendingBk=null;return toastMsg(t.bkFacBad,4200,true)}
   const m=document.createElement("div");m.className="modal";m.id="modal";m.dataset.step=step;if(["exit","restore","over","overexit","pin","pinback"].includes(step))m.dataset.kind="exit";
-  const txt=step==="pin"?[t.pinT(verPick),t.pinB+" "+(verNewer("2.1.0",verPick)?t.pinWayOld:t.pinWay),t.pinYes]:step==="pinback"?[t.pbT(pinBack.v),t.pbB,t.pbRestore,t.pbKeep]:step==="over"?[t.goOverT,t.goOverB,t.goOverYes]:step==="overexit"?[t.goExitT,t.goOverB,t.goOverYes]:step==="exit"?[t.exTitle,t.exBody,t.exYes]:step==="restore"?(pendingBk.sync?[t.syncQT,t.syncQB+(fac?" "+t.bkFacOdd:""),t.syncQYes]:[t.bkQTitle,t.bkQBody(pendingBk.when)+(fac?" "+t.bkFacOdd:""),t.bkYes]):step===1?[t.r1Title,t.r1Body,t.r1Yes]:[t.r2Title,t.r2Body,t.r2Yes];
+  const txt=step==="pin"?[t.pinT(verPick),t.pinB+" "+(verNewer("2.1.0",verPick)?t.pinWayOld:t.pinWay),t.pinYes]:step==="pinback"?[t.pbT(esc(pinBack.v)),t.pbB,t.pbRestore,t.pbKeep]:step==="over"?[t.goOverT,t.goOverB,t.goOverYes]:step==="overexit"?[t.goExitT,t.goOverB,t.goOverYes]:step==="exit"?[t.exTitle,t.exBody,t.exYes]:step==="restore"?(pendingBk.sync?[t.syncQT,t.syncQB+(fac?" "+t.bkFacOdd:""),t.syncQYes]:[t.bkQTitle,t.bkQBody(pendingBk.when)+(fac?" "+t.bkFacOdd:""),t.bkYes]):step===1?[t.r1Title,t.r1Body,t.r1Yes]:[t.r2Title,t.r2Body,t.r2Yes];
   m.innerHTML=`<div class="mbox${step===2?" lvl2":""}" role="alertdialog" aria-modal="true" aria-labelledby="m-title" aria-describedby="m-body">${TRI()}
     <h2 id="m-title">${txt[0]}</h2><p id="m-body">${esc(txt[1])}${syncGet()&&[1,2,"over","overexit"].includes(step)?" "+esc(t.syncResetNote):""}</p>${step===2||step==="over"||step==="overexit"?`<label class="mall"><input type="checkbox" id="m-all"><span>${t.goAll}</span></label>`:""}
     <div class="acts"><button class="btn plain" type="button" id="m-cancel">${txt[3]||t.cancel}</button><button class="btn danger" type="button" id="m-yes">${txt[2]}</button></div></div>`;
@@ -361,7 +361,8 @@ document.getElementById("bk-file").addEventListener("change",e=>{const f=e.targe
    them. Every saved change is sent; other devices fetch it when they come back to the page and every 30 seconds. */
 const SYNC_KEY="fit-sync";let pendingSync=null,syncT=0,syncBusy=false,syncDirty=false,syncQuiet=false,syncReady=false;
 const syncCan=()=>!window.claude&&window.isSecureContext&&/^https?:$/.test(location.protocol)&&!!(window.crypto&&crypto.subtle);
-function syncGet(){try{const o=JSON.parse(localStorage.getItem(SYNC_KEY)||"null");return o&&o.k?o:null}catch(e){return null}}
+// only a key this app could have made (32 bytes, base64url): it goes into the page and the QR code as it is
+function syncGet(){try{const o=JSON.parse(localStorage.getItem(SYNC_KEY)||"null");return o&&/^[A-Za-z0-9_-]{43}$/.test(o.k)?o:null}catch(e){return null}}
 function syncPut(o){try{o?localStorage.setItem(SYNC_KEY,JSON.stringify(o)):localStorage.removeItem(SYNC_KEY)}catch(e){}}
 async function syncKeys(k){const raw=b64u.dec(k),h=new Uint8Array(await crypto.subtle.digest("SHA-256",raw));
   return {id:[...h.slice(0,16)].map(b=>b.toString(16).padStart(2,"0")).join(""),key:await crypto.subtle.importKey("raw",raw,"AES-GCM",false,["encrypt","decrypt"])}}

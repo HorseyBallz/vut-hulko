@@ -368,7 +368,8 @@ document.addEventListener("click",e=>{
   if(b.dataset.addopt){const s=b.dataset.addopt,v=b.dataset.c;if(!v)return;
     if(addOptional(v,s)){const r=cs(v);r.status=s===cur()?"enrolled":"planned";S.open=S.open||{};S.open[v]=1;logIt({c:v,f:"addc"})}glide();changed();return}
   if(b.dataset.addel){const s=b.dataset.addel,g=id=>document.getElementById(id);
-    const c=g("el-c-"+s).value.trim().toUpperCase(),n=g("el-n-"+s).value.trim(),cr=parseInt(g("el-cr-"+s).value,10),t=g("el-t-"+s).value;
+    // the code as typed: some faculties' codes hold small letters (FP's epP, FaVU's 1AutIl)
+    const c=g("el-c-"+s).value.trim(),n=g("el-n-"+s).value.trim(),cr=parseInt(g("el-cr-"+s).value,10),t=g("el-t-"+s).value;
     if(!CODE.test(c)||c in {}||allCourses().some(x=>x.c===c))return g("el-c-"+s).focus(); if(!(cr>0))return g("el-cr-"+s).focus();
     S.electives.push({c,en:n||c,sk:n||c,cr,t,s,g:"E"});logIt({c,f:"addc"});const r=cs(c);r.taken=s;r.status=s===cur()?"enrolled":"planned";S.open=S.open||{};S.open[c]=1;rerender();changed();return}
   if(b.dataset.unfail){unfail(b.dataset.unfail);return}
@@ -404,12 +405,18 @@ function migrate(){
   // no longer since 5.0; ISM since 5.0), otherwise autoStatus would set it back to enrolled
   if(!S.board1){for(const c of ["ILG","IDM"])if(S.courses[c]&&S.courses[c].status==="passed")delete S.courses[c].auto;S.board1=1}
   if(!S.board2){const r=S.courses.ISM;if(r&&r.status==="passed")delete r.auto;S.board2=1}
+  // the course pages' attendance and other conditions became tick boxes (core.js LAYOUT, 2026-12): a course already passed
+  // on its points stays passed, rather than going back to enrolled until its new box is ticked
+  if(!S.chk1){for(const d of allCourses())if((d.parts||[]).some(p=>p.check)){const r=S.courses[d.c];if(r&&r.status==="passed")delete r.auto}S.chk1=1}
   // Milestones became an opt-in window: switch it off once for everyone, after that it stays as the user sets it
   if(!S.msOpt){if(S.layout&&S.layout.off)delete S.layout.off.ms;S.msOpt=1}
   // Up next became opt-in once Dates arrived (both listed the same deadlines): off once for everyone, then as the user sets it
   if(!S.upOpt){if(S.layout&&S.layout.off)delete S.layout.off.upnext;S.upOpt=1}
   // 5.0 puts Courses first: once, for a layout still in the old default order (one arranged by hand stays as it is)
   if(!S.lay5){const o=S.layout&&S.layout.order;if(o&&o.join()===WINS_OLD.filter(w=>o.includes(w)).join())S.layout.order=WINS.slice();S.lay5=1}
+  // an optional course keeps a copy of its catalogue row (names, credits, ending, PV or not, course page): take the row of
+  // its semester as the plan has it now, so a corrected plan reaches courses added before; one of your own has no id
+  for(const e of S.electives){const x=e.id&&catRows(e.s).find(r=>r[0]===e.c);if(x)Object.assign(e,{en:x[1],sk:x[2],cr:x[3],t:x[4],g:x[5],id:x[6]})}
 }
 
 // the page behind a pop-up stays put: <html> gets .locked while settings, a dialog or the game-over screen is open

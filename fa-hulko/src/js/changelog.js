@@ -2,7 +2,7 @@
 // like an app release: small fixes go into the current version, a new feature set gets the next number (3.5 → 3.6),
 // a big change starts a new major (3.x → 4.0)
 // FA has its own version line: it shares the FIT, FSI and FEKT trackers' code but is a new app, so it starts at 1.0.0
-const APP_VER="1.0.1",APP_DATE="2026-12-08";
+const APP_VER="1.1.0",APP_DATE="2026-12-10";
 // every major version is named after a Brno landmark, the way macOS versions are named after places in California:
 // its x.0 opens with the name in big letters, and the updates after it (x.1, x.2 …) wear the same colours, quieter
 const CODENAMES={1:{n:"Tugendhat",why:["Named after Brno's Villa Tugendhat by Mies van der Rohe, with its onyx wall and curved ebony wall drawn on the mark, because version 1 lays the FA tracker's ground plan.","Pomenovaná podľa brnianskej vily Tugendhat od Miesa van der Rohe, ktorej ónyxová stena a oblúková stena z ebenu sú nakreslené na značke, lebo verzia 1 kladie pôdorys trackera pre FA."]}};
@@ -12,6 +12,19 @@ const codeOf=e=>CODENAMES[parseInt(e.v,10)];
    v = version; major = a major update (glows in the list and opens with its codename); n / i / f = new / improved /
    fixed, each item [English, Slovak, Czech] */
 const CHANGELOG=[
+ {v:"1.1.0",d:"2026-12-10",t:["By the rules","Podľa pravidiel","Podle pravidel"],
+  n:[["MAG-N and PS1-K have the attendance their course pages require for course credit as a tick box","MAG-N a PS1-K majú dochádzku, ktorú ich stránky vyžadujú na zápočet, ako políčko na zaškrtnutie","MAG-N a PS1-K mají docházku, kterou jejich stránky vyžadují k zápočtu, jako políčko k zaškrtnutí"],
+     ["A failed course of the 4th year can be retaken in a 5th year","Neúspešný predmet 4. ročníka sa dá zopakovať v 5. ročníku","Neúspěšný předmět 4. ročníku se dá zopakovat v 5. ročníku"]],
+  i:[["Your final year's deadline ends on 11 May, when FA checks your studies before the state exam","Termín posledného ročníka končí 11. mája, keď FA kontroluje štúdium pred štátnicou","Termín posledního ročníku končí 11. května, kdy FA kontroluje studium před státnicí"],
+     ["Pasting from Studis ticks PS1-K's credit tests box only once the tests reach 15 of 30 points","Vloženie zo Studisu zaškrtne políčko zápočtových testov PS1-K, až keď testy dosiahnu 15 z 30 bodov","Vložení ze Studisu zaškrtne políčko zápočtových testů PS1-K, až když testy dosáhnou 15 ze 30 bodů"],
+     ["Optional courses added earlier follow the corrected plan: credits, PV or optional, and the course page","Voliteľné predmety pridané skôr sa riadia opraveným plánom: kredity, PV alebo voliteľný a stránka predmetu","Volitelné předměty přidané dřív se řídí opraveným plánem: kredity, PV nebo volitelný a stránka předmětu"]],
+  f:[["A passed course shows its grade, points and credits again, not just a letter or “null”","Úspešný predmet zase ukazuje známku, body a kredity, nie len písmeno alebo „null“","Úspěšný předmět zase ukazuje známku, body a kredity, ne jen písmeno nebo „null“"],
+     ["Dark mode: the mark in the header is white again and easy to see, whatever the colour","Tmavý režim: značka v hlavičke je zase biela a dobre viditeľná, nech je farba akákoľvek","Tmavý režim: značka v hlavičce je zase bílá a dobře viditelná, ať je barva jakákoli"],
+     ["Courses that have one code in winter and in summer (ARB-K, NS4-K …) link to the right course page and have the right credits","Predmety s jedným kódom v zime aj v lete (ARB-K, NS4-K …) odkazujú na správnu stránku predmetu a majú správne kredity","Předměty s jedním kódem v zimě i v létě (ARB-K, NS4-K …) odkazují na správnou stránku předmětu a mají správné kredity"],
+     ["ULA-T shows its Czech name in English instead of a blank","ULA-T ukazuje v angličtine namiesto prázdneho miesta český názov","ULA-T ukazuje v angličtině místo prázdného místa český název"],
+     ["Course cards show FA's stripe on the left","Karty predmetov ukazujú vľavo pruh FA","Karty předmětů ukazují vlevo pruh FA"],
+     ["The December lights no longer have a bulb in the header band's own colour","Decembrové svetielka už nemajú žiarovku vo farbe pásu v hlavičke","Prosincová světýlka už nemají žárovku v barvě pruhu v hlavičce"],
+     ["Your own course keeps its code exactly as you type it","Vlastný predmet si nechá kód presne tak, ako ho napíšeš","Vlastní předmět si nechá kód přesně tak, jak ho napíšeš"]]},
  {v:"1.0.1",d:"2026-12-08",t:["Smoother details","Plynulejšie detaily","Plynulejší detaily"],
   i:[["Closing Settings, Search or the advent calendar, or picking a colour, puts keyboard focus back where it was","Po zatvorení Nastavení, Hľadania alebo adventného kalendára a po výbere farby sa fokus klávesnice vráti tam, kde bol","Po zavření Nastavení, Hledání nebo adventního kalendáře a po výběru barvy se fokus klávesnice vrátí tam, kde byl"],
      ["After you put off an update, its dot also shows on the Settings button in the phone's bottom bar, and the message flies to a button you can see","Keď aktualizáciu odložíš, jej bodka sa ukáže aj na tlačidle Nastavenia v dolnej lište telefónu a správa odletí k tlačidlu, ktoré vidíš","Když aktualizaci odložíš, její tečka se ukáže i na tlačítku Nastavení ve spodní liště telefonu a zpráva odletí k tlačítku, které vidíš"]],

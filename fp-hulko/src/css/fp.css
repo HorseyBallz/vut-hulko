@@ -11,7 +11,7 @@ h2,h3,.sumtitle,.uptitle{letter-spacing:-.01em}
 .wrap>.top{position:relative;margin-top:-20px;padding:22px 0 24px;color:var(--on-band)}
 .wrap>.top::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:var(--band)}
 .wrap>.top .wm{color:var(--on-band)}
-.wrap>.top{--wmark:var(--wmark-band)}
+.wrap>.top{--wmark:var(--wmark-band);--on-wmark:#fff} /* the tile keeps the band shade in every theme, so its glyph stays white */
 .wrap>.top .subline,.wrap>.top .subline *{color:color-mix(in srgb,var(--on-band) 82%,transparent)}
 .wrap>.top .gear{background:color-mix(in srgb,var(--on-band) 8%,transparent);border-color:color-mix(in srgb,var(--on-band) 38%,transparent);color:var(--on-band)}
 .wrap>.top .gear:hover{background:color-mix(in srgb,var(--on-band) 16%,transparent)}

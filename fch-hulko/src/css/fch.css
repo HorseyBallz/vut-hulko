@@ -11,7 +11,7 @@ h2,h3,.sumtitle,.uptitle{letter-spacing:-.01em}
 .wrap>.top{position:relative;margin-top:-20px;padding:22px 0 24px;color:var(--on-band)}
 .wrap>.top::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:var(--band)}
 .wrap>.top .wm{color:var(--on-band)}
-.wrap>.top{--wmark:var(--wmark-band)}
+.wrap>.top{--wmark:var(--wmark-band);--on-wmark:#fff} /* the tile keeps the band shade in every theme, so its glyph stays white */
 .wrap>.top .subline,.wrap>.top .subline *{color:color-mix(in srgb,var(--on-band) 82%,transparent)}
 .wrap>.top .gear{background:color-mix(in srgb,var(--on-band) 8%,transparent);border-color:color-mix(in srgb,var(--on-band) 38%,transparent);color:var(--on-band)}
 .wrap>.top .gear:hover{background:color-mix(in srgb,var(--on-band) 16%,transparent)}
@@ -98,8 +98,8 @@ details.course[data-vs="risk"] .cbar b{background:var(--warn)}
 #set-spec{max-width:min(100%,300px)}
 .specnote{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 14px;padding:10px 14px;border:1px dashed color-mix(in srgb,var(--ink) 35%,var(--line));border-radius:var(--r);font-size:14px}
 .setgrp,.setfold,.setin{border-radius:var(--r)}
-/* the programme list on the welcome: twelve rows, so a little tighter, with room for codes like BPC-AMT */
-.progopt{grid-template-columns:auto 5.4em 1fr;padding:6px 10px}
+/* the programme list on the welcome: a little tighter, with room for FCH's longest code, BPCP_AAEFCH */
+.progopt{grid-template-columns:auto 7em 1fr;padding:6px 10px}
 .welspec+.welspec{margin-top:6px}
 .pvchip b.mono{font-weight:800}
 
@@ -111,9 +111,9 @@ details.course[data-vs="risk"] .cbar b{background:var(--warn)}
 .bar.danger::after{box-shadow:none}
 @keyframes failflash{20%{box-shadow:0 0 0 2px var(--bad)}}
 .strikes .sb.x{box-shadow:none!important}
-/* December: the lights wear white and FCH's colours, and the snow falls behind the sheets */
+/* December: the lights wear white, FCH's mints and an amber one (a teal one would vanish on the band), and the snow falls behind the sheets */
 .xlights::before{background-image:radial-gradient(circle at 12px 8px,#ffffff 4px,transparent 5px),radial-gradient(circle at 60px 8px,#b5e8de 4px,transparent 5px)}
-.xlights::after{background-image:radial-gradient(circle at 36px 8px,#00a590 4px,transparent 5px),radial-gradient(circle at 84px 8px,#e5f3f0 4px,transparent 5px)}
+.xlights::after{background-image:radial-gradient(circle at 36px 8px,var(--c-yel) 4px,transparent 5px),radial-gradient(circle at 84px 8px,#e5f3f0 4px,transparent 5px)}
 .xsnow{z-index:-1}
 
 /* FCH's own touch */

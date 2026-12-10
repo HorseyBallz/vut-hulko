@@ -2,7 +2,7 @@
 // like an app release: small fixes go into the current version, a new feature set gets the next number (3.5 → 3.6),
 // a big change starts a new major (3.x → 4.0)
 // FP has its own version line: it shares the FIT, FSI and FEKT trackers' code but is a new app, so it starts at 1.0.0
-const APP_VER="1.0.1",APP_DATE="2026-12-08";
+const APP_VER="1.1.0",APP_DATE="2026-12-10";
 // every major version is named after a Brno landmark, the way macOS versions are named after places in California:
 // its x.0 opens with the name in big letters, and the updates after it (x.1, x.2 …) wear the same colours, quieter
 const CODENAMES={1:{n:"Vlněna",why:["Named after Vlněna, a Brno wool mill from the city's textile age that is now offices and start-ups, because version 1 is where the FP tracker opens for business.","Pomenovaná podľa Vlněny, brnianskej vlnárne z čias, keď bolo Brno mestom textilu, dnes plnej kancelárií a startupov, lebo verzia 1 je miesto, kde tracker pre FP otvára."]}};
@@ -12,6 +12,17 @@ const codeOf=e=>CODENAMES[parseInt(e.v,10)];
    v = version; major = a major update (glows in the list and opens with its codename); n / i / f = new / improved /
    fixed, each item [English, Slovak, Czech] */
 const CHANGELOG=[
+ {v:"1.1.0",d:"2026-12-10",t:["By the rules","Podľa pravidiel","Podle pravidel"],
+  i:[["The summer's deadline runs to 27 June, the end of FP's extended exam period; in the final year it ends with the check for the state exam on 23 May","Termín v lete trvá do 27. júna, do konca predĺženého skúškového obdobia FP; v poslednom ročníku končí kontrolou pred štátnicou 23. mája","Termín v létě trvá do 27. června, do konce prodlouženého zkouškového období FP; v posledním ročníku končí kontrolou před státnicí 23. května"],
+     ["mak1P no longer fails while the week-13 retake of its written tests is still ahead","mak1P už nepadne, kým je pred tebou opravný termín písomiek v 13. týždni","mak1P už nepropadne, dokud je před tebou opravný termín písemek ve 13. týdnu"],
+     ["Optional courses added earlier follow the corrected plan: credits, PV or optional, and the course page","Voliteľné predmety pridané skôr sa riadia opraveným plánom: kredity, PV alebo voliteľný a stránka predmetu","Volitelné předměty přidané dřív se řídí opraveným plánem: kredity, PV nebo volitelný a stránka předmětu"]],
+  f:[["A passed course shows its grade, points and credits again, not just a letter or “null”","Úspešný predmet zase ukazuje známku, body a kredity, nie len písmeno alebo „null“","Úspěšný předmět zase ukazuje známku, body a kredity, ne jen písmeno nebo „null“"],
+     ["Dark mode: the mark in the header is white again and easy to see, whatever the colour","Tmavý režim: značka v hlavičke je zase biela a dobre viditeľná, nech je farba akákoľvek","Tmavý režim: značka v hlavičce je zase bílá a dobře viditelná, ať je barva jakákoli"],
+     ["PV groups of two courses: the group's label shows 1/2 once one is passed, and no course counts twice toward the minimum","PV skupiny s dvoma predmetmi: označenie skupiny ukáže 1/2, keď je jeden splnený, a žiadny predmet sa do minima neráta dvakrát","PV skupiny se dvěma předměty: označení skupiny ukáže 1/2, když je jeden splněný, a žádný předmět se do minima nepočítá dvakrát"],
+     ["Your own course keeps the small letters of its code (epP, mak1P)","Vlastný predmet si nechá malé písmená v kóde (epP, mak1P)","Vlastní předmět si nechá malá písmena v kódu (epP, mak1P)"],
+     ["4 courses without an English name show their Czech one instead of a blank","4 predmety bez anglického názvu ukazujú namiesto prázdneho miesta český","4 předměty bez anglického názvu ukazují místo prázdného místa český"],
+     ["rrpnPD links to the right course page in each semester","rrpnPD odkazuje v každom semestri na správnu stránku predmetu","rrpnPD odkazuje v každém semestru na správnou stránku předmětu"],
+     ["PV groups that need a number of courses no longer speak of credits","PV skupiny, ktoré potrebujú počet predmetov, už nehovoria o kreditoch","PV skupiny, které potřebují počet předmětů, už nemluví o kreditech"]]},
  {v:"1.0.1",d:"2026-12-08",t:["Smoother details","Plynulejšie detaily","Plynulejší detaily"],
   i:[["Closing Settings, Search or the advent calendar, or picking a colour, puts keyboard focus back where it was","Po zatvorení Nastavení, Hľadania alebo adventného kalendára a po výbere farby sa fokus klávesnice vráti tam, kde bol","Po zavření Nastavení, Hledání nebo adventního kalendáře a po výběru barvy se fokus klávesnice vrátí tam, kde byl"],
      ["After you put off an update, its dot also shows on the Settings button in the phone's bottom bar, and the message flies to a button you can see","Keď aktualizáciu odložíš, jej bodka sa ukáže aj na tlačidle Nastavenia v dolnej lište telefónu a správa odletí k tlačidlu, ktoré vidíš","Když aktualizaci odložíš, její tečka se ukáže i na tlačítku Nastavení ve spodní liště telefonu a zpráva odletí k tlačítku, které vidíš"]],

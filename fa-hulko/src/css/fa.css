@@ -11,7 +11,7 @@ h2,h3,.sumtitle,.uptitle{letter-spacing:-.01em}
 .wrap>.top{position:relative;margin-top:-20px;padding:22px 0 24px;color:var(--on-band)}
 .wrap>.top::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:var(--band)}
 .wrap>.top .wm{color:var(--on-band)}
-.wrap>.top{--wmark:var(--wmark-band)}
+.wrap>.top{--wmark:var(--wmark-band);--on-wmark:#fff} /* the tile keeps the band shade in every theme, so its glyph stays white */
 .wrap>.top .subline,.wrap>.top .subline *{color:color-mix(in srgb,var(--on-band) 82%,transparent)}
 .wrap>.top .gear{background:color-mix(in srgb,var(--on-band) 8%,transparent);border-color:color-mix(in srgb,var(--on-band) 38%,transparent);color:var(--on-band)}
 .wrap>.top .gear:hover{background:color-mix(in srgb,var(--on-band) 16%,transparent)}
@@ -111,13 +111,13 @@ details.course[data-vs="risk"] .cbar b{background:var(--warn)}
 .bar.danger::after{box-shadow:none}
 @keyframes failflash{20%{box-shadow:0 0 0 2px var(--bad)}}
 .strikes .sb.x{box-shadow:none!important}
-/* December: the lights wear white and FA's colours, and the snow falls behind the sheets */
+/* December: the lights wear white, FA's greys and an amber one (a slate one would vanish on the band), and the snow falls behind the sheets */
 .xlights::before{background-image:radial-gradient(circle at 12px 8px,#ffffff 4px,transparent 5px),radial-gradient(circle at 60px 8px,#c9d8e3 4px,transparent 5px)}
-.xlights::after{background-image:radial-gradient(circle at 36px 8px,#7e9eb3 4px,transparent 5px),radial-gradient(circle at 84px 8px,#e9eef2 4px,transparent 5px)}
+.xlights::after{background-image:radial-gradient(circle at 36px 8px,var(--c-yel) 4px,transparent 5px),radial-gradient(circle at 84px 8px,#e9eef2 4px,transparent 5px)}
 .xsnow{z-index:-1}
 
 /* FA's own touch */
-details.course{border-left:4px solid var(--accent)}
+details.course[data-vs]{border-left:4px solid var(--accent)} /* [data-vs]: look.css's card border has it too, and would win */
 details.course[data-vs="planned"]{border-left-style:dashed}
 h2,h3,.sumtitle,.uptitle{letter-spacing:-.02em;font-weight:600}
 .wrap>.top::after{content:"";position:absolute;z-index:-1;left:calc(50% - 50vw);right:calc(50% - 50vw);bottom:0;height:3px;background:var(--on-band)}

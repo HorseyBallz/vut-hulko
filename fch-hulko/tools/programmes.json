@@ -8,7 +8,7 @@
    {"key":"BT","pages":[18375,18374],"sk":"Biochemická technológia"},
    {"key":"CHAPL","pages":[18375,18372],"sk":"Chémia a analýza prírodných látok"},
    {"key":"PCHT","pages":[18375,18373],"sk":"Potravinárska chémia a technológia"}]},
- {"key":"CHTPO","id":9890,"sk":"Chémia a technológia potravín","specs":[
+ {"key":"CHTPO","id":9890,"sem1":10,"sk":"Chémia a technológia potravín","specs":[
    {"key":"BT","pages":[18378],"sk":"Biochemická technológia"},
    {"key":"CHAPL","pages":[18376],"sk":"Chémia a analýza prírodných látok"},
    {"key":"PCHT","pages":[18377],"sk":"Potravinárska chémia a technológia"}]},

@@ -51,13 +51,13 @@ function isParse(html,text){
 // what the paste would change: one line per Studis row, each with the tracker row it goes to
 function isPlan(d,rows){
   const r=cs(d.c),parts=partsOf(d),plan=[],taken=new Set();
-  const base=parts.filter(p=>!p.custom).map(p=>({...p,kind:itemKind(d.parts[+p.key.slice(1)].en)}));
+  // a tracker row's kind from its Czech and English names: Studis names its rows in Czech (ÚSI ESEKO's "Samostatné úkoly")
+  const base=parts.filter(p=>!p.custom).map(p=>{const q=d.parts[+p.key.slice(1)];return {...p,kind:itemKind(q.cs+" "+q.en)}});
   const by={};rows.forEach(x=>{const k=itemKind(x.n);(by[k]=by[k]||[]).push(x)});
   const line=(src,p,pts,max)=>{const mxCh=max>0&&p&&num(p.max)!==max,ptCh=pts!=null&&(!p||num(p.val)!==pts);
     plan.push({src,key:p?p.key:null,to:p?p.n:null,a:p?p.val:"",b:pts,am:p?p.max:"",bm:max,mxCh,ptCh:ptCh,ch:!p?(max>0||pts!=null):mxCh||ptCh})};
   for(const kind in by){const list=by[kind];
-    if(kind==="exam"){
-      if(!d.exam){list.forEach(x=>line(x.n,null,x.pts,x.max));continue}
+    if(kind==="exam"&&d.exam){
       for(const x of list){
         const tries=x.kids.filter(y=>y.ord>=1&&y.ord<=3&&y.pts!=null);
         if(!tries.length&&x.pts!=null)tries.push({ord:Math.max(1,r.exam.filter(v=>num(v)!=null).length),pts:x.pts,date:""});
@@ -68,7 +68,12 @@ function isPlan(d,rows){
       }
       continue;
     }
-    const mine=base.filter(p=>p.kind===kind&&!taken.has(p.key));
+    // the rows of a kind go to the tracker's point rows of that kind; where it has none but a tick box ("Credit tests: at least
+    // 40 % of their points"), the box takes them, so they are no new rows, and is ticked once their points reach its share of
+    // their maximum (core.js CHK pct); a paste never unticks a box, nor ticks one next to point rows (FAST BCA101's lab tests)
+    const all=base.filter(p=>p.kind===kind&&!taken.has(p.key)),mine=all.filter(p=>!p.check),box=mine.length?null:all[0];
+    if(box){taken.add(box.key);const pct=d.parts[+box.key.slice(1)].pct,mx=list.reduce((a,x)=>a+(x.max||0),0),got=list.reduce((a,x)=>a+(x.pts||0),0);
+      const on=!box.done&&!!pct&&list.every(x=>x.max>0)&&got>=pct/100*mx;plan.push({src:list.map(x=>x.n).join(" + "),key:box.key,to:box.n,box:1,ch:on});continue}
     // several Studis rows into one tracker row (e.g. 6 labs into "Labs (6 × 3 pts)"): add them up
     if(mine.length===1&&list.length>1){const p=mine[0];taken.add(p.key);
       // the max is left alone here: Studis may not list every lab yet
@@ -119,7 +124,7 @@ function showImport(res){
   }
   out.innerHTML=(note?`<div class="verdict info">${note}</div>`:"")+`<table class="impt"><tbody>${plan.map(x=>{
     const to=x.exam!=null?(x.exam<0?"":t.isExamN(x.exam)):x.key?esc(x.to):`<span class="newr">+ ${t.isNew}</span>`;
-    const val=x.b==null&&!x.ch?`<span class="to">${t.isEmpty}</span>`:!x.ch?`<span class="to">${v(x.b)} · ${t.isSame}</span>`
+    const val=x.box?(x.ch?"<b>✓</b>":`<span class="to">${t.isSame}</span>`):x.b==null&&!x.ch?`<span class="to">${t.isEmpty}</span>`:!x.ch?`<span class="to">${v(x.b)} · ${t.isSame}</span>`
       :(x.exam!=null?`${v(x.a)} → <b>${v(x.b)}</b>${x.date&&!S.noDates?` <span class="to">· ${fmtDate(x.date)}</span>`:""}`
       :`${x.ptCh||!x.key?`${x.key?v(x.a)+" → ":""}<b>${v(x.b)}</b>`:v(x.a)} <span class="to">/ ${x.mxCh?`${x.key?v(x.am)+" → ":""}<b>${v(x.bm)}</b>`:v(x.key?x.am:x.bm)}</span>`);
     return `<tr class="${x.ch?"ch":"nc"}"><td>${esc(x.src)}${to?`<div class="to">→ ${to}</div>`:""}</td><td class="n">${val}</td></tr>`}).join("")}</tbody></table><p class="setnote">${t.isNote}</p>`;
@@ -133,6 +138,7 @@ function applyImport(){
     if(x.exam!=null){
       if(num(r.exam[x.exam])!==x.b){logIt({c,f:"exam",k:x.exam,a:r.exam[x.exam],b:String(x.b)});r.exam[x.exam]=String(x.b)}
       if(x.date&&!S.noDates){r.examDate=r.examDate||["","",""];if(r.examDate[x.exam]!==x.date){logIt({c,f:"edate",k:x.exam,a:r.examDate[x.exam],b:x.date});r.examDate[x.exam]=x.date}}
+    }else if(x.box){r.pts[x.key]="1";logIt({c,f:"pt",k:x.key,n:x.to,a:"",b:"✓"})
     }else if(!x.key){
       r.extra.push({id:"x"+Date.now().toString(36)+(i++),n:x.src,max:x.bm>0?x.bm:"",val:x.b==null?"":String(x.b)});logIt({c,f:"additem",n:x.src});
     }else{
@@ -221,7 +227,7 @@ function badgesHtml(){
 // credits per semester: passed (solid) and in progress (lighter) stacked, with the 30-a-semester pace line
 function chartHtml(){
   const t=L(),list=allCourses(),slots=slotsShown();
-  const data=slots.map(sl=>{const ds=list.filter(d=>cs(d.c).taken===sl);
+  const data=slots.map(sl=>{const ds=list.filter(d=>cs(d.c).taken===sl&&counts(d));
     const sum=f=>ds.filter(d=>f(cs(d.c).status)).reduce((a,d)=>a+d.cr,0);
     return {sl,p:sum(v=>v==="passed"),g:sum(v=>v==="enrolled"||v==="credit"),f:sum(v=>v==="failed")}});
   const max=Math.max(36,...data.map(x=>x.p+x.g+x.f)),anyF=data.some(x=>x.f),lab=sl=>`${sl[0]}·${t.semAb[sl[1]]}`;
@@ -666,8 +672,8 @@ async function shareCard(){
     // shared from the semester minimum: that minimum as the Progress window shows it (the 1st semester alone, later the
     // whole year), with its averages and its courses
     const c=cur(),y=c[0],isFirst=c==="1W",target=isFirst?sem1():yearTarget(y),val=(isFirst?st.bySlot[c]:st.byYear[y])||0;
-    const inWin=st.list.filter(d=>{const r=cs(d.c);return isFirst?r.taken===c:r.taken[0]===y}),prog=inWin.filter(d=>["enrolled","credit"].includes(cs(d.c).status)).reduce((a,d)=>a+d.cr,0);
-    const pS=Math.min(100,val/target*100),tS=Math.max(pS,Math.min(100,onTrack(inWin)/target*100)),av=avgOf(inWin),avS=isFirst?null:avgOf(inWin.filter(d=>cs(d.c).taken===c));
+    const inWin=st.list.filter(d=>{const r=cs(d.c);return isFirst?r.taken===c:r.taken[0]===y}),prog=inWin.filter(d=>counts(d,isFirst)&&["enrolled","credit"].includes(cs(d.c).status)).reduce((a,d)=>a+d.cr,0);
+    const pS=Math.min(100,val/target*100),tS=Math.max(pS,Math.min(100,onTrack(inWin,isFirst)/target*100)),av=avgOf(inWin),avS=isFirst?null:avgOf(inWin.filter(d=>cs(d.c).taken===c));
     x.fillStyle=mut;x.font=`400 32px ${fb}`;x.fillText((isFirst?slotName(c):t.yearN(y))+" · FAST VUT",96,300);
     x.fillStyle=ink;x.font=`700 200px ${fd}`;x.fillText(`${val} / ${target}`,90,450);
     x.fillStyle=mut;x.font=`500 30px ${fb}`;x.fillText(isFirst?t.minFirst:t.minYear(y),96,560);
@@ -850,7 +856,9 @@ document.addEventListener("keydown",e=>{
 });
 
 /* ---------- Swipe left / right over the courses to change the semester (phones) ---------- */
-function slotsShown(){const y=["1","2","3"];if(allCourses().some(d=>cs(d.c).taken[0]==="4")||cur()[0]==="4")y.push("4");return SLOTS.filter(s=>y.includes(s[0]))}
+// the semesters of as many years as the programme has (ÚSI's master's: 2), more only if the open one or a course is in a
+// later year, as the year picker (app.js renderPicker)
+function slotsShown(){const n=Math.max(PG().years,+cur()[0],...allCourses().map(d=>+cs(d.c).taken[0]||0));return SLOTS.filter(s=>+s[0]<=n)}
 function goSlot(dir){const list=slotsShown(),n=list[list.indexOf(cur())+dir];if(n)toSlot(n)}
 // another semester (a swipe, or the year / semester bar): the courses slide out to one side and the new ones in from the
 // other, in the same place on the screen whatever the windows above did (the bar can't be the anchor: stuck at the top it

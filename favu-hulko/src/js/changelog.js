@@ -2,7 +2,7 @@
 // like an app release: small fixes go into the current version, a new feature set gets the next number (3.5 → 3.6),
 // a big change starts a new major (3.x → 4.0)
 // FaVU has its own version line: it shares the FIT, FSI and FEKT trackers' code but is a new app, so it starts at 1.0.0
-const APP_VER="1.0.1",APP_DATE="2026-12-08";
+const APP_VER="1.1.0",APP_DATE="2026-12-10";
 // every major version is named after a Brno landmark, the way macOS versions are named after places in California:
 // its x.0 opens with the name in big letters, and the updates after it (x.1, x.2 …) wear the same colours, quieter
 const CODENAMES={1:{n:"Dům umění",why:["Named after Brno's House of Arts, the city's gallery for new art since 1911, because version 1 is the FaVU tracker's opening show.","Pomenovaná podľa brnianskeho Domu umenia, mestskej galérie nového umenia od roku 1911, lebo verzia 1 je vernisáž trackera pre FaVU."]}};
@@ -12,6 +12,16 @@ const codeOf=e=>CODENAMES[parseInt(e.v,10)];
    v = version; major = a major update (glows in the list and opens with its codename); n / i / f = new / improved /
    fixed, each item [English, Slovak, Czech] */
 const CHANGELOG=[
+ {v:"1.1.0",d:"2026-12-10",t:["By the rules","Podľa pravidiel","Podle pravidel"],
+  n:[["A failed course of the 4th year can be retaken in a 5th year","Neúspešný predmet 4. ročníka sa dá zopakovať v 5. ročníku","Neúspěšný předmět 4. ročníku se dá zopakovat v 5. ročníku"]],
+  i:[["Optional courses added earlier follow the corrected plan: credits, PV or optional, and the course page","Voliteľné predmety pridané skôr sa riadia opraveným plánom: kredity, PV alebo voliteľný a stránka predmetu","Volitelné předměty přidané dřív se řídí opraveným plánem: kredity, PV nebo volitelný a stránka předmětu"]],
+  f:[["A passed course shows its grade, points and credits again, not just a letter or “null”","Úspešný predmet zase ukazuje známku, body a kredity, nie len písmeno alebo „null“","Úspěšný předmět zase ukazuje známku, body a kredity, ne jen písmeno nebo „null“"],
+     ["Dark mode: the mark in the header is white again and easy to see, whatever the colour","Tmavý režim: značka v hlavičke je zase biela a dobre viditeľná, nech je farba akákoľvek","Tmavý režim: značka v hlavičce je zase bílá a dobře viditelná, ať je barva jakákoli"],
+     ["PV courses count toward the group of the semester you take them in: VSDH1 in the 4th year counts for the 7th semester, VK1-L in the 2nd year for the 4th","PV predmety sa rátajú do skupiny semestra, v ktorom ich máš: VSDH1 vo 4. ročníku do 7. semestra, VK1-L v 2. ročníku do 4.","PV předměty se počítají do skupiny semestru, ve kterém je máš: VSDH1 ve 4. ročníku do 7. semestru, VK1-L ve 2. ročníku do 4."],
+     ["Courses your plan lists as optional (KV1, KV2, DEGD1 …) are optional again, not PV","Predmety, ktoré má plán ako voliteľné (KV1, KV2, DEGD1 …), sú zase voliteľné, nie PV","Předměty, které má plán jako volitelné (KV1, KV2, DEGD1 …), jsou zase volitelné, ne PV"],
+     ["Courses that have one code in winter and in summer (13DPZ, 1PvP …) link to the right course page","Predmety s jedným kódom v zime aj v lete (13DPZ, 1PvP …) odkazujú na správnu stránku predmetu","Předměty s jedním kódem v zimě i v létě (13DPZ, 1PvP …) odkazují na správnou stránku předmětu"],
+     ["Pasting from Studis no longer ticks an attendance box: tick it yourself","Vloženie zo Studisu už nezaškrtáva políčko dochádzky: zaškrtni ho ručne","Vložení ze Studisu už nezaškrtává políčko docházky: zaškrtni ho ručně"],
+     ["Your own course keeps its code exactly as you type it","Vlastný predmet si nechá kód presne tak, ako ho napíšeš","Vlastní předmět si nechá kód přesně tak, jak ho napíšeš"]]},
  {v:"1.0.1",d:"2026-12-08",t:["Smoother details","Plynulejšie detaily","Plynulejší detaily"],
   i:[["Closing Settings, Search or the advent calendar, or picking a colour, puts keyboard focus back where it was","Po zatvorení Nastavení, Hľadania alebo adventného kalendára a po výbere farby sa fokus klávesnice vráti tam, kde bol","Po zavření Nastavení, Hledání nebo adventního kalendáře a po výběru barvy se fokus klávesnice vrátí tam, kde byl"],
      ["After you put off an update, its dot also shows on the Settings button in the phone's bottom bar, and the message flies to a button you can see","Keď aktualizáciu odložíš, jej bodka sa ukáže aj na tlačidle Nastavenia v dolnej lište telefónu a správa odletí k tlačidlu, ktoré vidíš","Když aktualizaci odložíš, její tečka se ukáže i na tlačítku Nastavení ve spodní liště telefonu a zpráva odletí k tlačítku, které vidíš"]],

@@ -1003,11 +1003,11 @@ function render(){
     const tot=inSlot.reduce((a,d)=>a+d.cr,0);
     const comp=inSlot.filter(d=>d.k==="C"),opt=inSlot.filter(d=>d.k!=="C");
     const have=new Set(list.map(d=>d.c)),avail=catRows(s).filter(x=>!have.has(x[0])),yc=yearCr(s[0]);
-    const row=x=>{const b1=x[5]==="T"?`<i class="ob ok">${t.pvG(x[8])}</i>`:"";
+    const row=x=>{const b1=x[5]==="T"?`<i class="ob ok">${t.pvGrp(x[8])}</i>`:"";
       return `<li class="optrow" data-q="${esc(fold(x[0]+" "+x[1]+" "+x[2]))}"><span class="code">${esc(x[0])}</span><span class="optn">${esc(S.lang==="en"?x[1]:x[2])}<small>${x[3]} ${t.cr} · ${TYPE[S.lang][x[4]]||x[4]}${b1?" ":""}${b1}${yc+x[3]>YEAR_MAX?` <i class="ob">${t.over65}</i>`:""}</small></span><button class="btn plain" type="button" data-addopt="${s}" data-c="${esc(x[0])}">${t.add}</button></li>`};
     const grp=(g,lbl)=>{const xs=avail.filter(x=>x[5]===g);return xs.length?`<li class="optg"><h4>${lbl}</h4><ol>${xs.map(row).join("")}</ol></li>`:""};
     // the PV groups offered in this semester (one course of each is required) and the year's 85-credit limit
-    const chip=(g,p)=>`<span class="pvchip ${p.k==="ok"?"ok":""}">${t.pvG(g.n)}: ${p.k==="ok"?`✓ ${p.c}`:p.k==="on"?`${p.c} · ${t.st[p.s]}`:(g.need.kr?t.pvNeedKr(g.need.kr,g.codes.join(", ")):t.pvNeed(g.codes.join(", ")))}</span>`;
+    const chip=(g,p)=>`<span class="pvchip ${p.k==="ok"?"ok":""}">${t.pvGrp(g.n)}: ${p.k==="ok"?`✓ ${p.c}`:p.k==="on"?`${p.c} · ${t.st[p.s]}`:(g.need.kr?t.pvNeedKr(g.need.kr,g.codes.join(", ")):t.pvNeed(g.codes.join(", ")))}</span>`;
     const pv=`<div class="pvreq">${pvGroups().filter(g=>g.slot===s).map(g=>chip(g,pvState(g))).join("")}<span class="pvchip${yc>YEAR_MAX?" warn":""}">${t.y65(s[0],yc)}</span></div>`;
     // years 2 and 3 follow the specialisation, picked in Settings: without one their compulsory courses are unknown
     const nospec=hasSpecs()&&!S.spec&&(prog()!=="STR"||s[0]!=="1")?`<p class="specnote">${t.specNote(s[0])}<button type="button" class="btn plain" data-openspec="1">${t.specPickB}</button></p>`:"";

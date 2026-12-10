@@ -420,6 +420,16 @@ async function countUsers(){
 // the test site marks itself, so its tab and pages can't be mistaken for hulko.xyz
 if(location.hostname.startsWith("beta.")){document.title="Hulko Beta";
   document.querySelectorAll("h1").forEach(h=>{if(h.textContent.trim()==="Hulko")h.insertAdjacentHTML("afterend",'<span class="betatag">BETA</span>')})}
+// data from another device or a device to link, opened from its QR code (#import=… / #sync=…): the part after # never reaches a server
+function takeHash(){
+  const hm=/^#import=(FSI[01]\.[A-Za-z0-9_-]+)$/.exec(location.hash),hs=/^#sync=(HKS1\.[A-Za-z0-9_-]{43})$/.exec(location.hash);
+  if(hm)pendingCode=hm[1];if(hs)pendingSync=hs[1];
+  if(hm||hs)try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+  return !!(hm||hs);
+}
+// a code scanned while Hulko is already open in that tab or the installed app: only the part after # changes, so the
+// page doesn't load again. Behind the gate it waits for unlock(), which calls takeCode
+addEventListener("hashchange",()=>{if(takeHash()&&document.getElementById("gate").hidden)takeCode()});
 (async function boot(){
   let server=null;
   // the saved data inside Claude (the artifact's data/state.json); the public site has no such file, so it doesn't wait for one
@@ -434,11 +444,7 @@ if(location.hostname.startsWith("beta.")){document.title="Hulko Beta";
   if(S.welcomed==null)S.welcomed=isNew?0:1;
   migrate();
   if(!S.since)S.since=Date.now();
-  // data from another device, opened from its QR code (#import=…): the part after # never reaches a server
-  const hm=/^#import=(FSI[01]\.[A-Za-z0-9_-]+)$/.exec(location.hash);
-  if(hm){pendingCode=hm[1];try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
-  const hs=/^#sync=(HKS1\.[A-Za-z0-9_-]{43})$/.exec(location.hash);
-  if(hs){pendingSync=hs[1];try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+  takeHash();
   showGate();
   allCourses().forEach(d=>autoStatus(d.c));
   render();msReady=true;countUsers();syncPull();verBoot();

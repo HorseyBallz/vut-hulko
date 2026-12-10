@@ -307,7 +307,8 @@ async function openTransfer(send){
 }
 // a code that came in through the QR link: ask before replacing anything
 async function takeCode(){
-  if(pendingSync){const c=pendingSync;pendingSync=null;if(syncCan()&&!syncGet())return syncJoin(c)}
+  // a sync code on a device that already syncs, or a join that fails (no such data, offline), says so
+  if(pendingSync){const c=pendingSync;pendingSync=null;if(syncCan()){if(syncGet())return toastMsg(L().syncAlready,4200);return syncJoin(c,x=>toastMsg(x,4200,true))}}
   if(!pendingCode){if(!S.welcomed)openWelcome();else adventMaybe();return}const code=pendingCode;pendingCode=null;
   const st=await unpackState(code);if(!st)return;
   pendingBk={st,when:L().trFrom};openReset("restore");

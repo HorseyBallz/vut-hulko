@@ -176,14 +176,14 @@ gEl().addEventListener("click",()=>{if((S.opener||"tap")==="tap")gTap()});
 document.getElementById("gate-form").addEventListener("submit",e=>e.preventDefault());
 
 /* ---------- Reset all data (two confirmations) ---------- */
-// the Hulko mark ("Spark"): a tile in the theme colour (.n) with a light sheen in its corner, a ring three quarters full
-// (the semester's progress, .arc) with a white spark at its head, and a square H. Ink and white are written in, so the mark
-// also works as a picture of its own (favicon, share card), where no page CSS reaches it
-const SPARK=`<path class="n" d="M26 0H114L140 26V114L114 140H26L0 114V26Z"/><path d="M26 0h58L0 84V26Z" fill="#fff" opacity=".28"/><circle cx="70" cy="70" r="46" fill="none" stroke="#1f1600" stroke-opacity=".22" stroke-width="18"/><circle class="arc" cx="70" cy="70" r="46" fill="none" stroke="#1f1600" stroke-width="18" stroke-dasharray="217 289" transform="rotate(-90 70 70)"/><path class="spk" d="M15 66h18v8H15Z" fill="#fff"/><path transform="translate(70 70) scale(.155) translate(-287.5 -294)" d="M175 108 250 175 250 483 175 416Z M325 105 400 172 400 483 325 416Z M250 291 325 222 325 298 250 367Z" fill="#1f1600"/>`;
+// the Hulko mark, FIT's: a flat tile in FIT's sky blue (.n) with a terminal prompt, a chevron and a cursor (.cur) in dark
+// ink (--on-wmark). The yellow ring-and-H "Spark" is now Hulko's own logo (hulko.xyz, status, GitHub), not FIT's. Ink is
+// written in as the fallback, so the mark also works as a picture of its own (favicon, share card), where no page CSS reaches it
+const SPARK=`<path class="n" d="M26 0H114L140 26V114L114 140H26L0 114V26Z"/><path d="M34 41 63 70 34 99" fill="none" style="stroke:var(--on-wmark,#15171c)" stroke-width="16"/><path class="cur" d="M75 87H108V102H75Z" style="fill:var(--on-wmark,#15171c)"/>`;
 const HMARK=(cls="hlogo")=>`<svg class="${cls}" viewBox="0 0 140 140" aria-hidden="true">${SPARK}</svg>`;
 document.querySelectorAll("svg[data-hm]").forEach(e=>e.outerHTML=HMARK());
 // the 5.0 wordmark: the mark, then the name in Hulko's angular lettering from before 5.0 (as on vynor.hulko.xyz), as tall
-// as the tile, its H's crossbar in the wordmark yellow; drawn as paths, so no letter can be clipped at the edge
+// as the tile, its H's crossbar in the mark's colour; drawn as paths, so no letter can be clipped at the edge
 const WMARK=()=>`<svg class="wm" viewBox="0 0 546 140" fill="currentColor" aria-hidden="true">${SPARK}<g transform="translate(166 0) scale(.3704) translate(-175 -105)"><path d="M175 108 250 175 250 483 175 416Z M325 105 400 172 400 483 325 416Z"/><path class="hx" d="M250 291 325 222 325 298 250 367Z"/><path transform="translate(25 0)" d="M480 298 480 402 500 422 542 422 542 360 603 298 603 483 483 483 420 420 420 360Z"/><path transform="translate(43 0)" d="M630 190 680 140 700 140 700 483 630 420Z"/><path transform="translate(43 0)" d="M745 170 805 112 805 290 865 230 908 230 845 335 905 362 905 432 852 483 850 437 805 395 805 483 745 437Z"/><path transform="translate(13 0)" fill-rule="evenodd" d="M1055 285 1112 285 1182 345 1182 415 1120 478 1055 478 983 415 983 350Z M1050 345 1118 345 1118 418 1050 418Z"/></g></svg>`;
 document.querySelectorAll("svg[data-wm]").forEach(e=>e.outerHTML=WMARK());
 // fun mode only: the mark turns round and comes back to where it started

@@ -655,7 +655,7 @@ async function shareCard(){
   const css=getComputedStyle(document.documentElement),v=k=>css.getPropertyValue(k).trim(),ink=v("--ink"),acc=v("--accent"),mut=v("--muted"),fd=v("--f-display"),fb=v("--f-body");
   x.fillStyle=v("--paper");x.fillRect(0,0,W,H);
   // the mark as a picture of its own: no page CSS reaches it, so its colours are written in
-  const svg=HMARK().replace("<svg ",`<svg xmlns="http://www.w3.org/2000/svg" fill="${ink}" `).replace(/currentColor/g,ink).replace('class="n"',`class="n" fill="${acc}"`);
+  const svg=HMARK().replace("<svg ",`<svg xmlns="http://www.w3.org/2000/svg" fill="${ink}" `).replace(/currentColor/g,ink).replace('class="n"',`class="n" fill="${v("--wmark")}"`).replace(/var\(--on-wmark,[^)]*\)/g,v("--on-wmark"));
   const img=new Image();img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
   try{await img.decode();x.drawImage(img,96,96,120,120)}catch(e){}
   x.fillStyle=ink;x.textBaseline="middle";x.font=`700 76px ${fd}`;x.fillText("Hulko",240,158);

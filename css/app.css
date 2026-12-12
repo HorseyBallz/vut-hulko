@@ -30,13 +30,11 @@ a.hmark{color:inherit;text-decoration:none;border-radius:8px}
 .wmh{margin:0;line-height:0}
 .wm{display:block;height:30px;width:auto;color:var(--ink)}
 .wm .n,.wm .hx{fill:var(--wmark)}
-/* the logo's one moment: the ring fills in once when the page opens, then the spark lights at its head */
+/* the logo's one moment: the prompt's cursor blinks twice when the page opens, then stays */
 @media (prefers-reduced-motion:no-preference){
-  :root:not([data-perf="low"]) .wm .arc{animation:wmfill 1.1s cubic-bezier(.16,1,.3,1) .15s both}
-  :root:not([data-perf="low"]) .wm .spk{animation:wmspk 1.25s ease-out both}
+  :root:not([data-perf="low"]) .wm .cur{animation:wmcur 1.2s steps(1) .2s both}
 }
-@keyframes wmfill{from{stroke-dashoffset:217}}
-@keyframes wmspk{0%,80%{opacity:0}}
+@keyframes wmcur{0%,50%{opacity:0}25%,75%,100%{opacity:1}}
 @media (min-width:761px){.wm{height:36px}}
 .gbrand .wm{height:52px}
 .hlogo{width:52px;height:52px;flex:none;color:var(--ink);fill:currentColor}

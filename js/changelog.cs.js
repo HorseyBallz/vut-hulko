@@ -3,6 +3,8 @@
 const CODENAMES_CS={4:"Pojmenovaná podle orloje na náměstí Svobody v Brně, protože verze 4 je celá o čase: termíny zkoušek, odevzdání a odpočty.",
   5:"Pojmenovaná podle vily Tugendhat v brněnských Černých Polích, funkcionalistického domu od Miese van der Rohe, protože verze 5 je o pořádku a jasnosti: klidnější, oficiálnější vzhled a zábava v samostatném režimu."};
 const CHANGELOG_CS={
+"5.1.5":{t:"Vlastní značka",
+ n:["Vlastní značka Hulka pro FIT: příkazový řádek na modré barvě FIT. Když otevřeš Hulko, jeho kurzor zabliká, a je to i nová ikona aplikace. Žlutý kruh s H je teď logo celého Hulka na hulko.xyz"]},
 "5.1.4":{t:"Spolehlivé QR kódy",
  f:["Naskenování QR kódu synchronizace nebo přenosu, když je Hulko už otevřené, ho teď načte a ne jen zobrazí tracker; a když zařízení už synchronizuje nebo cloud není dostupný, řekne to zpráva"]},
 "5.1.3":{t:"Plynulejší detaily",

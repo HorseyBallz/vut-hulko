@@ -1,7 +1,7 @@
 /* ---------- App version: the newest entry of the version log (data auto-saves do not count) ---------- */
 // like an app release: small fixes go into the current version, a new feature set gets the next number (3.5 → 3.6),
 // a big change starts a new major (3.x → 4.0)
-const APP_VER="5.1.4",APP_DATE="2026-12-10";
+const APP_VER="5.1.5",APP_DATE="2026-12-12";
 // every major version is named after a Brno landmark, the way macOS versions are named after places in California:
 // its x.0 opens with the name in big letters, and the updates after it (x.1, x.2 …) wear the same colours, quieter
 const CODENAMES={5:{n:"Tugendhat",why:["Named after Villa Tugendhat in Brno's Černá Pole, the functionalist house by Mies van der Rohe, because version 5 is about order and clarity: a calmer, more official look, with the fun kept in its own mode.","Pomenovaná podľa vily Tugendhat v brnianskych Černých Poliach, funkcionalistického domu od Miesa van der Rohe, lebo verzia 5 je o poriadku a jasnosti: pokojnejší, oficiálnejší vzhľad a zábava v samostatnom režime."]},4:{n:"Orloj",why:["Named after the astronomical clock on Brno's Freedom Square, because version 4 is all about time: exam dates, deadlines and countdowns.","Pomenovaná podľa orloja na náměstí Svobody v Brne, lebo verzia 4 je celá o čase: termíny skúšok, odovzdania a odpočty."]}};
@@ -11,6 +11,8 @@ const codeOf=e=>CODENAMES[parseInt(e.v,10)];
    v = version; major = a major update (glows in the list and opens with its codename); n / i / f = new / improved /
    fixed, each item [English, Slovak] */
 const CHANGELOG=[
+ {v:"5.1.5",d:"2026-12-12",t:["A mark of its own","Vlastná značka"],
+  n:[["FIT's own Hulko mark: a terminal prompt on FIT's sky blue. Its cursor blinks when you open Hulko, and it is the new app icon. The yellow ring with the H is now the logo of Hulko as a whole, at hulko.xyz","Vlastná značka Hulka pre FIT: príkazový riadok na modrej farbe FIT. Keď otvoríš Hulko, jeho kurzor zabliká, a je to aj nová ikona aplikácie. Žltý kruh s H je teraz logo celého Hulka na hulko.xyz"]]},
  {v:"5.1.4",d:"2026-12-10",t:["Reliable QR codes","Spoľahlivé QR kódy"],
   f:[["Scanning a sync or transfer QR code while Hulko is already open now loads it instead of only showing the tracker, and when the device already syncs or the cloud can't be reached, a message says so","Naskenovanie QR kódu synchronizácie alebo prenosu, keď je Hulko už otvorené, ho teraz načíta a nielen zobrazí tracker; a keď zariadenie už synchronizuje alebo cloud nie je dostupný, povie to správa"]]},
  {v:"5.1.3",d:"2026-12-09",t:["Smoother details","Plynulejšie detaily"],

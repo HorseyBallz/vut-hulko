@@ -1094,13 +1094,14 @@ function accNow(){let a=null;try{a=localStorage.getItem("fit-accent")}catch(e){}
 function swHtml(dark){const t=L(),on=accNow();
   return ["mono",...Object.keys(ACC)].map(k=>`<button type="button" class="sw" data-acc="${k}" style="--sw:${ACC[k]?ACC[k][dark?1:0]:"transparent"}" aria-pressed="${k===on}" aria-label="${t.acc[k]}" title="${t.acc[k]}"></button>`).join("")}
 function setAcc(a){try{if(a==="mono")localStorage.removeItem("fit-accent");else localStorage.setItem("fit-accent",a)}catch(e){}applyTheme()}
-// the browser tab icon wears the theme's colour too (the logo's red in the default look); it follows the browser's light or
+// the browser tab icon wears the theme's colour too (FIT's sky blue in the default look); it follows the browser's light or
 // dark, like the favicon.svg it replaces. Only on pages that have one (the public site)
 function setFavicon(a){
   const l=document.querySelector('link[rel="icon"][type="image/svg+xml"]');if(!l)return;
-  const [c0,c1]=ACC[a]||["#f5b80c","#ffc940"];
+  // the default is FIT's sky blue in both; the ink on the tile follows applyTheme's --on-wmark
+  const [c0,c1]=ACC[a]||["#00ade9","#00ade9"],o0=ACC[a]&&a!=="yellow"?"#fff":"#15171c",o1=ACC[a]?"#0c0c0c":"#15171c";
   const svg=HMARK().replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" ').replace(' class="hlogo"',"")
-    .replace("<path",`<style>svg{color:#15171c}.n{fill:${c0}}@media (prefers-color-scheme:dark){svg{color:#eceef2}.n{fill:${c1}}}</style><path`);
+    .replace("<path",`<style>svg{color:#15171c;--on-wmark:${o0}}.n{fill:${c0}}@media (prefers-color-scheme:dark){svg{color:#eceef2;--on-wmark:${o1}}.n{fill:${c1}}}</style><path`);
   l.href="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
 }
 // light / dark is kept per device; auto forgets the choice, so the page follows the system again
@@ -1115,8 +1116,8 @@ function applyTheme(){
   // the browser's own bars (the public site's theme-color) wear the page colour of the theme in use
   document.querySelectorAll('meta[name="theme-color"]').forEach(x=>x.content=(m?dark:/dark/.test(x.media))?"#0e0f12":"#f5f6f8");
   const a=accNow(),st=document.documentElement.style;
-  if(a==="mono")["--pri","--on-pri","--accent","--accent-soft","--wmark"].forEach(k=>st.removeProperty(k));
-  else{const c=ACC[a][dark?1:0];st.setProperty("--pri",c);st.setProperty("--accent",c);st.setProperty("--wmark",c);st.setProperty("--on-pri",dark?"#0c0c0c":a==="yellow"?"#1a1300":"#fff");
+  if(a==="mono")["--pri","--on-pri","--accent","--accent-soft","--wmark","--on-wmark"].forEach(k=>st.removeProperty(k));
+  else{const c=ACC[a][dark?1:0],on=dark?"#0c0c0c":a==="yellow"?"#1a1300":"#fff";st.setProperty("--pri",c);st.setProperty("--accent",c);st.setProperty("--wmark",c);st.setProperty("--on-pri",on);st.setProperty("--on-wmark",on);
     st.setProperty("--accent-soft",`color-mix(in srgb,${c} 14%,var(--card))`)}
   setFavicon(a);
   // the swatches are drawn again; the one that had focus (just clicked or picked by keyboard) gets it back

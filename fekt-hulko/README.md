@@ -1,6 +1,6 @@
 # Hulko for FEKT
 
-**[🇸🇰 Slovenská verzia nižšie](#slovensky)**
+**[🇸🇰 Slovenská verzia nižšie](#slovensky) · [🇨🇿 Česká verze níže](#cesky)**
 
 **Hulko** is a study index for **bachelor's students at the Faculty of Electrical Engineering and Communication, Brno University of Technology (FEKT VUT / FEEC BUT)**. Enter your points and it works out course credits, grades, credits and what you still need.
 
@@ -85,3 +85,32 @@ Tvoje body ostávajú **v tvojom prehliadači** a nikam sa neposielajú.
 ## Licencia
 
 Kód je open source pod [licenciou MIT](LICENSE). Súbory s logom fakulty (`src/img/logo-*.svg`) patria VUT v Brne / FEKT a licencia sa na ne nevzťahuje. Písmo Archivo je pod licenciou SIL Open Font License.
+
+---
+
+<a id="cesky"></a>
+
+# Hulko pro FEKT (česky)
+
+**Hulko** je studijní index pro **bakalářské studenty Fakulty elektrotechniky a komunikačních technologií VUT v Brně (FEKT)**. Zadáš body a on spočítá zápočty, známky, kredity a co ti ještě chybí.
+
+> Neoficiální studentský nástroj. Nevytvořilo ho ani ho neprovozuje VUT ani FEKT. Vždy si ověř oficiální pravidla a stránky předmětů.
+
+## Co umí
+
+- **Všechny bakalářské programy FEKT (12)** podle plánů VUT na 2026/27, s PV skupinami a jejich minimem kreditů, i se specializacemi BPC-AUD a BPA-ELE.
+- **Předměty 1. ročníku, které má většina programů,** s pravidly pro zápočet a zkoušku; ostatní předměty začínají prázdné.
+- **Pravidla FEKT** (směrnice 3/2026): 11 kreditů po 1. zimním semestru a 30 za ročník v 2026/27, nejvýše 75 zapsaných, 6 druhých opravných termínů na celé studium a opakovaný předmět, ve kterém už nesmíš neuspět.
+- **Termíny zkoušek, které FEKT zveřejnila** pro společné zimní předměty (vyhláška 12/2026).
+
+## Tvoje data
+
+Tvoje body zůstávají **v tvém prohlížeči** a nikam se neposílají.
+
+## Spuštění u sebe
+
+`./build.sh` a potom `python3 -m http.server -d site 8000`.
+
+## Licence
+
+Kód je open source pod [licencí MIT](LICENSE). Soubory s logem fakulty (`src/img/logo-*.svg`) patří VUT v Brně / FEKT a licence se na ně nevztahuje. Písmo Archivo je pod licencí SIL Open Font License.

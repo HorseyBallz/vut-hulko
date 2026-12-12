@@ -1,6 +1,6 @@
 # Hulko for FSI
 
-**[🇸🇰 Slovenská verzia nižšie](#slovensky)**
+**[🇸🇰 Slovenská verzia nižšie](#slovensky) · [🇨🇿 Česká verze níže](#cesky)**
 
 **Hulko** is a study index for **bachelor's students at the Faculty of Mechanical Engineering, Brno University of Technology (FSI VUT / BUT)**. Enter your points and it works out course credits, grades, credits and what you still need.
 
@@ -105,3 +105,42 @@ Made by Filipko & Claude ❤️. Pravidlá vychádzajú zo Studijního a zkušeb
 ## Licencia
 
 Kód je open source pod [licenciou MIT](LICENSE). Súbory s logom fakulty (`src/img/logo-*.svg`) patria VUT v Brne / FSI a licencia sa na ne nevzťahuje. Písmo Sofia Sans je pod licenciou SIL Open Font License.
+
+---
+
+<a id="cesky"></a>
+
+# Hulko pro FSI (česky)
+
+**Hulko** je studijní index pro **bakalářské studenty Fakulty strojního inženýrství VUT v Brně (FSI)**. Zadáš body a on spočítá zápočty, známky, kredity a co ti ještě chybí.
+
+### ▶ Otevřít: **[fsi.hulko.xyz](https://fsi.hulko.xyz)**
+
+Na mobilu si ho můžeš přidat na plochu: pak se otevírá jako aplikace a funguje i offline.
+
+> Neoficiální studentský nástroj. Nevytvořilo ho ani ho neprovozuje VUT ani FSI. Vždy si ověř oficiální pravidla a stránky předmětů.
+
+## Co umí
+
+- **Všechny bakalářské programy FSI (11):** Strojírenství (B-STR) se čtyřmi specializacemi (AIŘ, KSB, SSZ, STG), Energetika, Fyzikální inženýrství a nanotechnologie, Konstrukční inženýrství, Matematické inženýrství, Mechatronika, Průmyslový design, Profesionální pilot, Základy strojního inženýrství (anglicky a česky, s Materiálovým inženýrstvím) a Vizuální komunikace v kreativním průmyslu.
+- **1. ročník tak, jak ho FSI učí v 2026/27,** s pravidly každého předmětu pro zápočet a zkoušku.
+- **Pravidla FSI:** 12 nebo 17 kreditů po 1. zimním semestru (směrnice FSI 1/2026), 40 za ročník, nejvýše 85 zapsaných, volitelné (PV) skupiny a opakovaný předmět, ve kterém už nesmíš neuspět.
+- **Automatické stavy, posuvník „co když“, vážený průměr** (A 1 … F 4) a cílový průměr.
+- **Data** s odpočtem a *Přidat vše do kalendáře* (.ics), plus import rozvrhu ze Studisu (iCal).
+- **Vlastní rozložení,** slovenština / angličtina / čeština, světlý / tmavý vzhled a historie verzí v aplikaci (Nastavení → O aplikaci).
+
+## Tvoje data
+
+Tvoje body zůstávají **v tvém prohlížeči** na tvém zařízení a nikam se neposílají. Pro přesun na jiné zařízení použij **Nastavení → Tvoje údaje → Přesun na jiné zařízení**, nebo **Záloha** pro uložení do souboru.
+
+## Spuštění u sebe
+
+Viz [anglickou část](#run-it-yourself): `./build.sh` a potom `python3 -m http.server -d site 8000`.
+
+## Autoři
+
+Made by Filipko & Claude ❤️. Pravidla vycházejí ze Studijního a zkušebního řádu VUT, směrnice FSI 1/2026 a studijních plánů FSI.
+
+## Licence
+
+Kód je open source pod [licencí MIT](LICENSE). Soubory s logem fakulty (`src/img/logo-*.svg`) patří VUT v Brně / FSI a licence se na ně nevztahuje. Písmo Sofia Sans je pod licencí SIL Open Font License.

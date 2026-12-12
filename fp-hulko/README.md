@@ -1,6 +1,6 @@
 # Hulko for FP
 
-**[🇸🇰 Slovenská verzia nižšie](#slovensky)**
+**[🇸🇰 Slovenská verzia nižšie](#slovensky) · [🇨🇿 Česká verze níže](#cesky)**
 
 **Hulko** is a study index for **bachelor's students at the Faculty of Business and Management, Brno University of Technology (FP VUT)**. Enter your points and it works out course credits, grades, credits and what you still need.
 
@@ -85,3 +85,31 @@ Tvoje body ostávajú **v tvojom prehliadači** a nikam sa neposielajú.
 ## Licencia
 
 Kód je open source pod [licenciou MIT](LICENSE). Súbory s logom fakulty (`src/img/logo-*.svg`) patria VUT v Brne / FP a licencia sa na ne nevzťahuje. Písmo Manrope je pod licenciou SIL Open Font License.
+
+---
+
+<a id="cesky"></a>
+
+# Hulko pro FP (česky)
+
+**Hulko** je studijní index pro **bakalářské studenty: Fakulta podnikatelská VUT v Brně (FP)**. Zadáš body a on spočítá zápočty, známky, kredity a co ti ještě chybí.
+
+> Neoficiální studentský nástroj. Nevytvořilo ho ani ho neprovozuje VUT ani FP. Vždy si ověř oficiální pravidla a stránky předmětů.
+
+## Co umí
+
+- **Všechny bakalářské programy FP (8)** podle plánů VUT na 2026/27, s PV skupinami a jejich minimem.
+- **Pravidla FP:** 17 kreditů po 1. zimním semestru a 40 za ročník a opakovaný povinný předmět, ve kterém už nesmíš neuspět.
+- **Harmonogram FP na 2026/27.**
+
+## Tvoje data
+
+Tvoje body zůstávají **v tvém prohlížeči** a nikam se neposílají.
+
+## Spuštění u sebe
+
+`./build.sh` a potom `python3 -m http.server -d site 8000`.
+
+## Licence
+
+Kód je open source pod [licencí MIT](LICENSE). Soubory s logem fakulty (`src/img/logo-*.svg`) patří VUT v Brně / FP a licence se na ně nevztahuje. Písmo Manrope je pod licencí SIL Open Font License.

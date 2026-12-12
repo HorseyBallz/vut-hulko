@@ -1,6 +1,6 @@
 # Hulko for ÚSI
 
-**[🇸🇰 Slovenská verzia nižšie](#slovensky)**
+**[🇸🇰 Slovenská verzia nižšie](#slovensky) · [🇨🇿 Česká verze níže](#cesky)**
 
 **Hulko** is a study index for **follow-up master's students at the Institute of Forensic Engineering, Brno University of Technology (ÚSI VUT)**. Enter your points and it works out course credits, grades, credits and what you still need.
 
@@ -85,3 +85,31 @@ Tvoje body ostávajú **v tvojom prehliadači** a nikam sa neposielajú.
 ## Licencia
 
 Kód je open source pod [licenciou MIT](LICENSE). Súbory s logom fakulty (`src/img/logo-*.svg`) patria VUT v Brne / ÚSI a licencia sa na ne nevzťahuje. Písmo Source Serif 4 je pod licenciou SIL Open Font License.
+
+---
+
+<a id="cesky"></a>
+
+# Hulko pro ÚSI (česky)
+
+**Hulko** je studijní index pro **studenty navazujícího magisterského studia: Ústav soudního inženýrství VUT v Brně (ÚSI)**. Zadáš body a on spočítá zápočty, známky, kredity a co ti ještě chybí.
+
+> Neoficiální studentský nástroj. Nevytvořilo ho ani ho neprovozuje VUT ani ÚSI. Vždy si ověř oficiální pravidla a stránky předmětů.
+
+## Co umí
+
+- **Všechny navazující magisterské programy ÚSI (3)** podle plánů VUT na 2026/27, s PV skupinami a jejich minimem.
+- **Pravidla ÚSI:** 17 kreditů po 1. zimním semestru a 40 za ročník a opakovaný povinný předmět, ve kterém už nesmíš neuspět.
+- **Harmonogram ÚSI na 2026/27.**
+
+## Tvoje data
+
+Tvoje body zůstávají **v tvém prohlížeči** a nikam se neposílají.
+
+## Spuštění u sebe
+
+`./build.sh` a potom `python3 -m http.server -d site 8000`.
+
+## Licence
+
+Kód je open source pod [licencí MIT](LICENSE). Soubory s logem fakulty (`src/img/logo-*.svg`) patří VUT v Brně / ÚSI a licence se na ně nevztahuje. Písmo Source Serif 4 je pod licencí SIL Open Font License.

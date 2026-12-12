@@ -1,6 +1,6 @@
 # Hulko for FAST
 
-**[🇸🇰 Slovenská verzia nižšie](#slovensky)**
+**[🇸🇰 Slovenská verzia nižšie](#slovensky) · [🇨🇿 Česká verze níže](#cesky)**
 
 **Hulko** is a study index for **bachelor's students at the Faculty of Civil Engineering, Brno University of Technology (FAST VUT)**. Enter your points and it works out course credits, grades, credits and what you still need.
 
@@ -85,3 +85,31 @@ Tvoje body ostávajú **v tvojom prehliadači** a nikam sa neposielajú.
 ## Licencia
 
 Kód je open source pod [licenciou MIT](LICENSE). Súbory s logom fakulty (`src/img/logo-*.svg`) patria VUT v Brne / FAST a licencia sa na ne nevzťahuje. Písmo Saira je pod licenciou SIL Open Font License.
+
+---
+
+<a id="cesky"></a>
+
+# Hulko pro FAST (česky)
+
+**Hulko** je studijní index pro **bakalářské studenty: Fakulta stavební VUT v Brně (FAST)**. Zadáš body a on spočítá zápočty, známky, kredity a co ti ještě chybí.
+
+> Neoficiální studentský nástroj. Nevytvořilo ho ani ho neprovozuje VUT ani FAST. Vždy si ověř oficiální pravidla a stránky předmětů.
+
+## Co umí
+
+- **Všechny bakalářské programy FAST (8)** podle plánů VUT na 2026/27, s PV skupinami a jejich minimem.
+- **Pravidla FAST:** 17 kreditů po 1. zimním semestru a 30 za ročník a opakovaný povinný předmět, ve kterém už nesmíš neuspět.
+- **Harmonogram FAST na 2026/27.**
+
+## Tvoje data
+
+Tvoje body zůstávají **v tvém prohlížeči** a nikam se neposílají.
+
+## Spuštění u sebe
+
+`./build.sh` a potom `python3 -m http.server -d site 8000`.
+
+## Licence
+
+Kód je open source pod [licencí MIT](LICENSE). Soubory s logem fakulty (`src/img/logo-*.svg`) patří VUT v Brně / FAST a licence se na ně nevztahuje. Písmo Saira je pod licencí SIL Open Font License.

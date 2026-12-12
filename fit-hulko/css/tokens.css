@@ -51,5 +51,5 @@
 /* v5's ink is for text on its yellow, so in dark mode it stays dark; --v4sub is the codename's colour straight on the card
    (an update's tag has no fill), which has to flip with the theme. v4 has no --v4sub: its ink already flips */
 [data-maj="5"]{--v4a:var(--v5a);--v4b:var(--v5b);--v4ink:var(--v5ink);--v4glow:var(--v5glow);--v4sub:var(--v5sub)}
-/* the mark's yellow: the button colour unless a colour theme sets its own */
-:root{--wmark:var(--pri)}
+/* the mark: FIT's sky blue with dark ink on it, unless a colour theme sets its own (yellow is Hulko's, not FIT's) */
+:root{--wmark:#00ade9;--on-wmark:#15171c}

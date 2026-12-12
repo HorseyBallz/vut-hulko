@@ -7,7 +7,7 @@
 
 # Hulko for VUT
 
-**[🇨🇿 Česká verze níže](#cesky)**
+**[🇸🇰 Slovenská verzia nižšie](#slovensky) · [🇨🇿 Česká verze níže](#cesky)**
 
 **Hulko** is an unofficial study index for students at Brno University of Technology (VUT): enter your points and it works out course credits, grades, credits and what you still need. Your data stays in your own browser.
 
@@ -32,6 +32,36 @@ Found a wrong rule or points scheme? [Open an issue](https://github.com/HorseyBa
 Versions are tagged per tracker: `fit-v5.1.0`, `fsi-v1.1.0`, `fa-v1.0.0` and so on.
 
 Made by Filipko & Claude. MIT License, see [LICENSE](LICENSE); faculty logo files and fonts keep their own terms (see each folder's README).
+
+---
+
+<a id="slovensky"></a>
+
+# Hulko pre VUT (slovensky)
+
+**Hulko** je neoficiálny študijný index pre študentov Vysokého učení technického v Brne (VUT): zadáš body a on spočíta zápočty, známky, kredity a čo ti ešte chýba. Tvoje údaje ostávajú v tvojom prehliadači.
+
+Tento repozitár obsahuje všetkých deväť trackerov, každý vo vlastnom priečinku; README v každom priečinku má podrobnosti anglicky, slovensky a česky. Osem z nich sa zostavuje a nasadzuje samostatne (`./build.sh`, potom `npm run deploy`). `fit-hulko/` je iný: je to tracker pre FIT presne tak, ako je nasadený (bez zostavovania), skopírovaný sem pri každom vydaní.
+
+| Fakulta | Otvoriť | Priečinok |
+|---|---|---|
+| FIT, Fakulta informačních technologií | [fit.hulko.xyz](https://fit.hulko.xyz) | [`fit-hulko/`](fit-hulko) |
+| FSI, Fakulta strojního inženýrství | [fsi.hulko.xyz](https://fsi.hulko.xyz) | [`fsi-hulko/`](fsi-hulko) |
+| FEKT, Fakulta elektrotechniky a komunikačních technologií | [fekt.hulko.xyz](https://fekt.hulko.xyz) | [`fekt-hulko/`](fekt-hulko) |
+| FA, Fakulta architektury | [fa.hulko.xyz](https://fa.hulko.xyz) | [`fa-hulko/`](fa-hulko) |
+| FaVU, Fakulta výtvarných umění | [favu.hulko.xyz](https://favu.hulko.xyz) | [`favu-hulko/`](favu-hulko) |
+| FAST, Fakulta stavební | [fast.hulko.xyz](https://fast.hulko.xyz) | [`fast-hulko/`](fast-hulko) |
+| FCH, Fakulta chemická | [fch.hulko.xyz](https://fch.hulko.xyz) | [`fch-hulko/`](fch-hulko) |
+| FP, Fakulta podnikatelská | [fp.hulko.xyz](https://fp.hulko.xyz) | [`fp-hulko/`](fp-hulko) |
+| ÚSI, Ústav soudního inženýrství | [usi.hulko.xyz](https://usi.hulko.xyz) | [`usi-hulko/`](usi-hulko) |
+
+Všetkých deväť je na [hulko.xyz](https://hulko.xyz). FIT, FSI a FEKT prišli z vlastných repozitárov aj s celou históriou. Poznámky k vydaniam sú v [releases](https://github.com/HorseyBallz/vut-hulko/releases) tohto repozitára. Starý repozitár [fit-hulko](https://github.com/HorseyBallz/fit-hulko) je ukončený; FIT je teraz tu.
+
+Našiel si nesprávne pravidlo alebo bodovanie? [Otvor issue](https://github.com/HorseyBallz/vut-hulko/issues/new) a do názvu daj fakultu, napr. `[FCH]`.
+
+Verzie majú tagy podľa trackera: `fit-v5.1.0`, `fsi-v1.1.0`, `fa-v1.0.0` a tak ďalej.
+
+Made by Filipko & Claude. Licencia MIT, pozri [LICENSE](LICENSE); súbory s logami fakúlt a písma majú vlastné podmienky (pozri README v každom priečinku).
 
 ---
 

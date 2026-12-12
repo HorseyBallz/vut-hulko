@@ -652,7 +652,7 @@ function exportIcs(){
 // progress card: a picture of the whole-study credits bar, drawn here on the device, without points, grades or names
 async function shareCard(){
   const t=L(),st=stats(),W=1080,H=1080,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
-  const css=getComputedStyle(document.documentElement),v=k=>css.getPropertyValue(k).trim(),ink=v("--ink"),acc=v("--accent"),mut=v("--muted"),fd=v("--f-display"),fb=v("--f-body");
+  const css=getComputedStyle(document.documentElement),v=k=>css.getPropertyValue(k).trim(),ink=v("--ink"),acc=v("--pri"),mut=v("--muted"),fd=v("--f-display"),fb=v("--f-body");
   x.fillStyle=v("--paper");x.fillRect(0,0,W,H);
   // the mark as a picture of its own: no page CSS reaches it, so its colours are written in
   const svg=HMARK().replace("<svg ",`<svg xmlns="http://www.w3.org/2000/svg" fill="${ink}" `).replace(/currentColor/g,ink).replace('class="n"',`class="n" fill="${v("--wmark")}"`).replace(/var\(--on-wmark,[^)]*\)/g,v("--on-wmark"));

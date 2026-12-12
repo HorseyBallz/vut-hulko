@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/hulko-dark.svg">
+    <img src="docs/hulko-light.svg" alt="Hulko" width="360">
+  </picture>
+</p>
+
 # Hulko for VUT
 
 **Hulko** is an unofficial study index for students at Brno University of Technology (VUT): enter your points and it works out course credits, grades, credits and what you still need. Your data stays in your own browser.

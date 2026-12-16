@@ -2,7 +2,7 @@
 // like an app release: small fixes go into the current version, a new feature set gets the next number (3.5 → 3.6),
 // a big change starts a new major (3.x → 4.0)
 // FAST has its own version line: it shares the FIT, FSI and FEKT trackers' code but is a new app, so it starts at 1.0.0
-const APP_VER="1.1.0",APP_DATE="2026-12-10";
+const APP_VER="1.1.1",APP_DATE="2026-12-16";
 // every major version is named after a Brno landmark, the way macOS versions are named after places in California:
 // its x.0 opens with the name in big letters, and the updates after it (x.1, x.2 …) wear the same colours, quieter
 const CODENAMES={1:{n:"Viadukt",why:["Named after Brno's railway viaduct, whose arches have carried trains across the city since the 19th century, because version 1 is the span the FAST tracker is built on.","Pomenovaná podľa brnianskeho železničného viaduktu, ktorého oblúky nesú vlaky naprieč mestom od 19. storočia, lebo verzia 1 je oblúk, na ktorom tracker pre FAST stojí."]}};
@@ -12,6 +12,8 @@ const codeOf=e=>CODENAMES[parseInt(e.v,10)];
    v = version; major = a major update (glows in the list and opens with its codename); n / i / f = new / improved /
    fixed, each item [English, Slovak, Czech] */
 const CHANGELOG=[
+ {v:"1.1.1",d:"2026-12-16",t:["Sliding switches","Posuvné prepínače","Posuvné přepínače"],
+  f:[["Every switch in Settings slides again. Fun mode, Reaper race, Goofy animations, Dates and Hours and minutes jumped straight to on or off","Každý prepínač v Nastaveniach sa zase posúva. Zábavný režim, Preteky so smrtkou, Bláznivé animácie, Dátumy a Hodiny a minúty skočili rovno na zapnuté alebo vypnuté","Každý přepínač v Nastavení se zase posouvá. Zábavný režim, Závod se smrtkou, Bláznivé animace, Data a Hodiny a minuty skočily rovnou na zapnuto nebo vypnuto"]]},
  {v:"1.1.0",d:"2026-12-10",t:["By the rules","Podľa pravidiel","Podle pravidel"],
   n:[["BAA101 and BCA101 have the attendance their course pages require as a tick box, and BCA101 also “both lab tests passed”","BAA101 a BCA101 majú dochádzku, ktorú ich stránky vyžadujú, ako políčko na zaškrtnutie a BCA101 aj „oba laboratórne testy úspešné“","BAA101 a BCA101 mají docházku, kterou jejich stránky vyžadují, jako políčko k zaškrtnutí a BCA101 i „oba laboratorní testy úspěšné“"],
      ["A failed course of the 4th year can be retaken in a 5th year","Neúspešný predmet 4. ročníka sa dá zopakovať v 5. ročníku","Neúspěšný předmět 4. ročníku se dá zopakovat v 5. ročníku"]],

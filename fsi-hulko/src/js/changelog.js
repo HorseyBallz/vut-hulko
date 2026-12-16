@@ -2,7 +2,7 @@
 // like an app release: small fixes go into the current version, a new feature set gets the next number (3.5 → 3.6),
 // a big change starts a new major (3.x → 4.0)
 // FSI has its own version line: it shares the FIT tracker's code but is a new app, so it starts at 1.0.0
-const APP_VER="1.1.2",APP_DATE="2026-12-10";
+const APP_VER="1.1.3",APP_DATE="2026-12-16";
 // every major version is named after a Brno landmark, the way macOS versions are named after places in California:
 // its x.0 opens with the name in big letters, and the updates after it (x.1, x.2 …) wear the same colours, quieter
 const CODENAMES={1:{n:"Kaplan",why:["Named after Viktor Kaplan, who invented the Kaplan turbine in Brno in 1912 and whose name FSI's fluid engineering institute carries, because version 1 is where the FSI tracker starts turning.","Pomenovaná podľa Viktora Kaplana, ktorý v Brne v roku 1912 vynašiel Kaplanovu turbínu a ktorého meno nesie Odbor fluidního inženýrství na FSI, lebo verzia 1 je miesto, kde sa tracker pre FSI roztáča."]}};
@@ -12,6 +12,8 @@ const codeOf=e=>CODENAMES[parseInt(e.v,10)];
    v = version; major = a major update (glows in the list and opens with its codename); n / i / f = new / improved /
    fixed, each item [English, Slovak] */
 const CHANGELOG=[
+ {v:"1.1.3",d:"2026-12-16",t:["Sliding switches","Posuvné prepínače","Posuvné přepínače"],
+  f:[["Every switch in Settings slides again. Fun mode, Reaper race, Goofy animations, Dates and Hours and minutes jumped straight to on or off","Každý prepínač v Nastaveniach sa zase posúva. Zábavný režim, Preteky so smrtkou, Bláznivé animácie, Dátumy a Hodiny a minúty skočili rovno na zapnuté alebo vypnuté","Každý přepínač v Nastavení se zase posouvá. Zábavný režim, Závod se smrtkou, Bláznivé animace, Data a Hodiny a minuty skočily rovnou na zapnuto nebo vypnuto"]]},
  {v:"1.1.2",d:"2026-12-10",t:["Grades on passed courses","Známky pri úspešných predmetoch","Známky u úspěšných předmětů"],
   f:[["A passed course shows its grade, points and credits again, not just a letter or “null”","Úspešný predmet zase ukazuje známku, body a kredity, nie len písmeno alebo „null“","Úspěšný předmět zase ukazuje známku, body a kredity, ne jen písmeno nebo „null“"]]},
  {v:"1.1.1",d:"2026-12-08",t:["Smoother details","Plynulejšie detaily","Plynulejší detaily"],

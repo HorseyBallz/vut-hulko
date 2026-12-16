@@ -2,7 +2,7 @@
 // like an app release: small fixes go into the current version, a new feature set gets the next number (3.5 → 3.6),
 // a big change starts a new major (3.x → 4.0)
 // FCH has its own version line: it shares the FIT, FSI and FEKT trackers' code but is a new app, so it starts at 1.0.0
-const APP_VER="1.1.0",APP_DATE="2026-12-10";
+const APP_VER="1.1.1",APP_DATE="2026-12-16";
 // every major version is named after a Brno landmark, the way macOS versions are named after places in California:
 // its x.0 opens with the name in big letters, and the updates after it (x.1, x.2 …) wear the same colours, quieter
 const CODENAMES={1:{n:"Mendel",why:["Named after Gregor Mendel, who worked out the laws of heredity in the garden of the Augustinian abbey in Old Brno, because version 1 is where the FCH tracker's line begins.","Pomenovaná podľa Gregora Mendela, ktorý v záhrade augustiniánskeho kláštora na Starom Brne objavil zákony dedičnosti, lebo verzia 1 je miesto, kde sa začína rod trackera pre FCH."]}};
@@ -12,6 +12,8 @@ const codeOf=e=>CODENAMES[parseInt(e.v,10)];
    v = version; major = a major update (glows in the list and opens with its codename); n / i / f = new / improved /
    fixed, each item [English, Slovak, Czech] */
 const CHANGELOG=[
+ {v:"1.1.1",d:"2026-12-16",t:["Sliding switches","Posuvné prepínače","Posuvné přepínače"],
+  f:[["Every switch in Settings slides again. Fun mode, Reaper race, Goofy animations, Dates and Hours and minutes jumped straight to on or off","Každý prepínač v Nastaveniach sa zase posúva. Zábavný režim, Preteky so smrtkou, Bláznivé animácie, Dátumy a Hodiny a minúty skočili rovno na zapnuté alebo vypnuté","Každý přepínač v Nastavení se zase posouvá. Zábavný režim, Závod se smrtkou, Bláznivé animace, Data a Hodiny a minuty skočily rovnou na zapnuto nebo vypnuto"]]},
  {v:"1.1.0",d:"2026-12-10",t:["By the rules","Podľa pravidiel","Podle pravidel"],
   n:[["Credits count by FCH's rules: the 1st semester's 13 from compulsory courses (CHTPO: 10, PV ones too), each year's 40 and the 180 from compulsory and PV courses; optional courses count toward none","Kredity sa rátajú podľa pravidiel FCH: 13 za 1. semester z povinných predmetov (CHTPO: 10, aj z PV), 40 za ročník a 180 z povinných a PV predmetov; voliteľné sa nerátajú nikam","Kredity se počítají podle pravidel FCH: 13 za 1. semestr z povinných předmětů (CHTPO: 10, i z PV), 40 za ročník a 180 z povinných a PV předmětů; volitelné se nepočítají nikam"],
      ["Progress shows how many credits your PV courses must add up to, the groups' minimums included","Postup ukazuje, koľko kreditov musia dať PV predmety spolu, vrátane miním skupín","Postup ukazuje, kolik kreditů musí dát PV předměty dohromady, včetně minim skupin"],

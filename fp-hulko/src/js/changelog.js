@@ -2,7 +2,7 @@
 // like an app release: small fixes go into the current version, a new feature set gets the next number (3.5 → 3.6),
 // a big change starts a new major (3.x → 4.0)
 // FP has its own version line: it shares the FIT, FSI and FEKT trackers' code but is a new app, so it starts at 1.0.0
-const APP_VER="1.1.0",APP_DATE="2026-12-10";
+const APP_VER="1.1.1",APP_DATE="2026-12-16";
 // every major version is named after a Brno landmark, the way macOS versions are named after places in California:
 // its x.0 opens with the name in big letters, and the updates after it (x.1, x.2 …) wear the same colours, quieter
 const CODENAMES={1:{n:"Vlněna",why:["Named after Vlněna, a Brno wool mill from the city's textile age that is now offices and start-ups, because version 1 is where the FP tracker opens for business.","Pomenovaná podľa Vlněny, brnianskej vlnárne z čias, keď bolo Brno mestom textilu, dnes plnej kancelárií a startupov, lebo verzia 1 je miesto, kde tracker pre FP otvára."]}};
@@ -12,6 +12,8 @@ const codeOf=e=>CODENAMES[parseInt(e.v,10)];
    v = version; major = a major update (glows in the list and opens with its codename); n / i / f = new / improved /
    fixed, each item [English, Slovak, Czech] */
 const CHANGELOG=[
+ {v:"1.1.1",d:"2026-12-16",t:["Sliding switches","Posuvné prepínače","Posuvné přepínače"],
+  f:[["Every switch in Settings slides again. Fun mode, Reaper race, Goofy animations, Dates and Hours and minutes jumped straight to on or off","Každý prepínač v Nastaveniach sa zase posúva. Zábavný režim, Preteky so smrtkou, Bláznivé animácie, Dátumy a Hodiny a minúty skočili rovno na zapnuté alebo vypnuté","Každý přepínač v Nastavení se zase posouvá. Zábavný režim, Závod se smrtkou, Bláznivé animace, Data a Hodiny a minuty skočily rovnou na zapnuto nebo vypnuto"]]},
  {v:"1.1.0",d:"2026-12-10",t:["By the rules","Podľa pravidiel","Podle pravidel"],
   i:[["The summer's deadline runs to 27 June, the end of FP's extended exam period; in the final year it ends with the check for the state exam on 23 May","Termín v lete trvá do 27. júna, do konca predĺženého skúškového obdobia FP; v poslednom ročníku končí kontrolou pred štátnicou 23. mája","Termín v létě trvá do 27. června, do konce prodlouženého zkouškového období FP; v posledním ročníku končí kontrolou před státnicí 23. května"],
      ["mak1P no longer fails while the week-13 retake of its written tests is still ahead","mak1P už nepadne, kým je pred tebou opravný termín písomiek v 13. týždni","mak1P už nepropadne, dokud je před tebou opravný termín písemek ve 13. týdnu"],

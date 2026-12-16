@@ -1070,16 +1070,19 @@ function setFavicon(a){
 }
 // light / dark is kept per device; auto forgets the choice, so the page follows the system again
 function setTheme(m){try{m==="auto"?localStorage.removeItem("fit-theme"):localStorage.setItem("fit-theme",m)}catch(e){}applyTheme()}
+let themeKey="";
 function applyTheme(){
-  // one change, not a 300 ms fade of every card and border through grey: transitions stay off for two frames (app.css .theming)
-  const h=document.documentElement;h.classList.add("theming");requestAnimationFrame(()=>requestAnimationFrame(()=>h.classList.remove("theming")));
   let m=null;try{m=localStorage.getItem("fit-theme")}catch(e){}
   // no saved choice (Auto): the page follows the system's light or dark mode
   if(m)document.documentElement.setAttribute("data-mode",m);else document.documentElement.removeAttribute("data-mode");
   const dark=m?m==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+  // one change, not a 300 ms fade of every card and border through grey: transitions stay off for two frames (app.css .theming).
+  // Only when the look really changes: every redraw (render) comes through here, and a switch it follows would jump instead of sliding
+  const a=accNow(),h=document.documentElement;
+  if(themeKey!==(themeKey=dark+a)){h.classList.add("theming");requestAnimationFrame(()=>requestAnimationFrame(()=>h.classList.remove("theming")))}
   // the browser's own bars (the public site's theme-color) wear the page colour of the theme in use
   document.querySelectorAll('meta[name="theme-color"]').forEach(x=>x.content=(m?dark:/dark/.test(x.media))?"#0a1317":"#e9eef1");
-  const a=accNow(),st=document.documentElement.style;
+  const st=h.style;
   if(a==="mono")["--pri","--on-pri","--accent","--accent-soft","--wmark","--on-wmark"].forEach(k=>st.removeProperty(k));
   else{const c=ACC[a][dark?1:0];st.setProperty("--pri",c);st.setProperty("--accent",c);st.setProperty("--wmark",c);st.setProperty("--on-pri",dark?"#0c0c0c":a==="yellow"?"#1a1300":"#fff");st.setProperty("--on-wmark",dark?"#0c0c0c":a==="yellow"?"#1a1300":"#fff");
     st.setProperty("--accent-soft",`color-mix(in srgb,${c} 14%,var(--card))`)}

@@ -2,7 +2,7 @@
 // like an app release: small fixes go into the current version, a new feature set gets the next number (3.5 → 3.6),
 // a big change starts a new major (3.x → 4.0)
 // FA has its own version line: it shares the FIT, FSI and FEKT trackers' code but is a new app, so it starts at 1.0.0
-const APP_VER="1.1.0",APP_DATE="2026-12-10";
+const APP_VER="1.1.1",APP_DATE="2026-12-16";
 // every major version is named after a Brno landmark, the way macOS versions are named after places in California:
 // its x.0 opens with the name in big letters, and the updates after it (x.1, x.2 …) wear the same colours, quieter
 const CODENAMES={1:{n:"Tugendhat",why:["Named after Brno's Villa Tugendhat by Mies van der Rohe, with its onyx wall and curved ebony wall drawn on the mark, because version 1 lays the FA tracker's ground plan.","Pomenovaná podľa brnianskej vily Tugendhat od Miesa van der Rohe, ktorej ónyxová stena a oblúková stena z ebenu sú nakreslené na značke, lebo verzia 1 kladie pôdorys trackera pre FA."]}};
@@ -12,6 +12,8 @@ const codeOf=e=>CODENAMES[parseInt(e.v,10)];
    v = version; major = a major update (glows in the list and opens with its codename); n / i / f = new / improved /
    fixed, each item [English, Slovak, Czech] */
 const CHANGELOG=[
+ {v:"1.1.1",d:"2026-12-16",t:["Sliding switches","Posuvné prepínače","Posuvné přepínače"],
+  f:[["Every switch in Settings slides again. Fun mode, Reaper race, Goofy animations, Dates and Hours and minutes jumped straight to on or off","Každý prepínač v Nastaveniach sa zase posúva. Zábavný režim, Preteky so smrtkou, Bláznivé animácie, Dátumy a Hodiny a minúty skočili rovno na zapnuté alebo vypnuté","Každý přepínač v Nastavení se zase posouvá. Zábavný režim, Závod se smrtkou, Bláznivé animace, Data a Hodiny a minuty skočily rovnou na zapnuto nebo vypnuto"]]},
  {v:"1.1.0",d:"2026-12-10",t:["By the rules","Podľa pravidiel","Podle pravidel"],
   n:[["MAG-N and PS1-K have the attendance their course pages require for course credit as a tick box","MAG-N a PS1-K majú dochádzku, ktorú ich stránky vyžadujú na zápočet, ako políčko na zaškrtnutie","MAG-N a PS1-K mají docházku, kterou jejich stránky vyžadují k zápočtu, jako políčko k zaškrtnutí"],
      ["A failed course of the 4th year can be retaken in a 5th year","Neúspešný predmet 4. ročníka sa dá zopakovať v 5. ročníku","Neúspěšný předmět 4. ročníku se dá zopakovat v 5. ročníku"]],

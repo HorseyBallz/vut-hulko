@@ -5,6 +5,9 @@ export default defineConfig({
   worker: {
     name: "fch-hulko",
     compatibilityDate: "2026-11-10",
+    // workers.dev and preview URLs stay off: the site is only on its hulko.xyz domain
+    workersDev: false,
+    previewUrls: false,
     domains: ["fch.hulko.xyz"],
   },
 });

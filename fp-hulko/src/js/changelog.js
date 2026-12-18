@@ -2,7 +2,7 @@
 // like an app release: small fixes go into the current version, a new feature set gets the next number (3.5 → 3.6),
 // a big change starts a new major (3.x → 4.0)
 // FP has its own version line: it shares the FIT, FSI and FEKT trackers' code but is a new app, so it starts at 1.0.0
-const APP_VER="1.1.1",APP_DATE="2026-12-16";
+const APP_VER="1.1.2",APP_DATE="2026-12-18";
 // every major version is named after a Brno landmark, the way macOS versions are named after places in California:
 // its x.0 opens with the name in big letters, and the updates after it (x.1, x.2 …) wear the same colours, quieter
 const CODENAMES={1:{n:"Vlněna",why:["Named after Vlněna, a Brno wool mill from the city's textile age that is now offices and start-ups, because version 1 is where the FP tracker opens for business.","Pomenovaná podľa Vlněny, brnianskej vlnárne z čias, keď bolo Brno mestom textilu, dnes plnej kancelárií a startupov, lebo verzia 1 je miesto, kde tracker pre FP otvára."]}};
@@ -12,6 +12,8 @@ const codeOf=e=>CODENAMES[parseInt(e.v,10)];
    v = version; major = a major update (glows in the list and opens with its codename); n / i / f = new / improved /
    fixed, each item [English, Slovak, Czech] */
 const CHANGELOG=[
+ {v:"1.1.2",d:"2026-12-18",t:["Soft exits","Jemné odchody","Jemné odchody"],
+  i:[["All faculties now fades the page out before it leaves, and the tracker fades in when it opens, as on hulko.xyz. With reduced motion on, both stay instant","Všetky fakulty teraz stránku pred odchodom plynulo stlmia a tracker sa pri otvorení plynulo objaví, ako na hulko.xyz. So zapnutým obmedzením pohybu ostáva oboje okamžité","Všechny fakulty teď stránku před odchodem plynule ztlumí a tracker se při otevření plynule objeví, jako na hulko.xyz. Se zapnutým omezením pohybu zůstává obojí okamžité"]]},
  {v:"1.1.1",d:"2026-12-16",t:["Sliding switches","Posuvné prepínače","Posuvné přepínače"],
   f:[["Every switch in Settings slides again. Fun mode, Reaper race, Goofy animations, Dates and Hours and minutes jumped straight to on or off","Každý prepínač v Nastaveniach sa zase posúva. Zábavný režim, Preteky so smrtkou, Bláznivé animácie, Dátumy a Hodiny a minúty skočili rovno na zapnuté alebo vypnuté","Každý přepínač v Nastavení se zase posouvá. Zábavný režim, Závod se smrtkou, Bláznivé animace, Data a Hodiny a minuty skočily rovnou na zapnuto nebo vypnuto"]]},
  {v:"1.1.0",d:"2026-12-10",t:["By the rules","Podľa pravidiel","Podle pravidel"],

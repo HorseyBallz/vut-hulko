@@ -1010,3 +1010,6 @@ input.optq{width:100%;background:var(--paper);border:1px solid var(--line);borde
 :root:not([data-fun]) .gameover .linkbtn{color:var(--muted)}
 /* a theme or accent switch is one change (applyTheme sets .theming for two frames) */
 .theming *,.theming *::before,.theming *::after{transition:none!important}
+/* page fade: in on arrival, out to the bare paper before a link leaves in this tab (events.js) */
+@media (prefers-reduced-motion:no-preference){body{animation:pagein .4s ease-out;transition:opacity .3s ease-in}body.leaving{opacity:0}}
+@keyframes pagein{from{opacity:0}}

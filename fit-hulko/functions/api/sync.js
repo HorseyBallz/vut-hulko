@@ -3,7 +3,8 @@
 // devices can't overwrite each other unknowingly. GET reads, PUT writes (409 when the revision moved on), DELETE
 // removes. Same D1 database as the user counter (USERS); the table and its index are made on first use.
 const ID = /^[0-9a-f]{32}$/;
-const MAX = 200000;
+// a real encrypted tracker is ~1 KB; with at most 100 new rows an hour this keeps a flood from filling D1 (500 MB) in a day
+const MAX = 50000;
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
   status, headers: { "content-type": "application/json", "cache-control": "no-store" }
 });

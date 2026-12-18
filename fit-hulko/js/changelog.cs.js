@@ -3,6 +3,8 @@
 const CODENAMES_CS={4:"Pojmenovaná podle orloje na náměstí Svobody v Brně, protože verze 4 je celá o čase: termíny zkoušek, odevzdání a odpočty.",
   5:"Pojmenovaná podle vily Tugendhat v brněnských Černých Polích, funkcionalistického domu od Miese van der Rohe, protože verze 5 je o pořádku a jasnosti: klidnější, oficiálnější vzhled a zábava v samostatném režimu."};
 const CHANGELOG_CS={
+"5.1.8":{t:"Jemné odchody",
+ i:["Všechny fakulty teď stránku před odchodem plynule ztlumí a tracker se při otevření plynule objeví, jako na hulko.xyz. Se zapnutým omezením pohybu zůstává obojí okamžité"]},
 "5.1.7":{t:"Posuvné přepínače",
  f:["Každý přepínač v Nastavení se zase posouvá. Zábavný režim, Závod se smrtkou, Bláznivé animace, Data a Hodiny a minuty skočily rovnou na zapnuto nebo vypnuto"]},
 "5.1.6":{t:"V modré FIT",

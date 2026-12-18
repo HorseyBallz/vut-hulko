@@ -458,3 +458,14 @@ addEventListener("hashchange",()=>{if(takeHash()&&document.getElementById("gate"
     renderBkRemind();
   }catch(e){artifact=null}
 })();
+
+// leaving: a link to another page in this tab (All faculties) fades the page out first, as on hulko.xyz;
+// new tabs, hashes, mailto and claude.ai's frame go as usual. Back restores the page faded out, so fade it in again
+document.addEventListener("click",e=>{
+  const a=e.target.closest?.("a[href]");
+  if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||window.claude||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  if(a.target&&a.target!=="_self"||a.hasAttribute("download")||!/^https?:$/.test(a.protocol))return;
+  if(a.origin+a.pathname+a.search===location.origin+location.pathname+location.search)return;
+  e.preventDefault();document.body.classList.add("leaving");setTimeout(()=>location.assign(a.href),300);
+});
+addEventListener("pageshow",e=>{if(e.persisted)document.body.classList.remove("leaving")});

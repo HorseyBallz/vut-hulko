@@ -2,7 +2,7 @@
 // like an app release: small fixes go into the current version, a new feature set gets the next number (3.5 → 3.6),
 // a big change starts a new major (3.x → 4.0)
 // FAST has its own version line: it shares the FIT, FSI and FEKT trackers' code but is a new app, so it starts at 1.0.0
-const APP_VER="1.1.2",APP_DATE="2026-12-18";
+const APP_VER="1.1.3",APP_DATE="2026-12-19";
 // every major version is named after a Brno landmark, the way macOS versions are named after places in California:
 // its x.0 opens with the name in big letters, and the updates after it (x.1, x.2 …) wear the same colours, quieter
 const CODENAMES={1:{n:"Viadukt",why:["Named after Brno's railway viaduct, whose arches have carried trains across the city since the 19th century, because version 1 is the span the FAST tracker is built on.","Pomenovaná podľa brnianskeho železničného viaduktu, ktorého oblúky nesú vlaky naprieč mestom od 19. storočia, lebo verzia 1 je oblúk, na ktorom tracker pre FAST stojí."]}};
@@ -12,6 +12,8 @@ const codeOf=e=>CODENAMES[parseInt(e.v,10)];
    v = version; major = a major update (glows in the list and opens with its codename); n / i / f = new / improved /
    fixed, each item [English, Slovak, Czech] */
 const CHANGELOG=[
+ {v:"1.1.3",d:"2026-12-19",t:["Your language","Tvoj jazyk","Tvůj jazyk"],
+  i:[["Opening Hulko for the first time picks the language from where you are: Slovak in Slovakia, Czech in Czechia, English anywhere else. A language picked by hand stays","Prvé otvorenie Hulka vyberie jazyk podľa toho, kde si: slovenčinu na Slovensku, češtinu v Česku, inde angličtinu. Ručne vybraný jazyk ostáva","První otevření Hulka vybere jazyk podle toho, kde jsi: slovenštinu na Slovensku, češtinu v Česku, jinde angličtinu. Ručně vybraný jazyk zůstává"]]},
  {v:"1.1.2",d:"2026-12-18",t:["Soft exits","Jemné odchody","Jemné odchody"],
   i:[["All faculties now fades the page out before it leaves, and the tracker fades in when it opens, as on hulko.xyz. With reduced motion on, both stay instant","Všetky fakulty teraz stránku pred odchodom plynulo stlmia a tracker sa pri otvorení plynulo objaví, ako na hulko.xyz. So zapnutým obmedzením pohybu ostáva oboje okamžité","Všechny fakulty teď stránku před odchodem plynule ztlumí a tracker se při otevření plynule objeví, jako na hulko.xyz. Se zapnutým omezením pohybu zůstává obojí okamžité"]]},
  {v:"1.1.1",d:"2026-12-16",t:["Sliding switches","Posuvné prepínače","Posuvné přepínače"],

@@ -439,7 +439,8 @@ addEventListener("hashchange",()=>{if(takeHash()&&document.getElementById("gate"
   load(serverHasData?server:(local&&local.s)||server||null);
   // a brand-new user starts with no optional courses (ISM is only added when moving old saves)
   const isNew=!serverHasData&&!(local&&local.s);
-  if(isNew){S.optV2=1;S.layout=stdLayout()}
+  // and speaks the visitor's country (the zone sets hulko-cc: SK → sk, CZ → cs), else English; saved data keeps its own
+  if(isNew){S.optV2=1;S.layout=stdLayout();const c=(/(?:^|; )hulko-cc=(\w\w)/.exec(document.cookie)||[])[1];S.lang=c==="SK"?"sk":c==="CZ"?"cs":"en"}
   // the welcome cards are for first-time visitors; anyone who already has data has seen the tracker
   if(S.welcomed==null)S.welcomed=isNew?0:1;
   migrate();

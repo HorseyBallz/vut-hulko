@@ -155,6 +155,15 @@ body.inlog #settings [data-full]{display:none}
 body.inlog .mbox.sets{max-width:460px;grid-template-columns:1fr}
 .chip.uptodate{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,var(--line))}
 .chip.uptodate .dot{animation:none!important;background:var(--ok);border:0}
+/* beta only: its newest version is not supported, and a notice under the header says the beta closes */
+.chip.nosupp{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,var(--line))}
+.chip.nosupp .dot{animation:none!important;background:var(--bad);border:0}
+.ending{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px;border-radius:12px;border:1px solid var(--bad);background:var(--bad-soft);color:var(--ink);font-size:13.5px}
+.ending[hidden]{display:none}
+.ending>svg{width:18px;height:18px;flex:none;color:var(--bad)}
+.ending>span{flex:1 1 220px}
+.ending b{color:var(--bad)}
+.ending a{color:inherit}
 .gear.backb:hover svg{transform:translateX(-2px)}
 .logpage #lg-title{font-size:22px}
 .logpage #lg-desc{margin:0;color:var(--muted);font-size:13px}

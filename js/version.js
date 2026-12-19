@@ -67,10 +67,11 @@ function verShow(){
 // Version history's chip: up to date only once the server said so; nothing while that is unknown (offline)
 function verChip(){
   const c=document.getElementById("lg-up"),t=L();if(!c)return;
-  const nw=verLatest&&verNewer(verLatest,APP_VER),s=nw?t.logNew(verLatest):t.logUp(APP_VER);
+  // on the test site (production releases copy this code) the newest version is red and not supported: the beta closes after 31 Dec 2026
+  const beta=location.hostname.startsWith("beta."),nw=verLatest&&verNewer(verLatest,APP_VER),s=nw?t.logNew(verLatest):beta?t.logUpB(APP_VER):t.logUp(APP_VER);
   // a newer one: the chip gives way to an "Update to X" button
   c.hidden=!verLatest||nw;
-  c.classList.toggle("uptodate",!nw);document.getElementById("lg-uptxt").textContent=s;c.title=nw?s:t.logUpTip;
+  c.classList.toggle("uptodate",!nw&&!beta);c.classList.toggle("nosupp",!nw&&beta);document.getElementById("lg-uptxt").textContent=s;c.title=nw?s:beta?t.logUpBTip:t.logUpTip;
   // the way to update stays here and in Settings → About, also after Cancel on the band
   const lb=document.getElementById("lg-updb"),row=document.getElementById("upd-row");
   lb.hidden=row.hidden=!nw;if(!nw)return;

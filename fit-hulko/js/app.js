@@ -1021,6 +1021,8 @@ function render(){
   if(document.documentElement.lang!==S.lang){document.documentElement.lang=S.lang;verShow()}
   document.getElementById("t-title").textContent=t.title;
   document.getElementById("t-sub").textContent=t.sub;
+  // on the test site only (production releases copy this code): the beta closes after 31 Dec 2026
+  if(location.hostname.startsWith("beta.")){const be=document.getElementById("betaend");be.hidden=false;be.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.5 20h19ZM12 10v4.5M12 17.5v.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>${t.betaEndT}.</b> ${t.betaBan(new Date(2026,11,31).toLocaleDateString(LOC(),{day:"numeric",month:"long",year:"numeric"}))}</span><button type="button" class="btn plain" data-betaend>${t.betaWhy}</button>`}
   for(const l of ["en","sk","cs"])document.getElementById("lang-"+l).setAttribute("aria-pressed",S.lang===l);
   document.getElementById("th-light").textContent=t.light;
   document.getElementById("th-dark").textContent=t.dark;

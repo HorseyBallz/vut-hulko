@@ -17,9 +17,10 @@ async function query(db, run) {
   try { return await run(); }
   catch (e) {
     if (!/no such table/i.test(String(e && e.message))) throw e;
-    // the index lets the hourly cap below read only the last hour's rows instead of the whole table
-    await db.batch([db.prepare("CREATE TABLE IF NOT EXISTS sync (id TEXT PRIMARY KEY, rev INTEGER NOT NULL, data TEXT NOT NULL, at INTEGER NOT NULL)"),
-      db.prepare("CREATE INDEX IF NOT EXISTS sync_at ON sync (at)")]);
+    // made = when the row was created (the live table got it by ALTER on 2026-12-20). The indexes let the hourly cap and
+    // the clean-up read only the rows they need instead of the whole table
+    await db.batch([db.prepare("CREATE TABLE IF NOT EXISTS sync (id TEXT PRIMARY KEY, rev INTEGER NOT NULL, data TEXT NOT NULL, at INTEGER NOT NULL, made INTEGER)"),
+      db.prepare("CREATE INDEX IF NOT EXISTS sync_at ON sync (at)"), db.prepare("CREATE INDEX IF NOT EXISTS sync_made ON sync (made)")]);
     return run();
   }
 }
@@ -49,9 +50,9 @@ export async function onRequest({ request, env }) {
   // New rows are the only way the table grows, so old ones are cleared first (the sync_at index finds them)
   if (rev === 0) await query(db, () => db.prepare("DELETE FROM sync WHERE at < ?").bind(Date.now() - KEEP).run());
   const res = await query(db, () => rev === 0
-    // shortcut: no new row while 100 rows were written in the last hour, site-wide (same reason as the cap in users.js);
-    // existing rows still save. Counts every written row, not only new ones, so updating a row can't hide it from the cap
-    ? db.prepare("INSERT OR IGNORE INTO sync (id, rev, data, at) SELECT ?1, 1, ?2, ?3 WHERE (SELECT COUNT(*) FROM sync WHERE at > ?3 - 3600000) < 100").bind(id, data, Date.now()).run()
+    // shortcut: no new row while 100 were made in the last hour, site-wide (same reason as the cap in users.js); existing
+    // rows still save. Only creation counts (made never changes, a deleted row keeps it), so updates can't block new users
+    ? db.prepare("INSERT OR IGNORE INTO sync (id, rev, data, at, made) SELECT ?1, 1, ?2, ?3, ?3 WHERE (SELECT COUNT(*) FROM sync WHERE made > ?3 - 3600000) < 100").bind(id, data, Date.now()).run()
     : db.prepare("UPDATE sync SET rev = rev + 1, data = ?, at = ? WHERE id = ? AND rev = ? AND data <> ''").bind(data, Date.now(), id, rev).run());
   if (!res.meta.changes) {
     const r = await row();

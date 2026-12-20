@@ -11,8 +11,8 @@ let has=true;try{has=localStorage.getItem("fit-index-state-v1")!==null}catch(e){
 if(has)go();else{
   addEventListener("message",e=>{
     if(e.origin!=="https://hulko.xyz")return;
-    // never overwrites what this site already has
-    try{for(const[k,v]of Object.entries(e.data||{}))if(k.startsWith("fit-")&&typeof v==="string"&&localStorage.getItem(k)===null)localStorage.setItem(k,v)}catch(e){}
+    // never overwrites what this site already has, and never takes the sync key: an old one may have been turned off since
+    try{for(const[k,v]of Object.entries(e.data||{}))if(k.startsWith("fit-")&&k!=="fit-sync"&&typeof v==="string"&&localStorage.getItem(k)===null)localStorage.setItem(k,v)}catch(e){}
     go();
   });
   // a slow hulko.xyz: the tracker doesn't open on its own, because once it saves a fresh start here the old data can't come over

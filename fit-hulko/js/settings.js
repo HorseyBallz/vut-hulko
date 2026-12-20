@@ -384,7 +384,8 @@ async function syncPush(){
   syncBusy=true;syncDirty=false;
   try{const data=await syncSeal(o.k);let r=await syncSend(o.k,o.rev,data);
     // shortcut: the last change wins; one made on another device in the same half minute is overwritten. A merge per course would fix that
-    if(r.status===409){const j=await r.json();if(!j.rev)return syncOff(true);r=await syncSend(o.k,j.rev,data)}
+    // revs only grow and Start sync always makes a new key, so 0 or a lower rev means the row was deleted (and made again)
+    if(r.status===409){const j=await r.json();if(!j.rev||j.rev<o.rev)return syncOff(true);r=await syncSend(o.k,j.rev,data)}
     if(r.ok){const j=await r.json();if(syncGet())syncPut({k:o.k,rev:j.rev,at:Date.now()})}else syncDirty=true;
   }catch(e){syncDirty=true}
   finally{syncBusy=false;syncRow()}
@@ -396,6 +397,7 @@ async function syncPull(){
   try{const r=await syncApi(o.k);
     if(r.status===404)return syncOff(true);
     if(!r.ok)return;const j=await r.json();
+    if(j.rev<o.rev)return syncOff(true);
     if(j.rev<=o.rev){syncPut({...o,at:Date.now()});return}
     const st=await syncOpen(o.k,j.data);
     // changed here while it was fetching: this device's change is sent instead

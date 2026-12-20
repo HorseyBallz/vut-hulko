@@ -3,6 +3,10 @@
 const CODENAMES_CS={4:"Pojmenovaná podle orloje na náměstí Svobody v Brně, protože verze 4 je celá o čase: termíny zkoušek, odevzdání a odpočty.",
   5:"Pojmenovaná podle vily Tugendhat v brněnských Černých Polích, funkcionalistického domu od Miese van der Rohe, protože verze 5 je o pořádku a jasnosti: klidnější, oficiálnější vzhled a zábava v samostatném režimu."};
 const CHANGELOG_CS={
+"5.1.10":{t:"Bezpečnější synchronizace",
+ i:["Kopie v cloudu, kterou žádné zařízení nezměnilo 180 dní, se smaže. Tvá zařízení si data nechají a oznámí, že synchronizace skončila"],
+ f:["Vypnutí synchronizace se smazáním kopie v cloudu teď opravdu zastaví i tvá další zařízení, i když má tvůj kód synchronizace ještě někdo jiný",
+    "Obnovení kopie po použití starší verze ani přenos dat z hulko.xyz už nezapne zastavenou synchronizaci"]},
 "5.1.9":{t:"Tvůj jazyk",
  i:["První otevření Hulka vybere jazyk podle toho, kde jsi: slovenštinu na Slovensku, češtinu v Česku, jinde angličtinu. Ručně vybraný jazyk zůstává"]},
 "5.1.8":{t:"Jemné odchody",

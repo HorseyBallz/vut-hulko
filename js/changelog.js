@@ -1,7 +1,7 @@
 /* ---------- App version: the newest entry of the version log (data auto-saves do not count) ---------- */
 // like an app release: small fixes go into the current version, a new feature set gets the next number (3.5 → 3.6),
 // a big change starts a new major (3.x → 4.0)
-const APP_VER="5.1.10",APP_DATE="2026-12-20";
+const APP_VER="5.1.11",APP_DATE="2026-12-22";
 // every major version is named after a Brno landmark, the way macOS versions are named after places in California:
 // its x.0 opens with the name in big letters, and the updates after it (x.1, x.2 …) wear the same colours, quieter
 const CODENAMES={5:{n:"Tugendhat",why:["Named after Villa Tugendhat in Brno's Černá Pole, the functionalist house by Mies van der Rohe, because version 5 is about order and clarity: a calmer, more official look, with the fun kept in its own mode.","Pomenovaná podľa vily Tugendhat v brnianskych Černých Poliach, funkcionalistického domu od Miesa van der Rohe, lebo verzia 5 je o poriadku a jasnosti: pokojnejší, oficiálnejší vzhľad a zábava v samostatnom režime."]},4:{n:"Orloj",why:["Named after the astronomical clock on Brno's Freedom Square, because version 4 is all about time: exam dates, deadlines and countdowns.","Pomenovaná podľa orloja na náměstí Svobody v Brne, lebo verzia 4 je celá o čase: termíny skúšok, odovzdania a odpočty."]}};
@@ -11,6 +11,12 @@ const codeOf=e=>CODENAMES[parseInt(e.v,10)];
    v = version; major = a major update (glows in the list and opens with its codename); n / i / f = new / improved /
    fixed, each item [English, Slovak] */
 const CHANGELOG=[
+ {v:"5.1.11",d:"2026-12-22",t:["Sync and reset fixes","Opravy synchronizácie a vymazania"],
+  i:[["An older version from Version history now opens only after you pick it there. Any other link to an old version opens the newest","Staršia verzia z Histórie verzií sa teraz otvorí, len keď ju tam vyberieš. Iný odkaz na starú verziu otvorí najnovšiu"],
+     ["The cloud limits how many new sync codes one network can make in a day, so nobody can fill it up for everyone else","Cloud obmedzuje, koľko nových kódov synchronizácie môže jedna sieť vytvoriť za deň, aby ho nikto nezaplnil pre ostatných"]],
+  f:[["If the cloud copy can't be deleted when you turn sync off, sync now stays on and shows an error, so you can try again","Ak sa pri vypnutí synchronizácie nedá vymazať kópia v cloude, synchronizácia teraz zostane zapnutá a ukáže chybu, takže to môžeš skúsiť znova"],
+     ["Sync no longer turns itself back on when you turn it off while it is still loading from the cloud","Synchronizácia sa už sama znova nezapne, keď ju vypneš počas načítania z cloudu"],
+     ["Reset now also deletes the copy kept for Undo the last load, so deleted data can't come back","Vymazanie teraz zmaže aj kópiu pre Vrátiť posledné nahratie, takže vymazané údaje sa už nevrátia"]]},
  {v:"5.1.10",d:"2026-12-20",t:["Safer sync","Bezpečnejšia synchronizácia"],
   i:[["A cloud copy that no device has changed for 180 days is deleted. Your devices keep their data and say that sync has stopped","Kópia v cloude, ktorú žiadne zariadenie nezmenilo 180 dní, sa vymaže. Tvoje zariadenia si údaje nechajú a oznámia, že synchronizácia skončila"]],
   f:[["Turning sync off and deleting the cloud copy now really stops your other devices too, even if someone else still has your sync code","Vypnutie synchronizácie s vymazaním kópie v cloude teraz naozaj zastaví aj tvoje ďalšie zariadenia, aj keď má tvoj kód synchronizácie ešte niekto iný"],

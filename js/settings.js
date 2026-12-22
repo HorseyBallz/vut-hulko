@@ -394,14 +394,16 @@ async function syncPull(){
   const o=syncGet();if(!o||!syncCan()){syncReady=true;return}if(syncBusy||document.hidden)return;
   if(syncDirty){syncReady=true;return syncPush()}
   syncBusy=true;
-  try{const r=await syncApi(o.k);
+  try{const r=await syncApi(o.k),j=r.ok?await r.json():null,same=()=>syncGet()?.k===o.k;
+    // sync was turned off (or linked to another code) while this was fetching: nothing here may write the old key back
+    if(!same())return;
     if(r.status===404)return syncOff(true);
-    if(!r.ok)return;const j=await r.json();
+    if(!j)return;
     if(j.rev<o.rev)return syncOff(true);
     if(j.rev<=o.rev){syncPut({...o,at:Date.now()});return}
     const st=await syncOpen(o.k,j.data);
     // changed here while it was fetching: this device's change is sent instead
-    if(!st||syncDirty)return;
+    if(!st||syncDirty||!same())return;
     syncApply(st);syncPut({k:o.k,rev:j.rev,at:Date.now()});
   }catch(e){}
   finally{syncBusy=false;syncReady=true;syncRow();if(syncDirty){clearTimeout(syncT);syncT=setTimeout(syncPush,2000)}}
@@ -455,8 +457,9 @@ async function openSync(){
     return ta.focus();
   }
   m.querySelector("#sy-copy").onclick=async()=>{try{await navigator.clipboard.writeText(code);say(t.trCopied)}catch(e){ta.select();say(t.trCopyHand)}};
-  m.querySelector("#sy-off").onclick=async()=>{const del=m.querySelector("#sy-del").checked;
-    if(del)try{await syncApi(o.k,{method:"DELETE"})}catch(e){}
+  // the key goes only once the cloud copy is really gone: if the delete fails, sync stays on so it can be tried again
+  m.querySelector("#sy-off").onclick=async()=>{
+    if(m.querySelector("#sy-del").checked){let ok=false;try{ok=(await syncApi(o.k,{method:"DELETE"})).ok}catch(e){}if(!ok)return say(t.syncFail,true)}
     syncOff();closeModal(true)};
   try{const qr=await loadQr(),box=m.querySelector("#tr-qr");if(!box)return;
     const q=qr(0,"M");q.addData(location.origin+location.pathname+"#sync="+code);q.make();box.innerHTML=q.createSvgTag({cellSize:4,margin:4,scalable:true})+`<span>${t.syncQr}</span>`}
@@ -468,8 +471,9 @@ async function openSync(){
 const KEEP=["lang","layout","noDates","preciseCd","tt","crView","view","cview","cside","msOpt","upOpt","lay5","quickExit","opener","lockMin"];
 // all = the box "also reset my settings" was ticked: only the language stays, theme and animations go back to the
 // defaults, fun mode goes off with its parts unpicked (core.js), and the setup guide runs again
+// both also drop the copy from before the last load: deleted for good means Bring back can't restore it
 function resetStudy(quiet,all){
-  const keep={lang:S.lang};if(!all)for(const k of KEEP)if(S[k]!=null)keep[k]=S[k];
+  const keep={lang:S.lang};if(!all)for(const k of KEEP)if(S[k]!=null)keep[k]=S[k];try{localStorage.removeItem(PRE_KEY)}catch(e){}
   if(all){try{localStorage.removeItem("fit-theme");localStorage.removeItem("fit-accent");localStorage.removeItem(PERF_KEY);localStorage.removeItem(FUN_OFF);localStorage.removeItem(SONG_KEY)}catch(e){}xReset();funOff="music cursor anim race".split(" ");setFun(false);perf="full";document.documentElement.setAttribute("data-perf",perf);document.documentElement.removeAttribute("data-mode")}
   closeModal();S=Object.assign(defaults(),keep,{idm5:1,optV2:1,board1:1,board2:1,welcomed:all?0:1,since:Date.now()});if(all)S.layout=stdLayout();
   metPrev=null;nfPrev=null;snapPrev=null;dtEdit=null;rerender();changed();
@@ -478,7 +482,7 @@ function resetStudy(quiet,all){
   toastMsg(L().goFresh);
 }
 function resetAll(){
-  const keep={};for(const k of KEEP)if(S[k]!=null)keep[k]=S[k];closeModal();
+  const keep={};for(const k of KEEP)if(S[k]!=null)keep[k]=S[k];try{localStorage.removeItem(PRE_KEY)}catch(e){}closeModal();
   S=Object.assign(defaults(),keep,{idm5:1,optV2:1,board1:1,board2:1,welcomed:1});if(!S.layout)S.layout=stdLayout();
   metPrev=null;
   rerender();changed();spinMark(document.querySelector("#app .hlogo"));

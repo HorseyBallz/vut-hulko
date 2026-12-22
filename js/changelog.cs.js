@@ -3,6 +3,12 @@
 const CODENAMES_CS={4:"Pojmenovaná podle orloje na náměstí Svobody v Brně, protože verze 4 je celá o čase: termíny zkoušek, odevzdání a odpočty.",
   5:"Pojmenovaná podle vily Tugendhat v brněnských Černých Polích, funkcionalistického domu od Miese van der Rohe, protože verze 5 je o pořádku a jasnosti: klidnější, oficiálnější vzhled a zábava v samostatném režimu."};
 const CHANGELOG_CS={
+"5.1.11":{t:"Opravy synchronizace a mazání",
+ i:["Starší verze z Historie verzí se teď otevře, jen když ji tam vybereš. Jiný odkaz na starou verzi otevře nejnovější",
+    "Cloud omezuje, kolik nových kódů synchronizace může jedna síť vytvořit za den, aby ho nikdo nezaplnil pro ostatní"],
+ f:["Když se při vypnutí synchronizace nedá smazat kopie v cloudu, synchronizace teď zůstane zapnutá a ukáže chybu, takže to můžeš zkusit znovu",
+    "Synchronizace se už sama znovu nezapne, když ji vypneš během načítání z cloudu",
+    "Vymazání teď smaže i kopii pro Vrátit poslední nahrání, takže smazaná data se už nevrátí"]},
 "5.1.10":{t:"Bezpečnější synchronizace",
  i:["Kopie v cloudu, kterou žádné zařízení nezměnilo 180 dní, se smaže. Tvá zařízení si data nechají a oznámí, že synchronizace skončila"],
  f:["Vypnutí synchronizace se smazáním kopie v cloudu teď opravdu zastaví i tvá další zařízení, i když má tvůj kód synchronizace ještě někdo jiný",

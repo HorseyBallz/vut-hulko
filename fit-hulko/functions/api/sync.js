@@ -2,13 +2,16 @@
 // user's devices; this only keeps the encrypted text under an id made from that key, with a revision number so two
 // devices can't overwrite each other unknowingly. GET reads, PUT writes (409 when the revision moved on), DELETE
 // empties the row (a tombstone, so whoever still holds the key can't make it again and pull the other devices back in).
-// Same D1 database as the user counter (USERS); the table and its index are made on first use.
+// Same D1 database as the user counter (USERS); the tables and their indexes are made on first use.
 const ID = /^[0-9a-f]{32}$/;
 // a real encrypted tracker is ~1 KB, ~30 KB with long notes on every course; the data is base64url, so 50000 is 50 KB.
-// shortcut: no per-client limit yet; a rate-limit rule on /api/* or a per-IP cap would add one
 const MAX = 50000, B64U = /^[A-Za-z0-9_-]+$/;
 // a row (or tombstone) no device changed for 180 days goes: its devices see 404 and turn sync off, their data stays
-const KEEP = 180 * 864e5;
+const KEEP = 180 * 864e5, DAY = 864e5;
+// new-row tries a day from one network: even kept for all 180 days, one network's rows stay under CAP (20 × 180 × 50 KB = 180 MB)
+const PER_IP = 20;
+// no new row once the database (500 MB on the free plan, shared with the user counter) is this big; rows already there still save
+const CAP = 300e6;
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
   status, headers: { "content-type": "application/json", "cache-control": "no-store" }
 });
@@ -18,11 +21,25 @@ async function query(db, run) {
   catch (e) {
     if (!/no such table/i.test(String(e && e.message))) throw e;
     // made = when the row was created (the live table got it by ALTER on 2026-12-20). The indexes let the hourly cap and
-    // the clean-up read only the rows they need instead of the whole table
+    // the clean-ups read only the rows they need instead of the whole table
     await db.batch([db.prepare("CREATE TABLE IF NOT EXISTS sync (id TEXT PRIMARY KEY, rev INTEGER NOT NULL, data TEXT NOT NULL, at INTEGER NOT NULL, made INTEGER)"),
-      db.prepare("CREATE INDEX IF NOT EXISTS sync_at ON sync (at)"), db.prepare("CREATE INDEX IF NOT EXISTS sync_made ON sync (made)")]);
+      db.prepare("CREATE INDEX IF NOT EXISTS sync_at ON sync (at)"), db.prepare("CREATE INDEX IF NOT EXISTS sync_made ON sync (made)"),
+      db.prepare("CREATE TABLE IF NOT EXISTS hits (k TEXT PRIMARY KEY, n INTEGER NOT NULL, exp INTEGER NOT NULL)"), db.prepare("CREATE INDEX IF NOT EXISTS hits_exp ON hits (exp)")]);
     return run();
   }
+}
+
+// an IPv6 address's /64 (one user usually has a whole one), with "::" expanded first: 2001:db8::1 is in 2001:db8:0:0
+const v6net = a => { const [h, t] = a.split("::"), H = h ? h.split(":") : [], T = t ? t.split(":") : [], g = t === undefined ? H : [...H, ...Array(Math.max(0, 8 - H.length - T.length)).fill("0"), ...T]; return g.slice(0, 4).map(x => parseInt(x, 16).toString(16)).join(":"); };
+// counts this try for the client's network and says whether it is over PER_IP today. The address is kept only as a hash
+// salted with a secret (the Pages secret IP_SALT), for its day: expired rows go here, before counting, and on a returning
+// browser's daily counter visit (users.js, which counts new ids in the same table, under "u")
+async function tooMany(db, request, env, now) {
+  if (!env.IP_SALT) throw new Error("IP_SALT is not set");
+  const ip = request.headers.get("cf-connecting-ip") || "", h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(env.IP_SALT + "|" + (ip.includes(":") ? v6net(ip) : ip)));
+  const [, r] = await db.batch([db.prepare("DELETE FROM hits WHERE exp <= ?").bind(now),
+    db.prepare("INSERT INTO hits (k, n, exp) VALUES (?, 1, ?) ON CONFLICT (k) DO UPDATE SET n = n + 1 RETURNING n").bind("s" + [...new Uint8Array(h, 0, 16)].map(b => b.toString(16).padStart(2, "0")).join(""), now + DAY)]);
+  return r.results[0].n > PER_IP;
 }
 
 export async function onRequest({ request, env }) {
@@ -44,16 +61,22 @@ export async function onRequest({ request, env }) {
 
   let body = null;
   try { body = await request.json(); } catch (e) {}
-  const { rev, data } = body || {};
+  const { rev, data } = body || {}, now = Date.now();
   if (!Number.isInteger(rev) || rev < 0 || typeof data !== "string" || !B64U.test(data) || data.length > MAX) return json({ error: "bad body" }, 400);
   // rev is the revision this device last saw: 0 makes a new row, anything else must still be the newest.
-  // New rows are the only way the table grows, so old ones are cleared first (the sync_at index finds them)
-  if (rev === 0) await query(db, () => db.prepare("DELETE FROM sync WHERE at < ?").bind(Date.now() - KEEP).run());
+  // New rows are the only way the table grows: the network's daily limit comes first (a refused try reads nothing more),
+  // then old rows are cleared (the sync_at index finds them) and the database size is read from that query's answer
+  if (rev === 0) {
+    if (await query(db, () => tooMany(db, request, env, now))) return json({ error: "busy" }, 429);
+    const old = await query(db, () => db.prepare("DELETE FROM sync WHERE at < ?").bind(now - KEEP).run());
+    // written so that an answer without size_after counts as full
+    if (!(old.meta.size_after <= CAP)) return json({ error: "full" }, 507);
+  }
   const res = await query(db, () => rev === 0
-    // shortcut: no new row while 100 were made in the last hour, site-wide (same reason as the cap in users.js); existing
-    // rows still save. Only creation counts (made never changes, a deleted row keeps it), so updates can't block new users
-    ? db.prepare("INSERT OR IGNORE INTO sync (id, rev, data, at, made) SELECT ?1, 1, ?2, ?3, ?3 WHERE (SELECT COUNT(*) FROM sync WHERE made > ?3 - 3600000) < 100").bind(id, data, Date.now()).run()
-    : db.prepare("UPDATE sync SET rev = rev + 1, data = ?, at = ? WHERE id = ? AND rev = ? AND data <> ''").bind(data, Date.now(), id, rev).run());
+    // and no new row while 100 were made in the last hour site-wide, however many networks they came from; existing rows
+    // still save. Only creation counts (made never changes, a deleted row keeps it), so updates can't block new users
+    ? db.prepare("INSERT OR IGNORE INTO sync (id, rev, data, at, made) SELECT ?1, 1, ?2, ?3, ?3 WHERE (SELECT COUNT(*) FROM sync WHERE made > ?3 - 3600000) < 100").bind(id, data, now).run()
+    : db.prepare("UPDATE sync SET rev = rev + 1, data = ?, at = ? WHERE id = ? AND rev = ? AND data <> ''").bind(data, now, id, rev).run());
   if (!res.meta.changes) {
     const r = await row();
     if (!r && rev === 0) return json({ error: "busy" }, 429);

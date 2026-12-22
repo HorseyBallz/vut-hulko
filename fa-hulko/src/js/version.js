@@ -2,12 +2,14 @@
 // older versions live under /v/X.Y/ (versions/build-archive.sh), listed in v/index.json; the first script in index.html opens
 // the one picked here (fit-pin) before this version reads your data. Switching keeps a copy of all fit-* data (fit-pin-snap)
 const PIN="fit-pin",SNAP="fit-pin-snap";
+// the sync key and the undo copy belong to now, not to the copy: restoring an old one could turn a stopped sync back on
+const pinOwn=k=>k.startsWith("fit-")&&![PIN,SNAP,SYNC_KEY,PRE_KEY].includes(k);
 let verList=null,verLatest=null,verAt=0,verPick=null,pinBack=null,verSkip=null,verDot=false;
 fetch("v/index.json").then(r=>r.ok?r.json():[]).then(l=>{verList=Array.isArray(l)?l:[];if(!document.getElementById("logview").hidden)renderLog()}).catch(()=>{verList=[]});
 const verNewer=(a,b)=>{const x=String(a).split(".").map(Number),p=String(b).split(".").map(Number);for(let i=0;i<3;i++)if((x[i]||0)!==(p[i]||0))return (x[i]||0)>(p[i]||0);return false};
 function pinTo(v){
   localSave();const keys={};
-  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith("fit-")&&k!==PIN&&k!==SNAP)keys[k]=localStorage.getItem(k)}
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(pinOwn(k))keys[k]=localStorage.getItem(k)}
   try{localStorage.setItem(SNAP,JSON.stringify({v,keys}));localStorage.setItem(PIN,v)}catch(e){return}
   // fade to the page colour first, so the old version (shim.js fades it in) never shows half-built
   const go=()=>location.replace("/v/"+v+"/");
@@ -29,7 +31,7 @@ function pinTo(v){
 })();
 function pinRestore(){
   const sn=pinBack;if(!sn)return;
-  for(const [k,v] of Object.entries(sn.keys))try{localStorage.setItem(k,v)}catch(e){}
+  for(const [k,v] of Object.entries(sn.keys))if(pinOwn(k))try{localStorage.setItem(k,v)}catch(e){}
   localStorage.removeItem(SNAP);location.reload();
 }
 function pinKeep(){localStorage.removeItem(SNAP);pinBack=null}

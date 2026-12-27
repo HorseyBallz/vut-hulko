@@ -3,6 +3,8 @@
 const CODENAMES_CS={4:"Pojmenovaná podle orloje na náměstí Svobody v Brně, protože verze 4 je celá o čase: termíny zkoušek, odevzdání a odpočty.",
   5:"Pojmenovaná podle vily Tugendhat v brněnských Černých Polích, funkcionalistického domu od Miese van der Rohe, protože verze 5 je o pořádku a jasnosti: klidnější, oficiálnější vzhled a zábava v samostatném režimu."};
 const CHANGELOG_CS={
+"5.1.13":{t:"Jasná i ve tmě",
+ i:["Ikona Hulka na ploše iPhonu a v Docku na Macu ladí se světlými i tmavými ikonami. Pokud ji chceš, přidej si Hulko znovu, ale nejdřív zapni synchronizaci nebo si exportuj data: s odebranou aplikací se můžou smazat"]},
 "5.1.12":{t:"Povánoční aktualizace",
  i:["Když se toto i jiné zařízení změnily, zatímco nebyla spojená, synchronizace se zeptá, kterou verzi ponechat",
     "Nastavení řekne, když jsou tvoje údaje pro cloud příliš velké, místo aby ukazovalo zapnutou synchronizaci",

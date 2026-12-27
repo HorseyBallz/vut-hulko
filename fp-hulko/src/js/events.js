@@ -55,9 +55,11 @@ function roomBelow(){
 }
 // on a phone a list that gets focus opens its picker again, so a list someone just picked from is not focused again
 function keepFocus(fn){
-  const a=document.activeElement;focusId=a&&a.id;caret=a&&a.selectionStart;
+  const a=document.activeElement,typed=a&&["max","credit"].includes(a.dataset.f)?a.value:null;focusId=a&&a.id;caret=a&&a.selectionStart;
   refreshing=true;try{fn()}finally{refreshing=false}
-  if(focusId){const el=document.getElementById(focusId);if(el&&el!==document.activeElement&&!(TOUCH&&el.tagName==="SELECT")){el.focus({preventScroll:true});try{if(caret!=null)el.setSelectionRange(caret,caret)}catch(e){}}}
+  if(focusId){const el=document.getElementById(focusId);if(el&&el!==document.activeElement&&!(TOUCH&&el.tagName==="SELECT")){el.focus({preventScroll:true});
+    // a maximum is stored as a number: while you type, the box keeps your text ("7." on the way to 7.5, or empty)
+    if(typed!=null&&(num(typed)==null||num(typed)===num(el.value)))el.value=typed;try{if(caret!=null)el.setSelectionRange(caret,caret)}catch(e){}}}
 }
 // course cards glide to their new places when a change adds, removes or moves one (a retake, a semester picked in the
 // card, an optional course added or removed, an undo); a card that leaves the semester on screen shrinks away first
@@ -184,7 +186,9 @@ document.addEventListener("focusout",e=>{
   if(refreshing||!c||!["pt","max","exam","credit"].includes(el.dataset.f))return;
   const pre=PRE[el.id];delete PRE[el.id];
   const ex=el.dataset.f==="exam"&&exTyping===c+"|"+el.dataset.k;if(ex)exTyping=null;
-  setTimeout(()=>{const before=cs(c).status;preNow=pre;autoStatus(c);preNow=null;if(ex&&cs(c).status===before){
+  // a maximum left half-typed ("7.") shows the stored number again
+  const raw=["max","credit"].includes(el.dataset.f)&&el.value!==el.defaultValue;
+  setTimeout(()=>{const before=cs(c).status;preNow=pre;autoStatus(c);preNow=null;if((ex||raw)&&cs(c).status===before){
     // the redraw keeps focus by id only; Tab may have gone to a button without one, so find it again by its place in the card
     const card=document.getElementById("c-"+c),a=document.activeElement,F="a,button,input,select,textarea,[tabindex]",at=card&&!a.id&&card.contains(a)?[...card.querySelectorAll(F)].indexOf(a):-1;
     refreshCard(c);changed();const n=at<0?null:document.getElementById("c-"+c).querySelectorAll(F)[at];if(n)n.focus({preventScroll:true})}else if(cs(c).status!==before){logIt({c,f:"status",a:before,b:cs(c).status,auto:1});refreshCard(c);renderHistory();changed()}},0);

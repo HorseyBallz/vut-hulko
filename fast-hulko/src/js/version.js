@@ -16,18 +16,18 @@ function pinTo(v){
   if(noMotion())return go();
   document.body.animate([{opacity:1},{opacity:0}],{duration:220,easing:"ease-in",fill:"forwards"}).onfinish=go;setTimeout(go,400);
 }
-// back from an older version: it may have dropped what it doesn't know, so that is put back while what you changed there stays
-// (and Czech, shown as Slovak there); when anything did change, you're asked whether to keep it or restore the copy
+// back from an older version: no version since 4.6.1 (the oldest kept) drops data it doesn't know, so what is missing now was
+// deleted there and stays deleted. Only the language goes back (Czech shows as Slovak there); when anything did change, you're
+// asked whether to keep it or restore the copy
 (function(){
   let sn=null;try{sn=JSON.parse(localStorage.getItem(SNAP)||"null")}catch(e){}
   if(!sn||localStorage.getItem(PIN))return;
   let was=null,now=null;try{was=JSON.parse(sn.keys[LS]||"null");now=JSON.parse(localStorage.getItem(LS)||"null")}catch(e){}
   if(!was||!was.s||!now||!now.s){localStorage.removeItem(SNAP);return}
-  const wc=was.s.courses||{},nc=now.s.courses||{},m={...was.s,...now.s,lang:was.s.lang,courses:{}};
-  for(const c of new Set([...Object.keys(wc),...Object.keys(nc)]))m.courses[c]=nc[c]?{...wc[c],...nc[c]}:wc[c];
+  now.s.lang=was.s.lang;
   const canon=o=>JSON.stringify(o,(k,v)=>v&&typeof v==="object"&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort()):v);
-  try{localStorage.setItem(LS,JSON.stringify({at:Date.now(),s:m}))}catch(e){}
-  if(canon([m.courses,m.electives])===canon([wc,was.s.electives]))localStorage.removeItem(SNAP);else pinBack=sn;
+  try{localStorage.setItem(LS,JSON.stringify(now))}catch(e){}
+  if(canon([now.s.courses,now.s.electives])===canon([was.s.courses,was.s.electives]))localStorage.removeItem(SNAP);else pinBack=sn;
 })();
 function pinRestore(){
   const sn=pinBack;if(!sn)return;

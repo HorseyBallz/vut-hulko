@@ -2,7 +2,7 @@
 // like an app release: small fixes go into the current version, a new feature set gets the next number (3.5 → 3.6),
 // a big change starts a new major (3.x → 4.0)
 // FEKT has its own version line: it shares the FIT and FSI trackers' code but is a new app, so it starts at 1.0.0
-const APP_VER="1.1.7",APP_DATE="2026-12-22";
+const APP_VER="1.1.8",APP_DATE="2026-12-27";
 // every major version is named after a Brno landmark, the way macOS versions are named after places in California:
 // its x.0 opens with the name in big letters, and the updates after it (x.1, x.2 …) wear the same colours, quieter
 const CODENAMES={1:{n:"Mahen",why:["Named after Brno's Mahen Theatre, in 1882 the first theatre in Europe lit entirely by Edison's electric light, because version 1 is where the FEKT tracker switches on.","Pomenovaná podľa brnianskeho Mahenovho divadla, ktoré v roku 1882 ako prvé divadlo v Európe svietilo celé Edisonovým elektrickým svetlom, lebo verzia 1 je miesto, kde sa tracker pre FEKT zapína."]}};
@@ -12,6 +12,12 @@ const codeOf=e=>CODENAMES[parseInt(e.v,10)];
    v = version; major = a major update (glows in the list and opens with its codename); n / i / f = new / improved /
    fixed, each item [English, Slovak, Czech] */
 const CHANGELOG=[
+ {v:"1.1.8",d:"2026-12-27",t:["Post-Christmas update","Povianočná aktualizácia","Povánoční aktualizace"],
+  f:[["A maximum with a decimal can be typed: 7.5 no longer becomes 75","Maximum s desatinným číslom sa dá napísať: zo 7,5 už nie je 75","Maximum s desetinným číslem jde napsat: ze 7,5 už není 75"],
+     ["Hulko opens again on iPhones and Macs with Safari older than 16.4","Hulko sa znova otvorí na iPhonoch a Macoch so Safari starším ako 16.4","Hulko se znovu otevře na iPhonech a Macích se Safari starším než 16.4"],
+     ["An all-day exam from an imported calendar stays in Dates on its day","Celodenná skúška z importovaného kalendára ostáva v Termínoch aj vo svoj deň","Celodenní zkouška z importovaného kalendáře zůstává v Termínech i ve svůj den"],
+     ["Calendar import no longer skips events that have a reminder","Import kalendára už nevynecháva udalosti s pripomienkou","Import kalendáře už nevynechává události s připomenutím"],
+     ["An optional course that is compulsory in the programme you switch to is listed and counted once","Voliteľný predmet, ktorý je v novo zvolenom programe povinný, je v zozname a v kreditoch len raz","Volitelný předmět, který je v nově zvoleném programu povinný, je v seznamu a v kreditech jen jednou"]]},
  {v:"1.1.7",d:"2026-12-22",t:["Cleaner reset","Dôkladnejšie vymazanie","Důkladnější vymazání"],
   f:[["Reset now also deletes the copy kept for Undo the last load, so deleted data can't come back","Vymazanie teraz zmaže aj kópiu pre Vrátiť posledné nahratie, takže vymazané údaje sa už nevrátia","Vymazání teď smaže i kopii pro Vrátit poslední nahrání, takže smazaná data se už nevrátí"],
      ["Restoring the copy after using an older version no longer brings back an old copy for Undo the last load","Obnovenie kópie po použití staršej verzie už nevráti starú kópiu pre Vrátiť posledné nahratie","Obnovení kopie po použití starší verze už nevrátí starou kopii pro Vrátit poslední nahrání"]]},

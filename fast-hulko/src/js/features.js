@@ -517,11 +517,13 @@ const icsWhen=v=>{const m=/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)
   return m[7]?new Date(Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5])):new Date(+m[1],m[2]-1,+m[3],+(m[4]||0),+(m[5]||0))};
 const isoOf=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 function parseTimetable(text){
-  const lines=String(text).replace(/\r?\n[ \t]/g,"").split(/\r?\n/),evs=[];let e=null;
+  const lines=String(text).replace(/\r?\n[ \t]/g,"").split(/\r?\n/),evs=[];let e=null,alarm=false;
   for(const ln of lines){
-    if(ln==="BEGIN:VEVENT"){e={ex:[]};continue}
+    if(ln==="BEGIN:VEVENT"){e={ex:[]};alarm=false;continue}
+    // a reminder inside the event has its own DESCRIPTION
+    if(ln==="BEGIN:VALARM"||ln==="END:VALARM"){alarm=ln[0]==="B";continue}
     if(ln==="END:VEVENT"){if(e)evs.push(e);e=null;continue}
-    if(!e)continue;const i=ln.indexOf(":");if(i<0)continue;
+    if(!e||alarm)continue;const i=ln.indexOf(":");if(i<0)continue;
     const name=ln.slice(0,i).split(";")[0].toUpperCase(),val=ln.slice(i+1);
     if(name==="EXDATE")e.ex.push(...val.split(",").map(v=>{const w=icsWhen(v);return w?isoOf(w):""}));else e[name]=val;
   }
@@ -564,9 +566,9 @@ function importTimetable(file){
 document.getElementById("tt-file").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(f)importTimetable(f);e.target.value=""});
 function ttDesc(){const t=L();if(!S.tt)return t.ttNo;const ev=S.tt.ev;return t.ttHave(ev.length,new Set(ev.map(x=>x.c)).size)}
 // the start time of a course on a day: an exam term only matches an exam event; a deadline or test takes an exam / test
-// event first, then the course's exercise (tests are written there), then any lesson
+// event first, then the course's exercise (tests are written there), then any lesson. A start of 0 is an all-day event: no time
 function ttTime(c,iso,exam){
-  const ev=(S.tt&&S.tt.ev||[]).filter(e=>e.c===c&&e.d===iso);if(!ev.length)return null;
+  const ev=(S.tt&&S.tt.ev||[]).filter(e=>e.c===c&&e.d===iso&&e.s);if(!ev.length)return null;
   for(const k of exam?["exam"]:["exam","ex","lec","other"]){const e=ev.filter(x=>x.k===k).sort((a,b)=>a.s-b.s)[0];if(e)return e.s}
   return null;
 }

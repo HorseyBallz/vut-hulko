@@ -101,8 +101,9 @@ function openReset(step){
     <h2 id="m-title">${txt[0]}</h2><p id="m-body">${esc(txt[1])}${syncGet()&&[1,2,"over","overexit"].includes(step)?" "+esc(t.syncResetNote):""}</p>${step===2||step==="over"||step==="overexit"?`<label class="mall"><input type="checkbox" id="m-all"><span>${t.goAll}</span></label>`:""}
     <div class="acts"><button class="btn plain" type="button" id="m-cancel">${txt[3]||t.cancel}</button><button class="btn danger" type="button" id="m-yes">${txt[2]}</button></div></div>`;
   document.body.append(m);
-  m.addEventListener("click",e=>{if(e.target===m)closeModal(true)});
-  m.querySelector("#m-cancel").onclick=()=>{if(step==="pinback")pinKeep();closeModal(true)};
+  // Escape and a click outside mean the same as the plain button (for pinback: keep the changes)
+  const shut=m.escape=()=>{if(step==="pinback")pinKeep();closeModal(true)};
+  m.addEventListener("click",e=>{if(e.target===m)shut()});m.querySelector("#m-cancel").onclick=shut;
   const all=()=>{const c=m.querySelector("#m-all");return !!(c&&c.checked)};
   m.querySelector("#m-yes").onclick=()=>step==="pin"?pinTo(verPick):step==="pinback"?pinRestore():step==="over"?(closeModal(),freshFade(()=>resetStudy(false,all()))):step==="overexit"?(()=>{const a=all();closeModal();lockAgain(()=>resetStudy(true,a))})():step==="exit"?(closeModal(),lockAgain()):step==="restore"?restoreBackup():step===1?openReset(2):all()?(closeModal(),lockAgain(()=>resetStudy(true,true))):resetAll();
   document.addEventListener("keydown",modalKey);
@@ -477,7 +478,7 @@ const KEEP=["lang","layout","noDates","preciseCd","tt","crView","view","cview","
 // defaults, fun mode goes off with its parts unpicked (core.js), and the setup guide runs again
 // both also drop the copy from before the last load: deleted for good means Bring back can't restore it
 function resetStudy(quiet,all){
-  const keep={lang:S.lang};if(!all)for(const k of KEEP)if(S[k]!=null)keep[k]=S[k];try{localStorage.removeItem(PRE_KEY)}catch(e){}
+  const keep={lang:S.lang};if(!all)for(const k of KEEP)if(S[k]!=null)keep[k]=S[k];try{localStorage.removeItem(PRE_KEY);pinKeep()}catch(e){}
   if(all){try{localStorage.removeItem("fit-theme");localStorage.removeItem("fit-accent");localStorage.removeItem(PERF_KEY);localStorage.removeItem(FUN_OFF);localStorage.removeItem(SONG_KEY)}catch(e){}xReset();funOff="music cursor anim race".split(" ");setFun(false);perf="full";document.documentElement.setAttribute("data-perf",perf);document.documentElement.removeAttribute("data-mode")}
   closeModal();S=Object.assign(defaults(),keep,{idm5:1,optV2:1,board1:1,board2:1,welcomed:all?0:1,since:Date.now()});if(all)S.layout=stdLayout();
   metPrev=null;nfPrev=null;snapPrev=null;dtEdit=null;rerender();changed();
@@ -486,7 +487,7 @@ function resetStudy(quiet,all){
   toastMsg(L().goFresh);
 }
 function resetAll(){
-  const keep={};for(const k of KEEP)if(S[k]!=null)keep[k]=S[k];try{localStorage.removeItem(PRE_KEY)}catch(e){}closeModal();
+  const keep={};for(const k of KEEP)if(S[k]!=null)keep[k]=S[k];try{localStorage.removeItem(PRE_KEY);pinKeep()}catch(e){}closeModal();
   S=Object.assign(defaults(),keep,{idm5:1,optV2:1,board1:1,board2:1,welcomed:1});if(!S.layout)S.layout=stdLayout();
   metPrev=null;
   rerender();changed();spinMark(document.querySelector("#app .hlogo"));

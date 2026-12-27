@@ -1,3 +1,5 @@
+// Safari before 15.4 has no Object.hasOwn
+if(!Object.hasOwn)Object.hasOwn=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 /* ---------- Performance setting: full / balanced (no effects) / low (no effects, no motion), per device ---------- */
 const PERF_KEY="fit-perf";
 let perf="full";try{perf=localStorage.getItem(PERF_KEY)||"full"}catch(e){}

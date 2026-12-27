@@ -1,7 +1,7 @@
 /* ---------- App version: the newest entry of the version log (data auto-saves do not count) ---------- */
 // like an app release: small fixes go into the current version, a new feature set gets the next number (3.5 → 3.6),
 // a big change starts a new major (3.x → 4.0)
-const APP_VER="5.1.12",APP_DATE="2026-12-27";
+const APP_VER="5.1.13",APP_DATE="2026-12-28";
 // every major version is named after a Brno landmark, the way macOS versions are named after places in California:
 // its x.0 opens with the name in big letters, and the updates after it (x.1, x.2 …) wear the same colours, quieter
 const CODENAMES={5:{n:"Tugendhat",why:["Named after Villa Tugendhat in Brno's Černá Pole, the functionalist house by Mies van der Rohe, because version 5 is about order and clarity: a calmer, more official look, with the fun kept in its own mode.","Pomenovaná podľa vily Tugendhat v brnianskych Černých Poliach, funkcionalistického domu od Miesa van der Rohe, lebo verzia 5 je o poriadku a jasnosti: pokojnejší, oficiálnejší vzhľad a zábava v samostatnom režime."]},4:{n:"Orloj",why:["Named after the astronomical clock on Brno's Freedom Square, because version 4 is all about time: exam dates, deadlines and countdowns.","Pomenovaná podľa orloja na náměstí Svobody v Brne, lebo verzia 4 je celá o čase: termíny skúšok, odovzdania a odpočty."]}};
@@ -11,6 +11,8 @@ const codeOf=e=>CODENAMES[parseInt(e.v,10)];
    v = version; major = a major update (glows in the list and opens with its codename); n / i / f = new / improved /
    fixed, each item [English, Slovak] */
 const CHANGELOG=[
+ {v:"5.1.13",d:"2026-12-28",t:["Clear in the dark","Jasná aj v tme"],
+  i:[["The Hulko icon on the iPhone Home Screen and in the Mac Dock suits light and dark icons. To get it, add Hulko again, but turn on sync or export your data first: removing the old app can delete its data","Ikona Hulka na ploche iPhonu a v Docku na Macu ladí so svetlými aj tmavými ikonami. Ak ju chceš, pridaj si Hulko znova, ale najprv zapni synchronizáciu alebo si exportuj údaje: s odstránenou aplikáciou sa môžu zmazať"]]},
  {v:"5.1.12",d:"2026-12-27",t:["Post-Christmas update","Povianočná aktualizácia"],
   i:[["When this device and another one both changed while apart, sync asks which version to keep","Keď sa toto aj iné zariadenie zmenili, kým neboli spojené, synchronizácia sa opýta, ktorú verziu ponechať"],
      ["Settings says when your data is too large for the cloud, instead of showing sync as on","Nastavenia povedia, keď sú tvoje údaje pre cloud príliš veľké, namiesto toho, aby ukazovali zapnutú synchronizáciu"],

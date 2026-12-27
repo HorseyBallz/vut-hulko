@@ -1,8 +1,8 @@
 // Hulko offline support: the page and its files are fetched fresh when online and kept in a cache,
 // so the tracker still opens without a connection (your data is in the browser's own storage, not here)
-const CACHE="fsi-v5.9";
+const CACHE="fsi-v6.0";
 const CORE=["./","index.html","css/tokens.css","css/app.css","css/look.css","fonts/figtree-latin.woff2","fonts/figtree-latin-ext.woff2","js/core.js","js/strings.js","js/strings.cs.js","js/changelog.js","js/changelog.cs.js","js/app.js","js/gate.js","js/settings.js","js/features.js","js/version.js","js/fun.js","js/xmas.js","js/events.js","js/pin.js","js/sw-reg.js","css/fun.css",
-  "img/logo-en.webp","img/logo-cz.webp","img/logo-en-1.webp","img/logo-en-15.webp","img/logo-en-2.webp","img/logo-cz-1.webp","img/logo-cz-15.webp","img/logo-cz-2.webp","manifest.webmanifest","img/icon-192.png","img/icon-512.png","img/icon-180.png","img/favicon-64.png","img/favicon.svg"];
+  "img/logo-en.webp","img/logo-cz.webp","img/logo-en-1.webp","img/logo-en-15.webp","img/logo-en-2.webp","img/logo-cz-1.webp","img/logo-cz-15.webp","img/logo-cz-2.webp","manifest.webmanifest","img/icon-192.png","img/icon-512.png","img/icon-180.png","img/icon-any-512.png","img/favicon-64.png","img/favicon.svg"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.registration.navigationPreload?.enable()).then(()=>self.clients.claim()))});
 // network first, cache as the fallback; fonts and the QR library (other hosts) are cached the same way once used

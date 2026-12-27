@@ -1,7 +1,7 @@
 /* ---------- App version: the newest entry of the version log (data auto-saves do not count) ---------- */
 // like an app release: small fixes go into the current version, a new feature set gets the next number (3.5 → 3.6),
 // a big change starts a new major (3.x → 4.0)
-const APP_VER="5.1.11",APP_DATE="2026-12-22";
+const APP_VER="5.1.12",APP_DATE="2026-12-27";
 // every major version is named after a Brno landmark, the way macOS versions are named after places in California:
 // its x.0 opens with the name in big letters, and the updates after it (x.1, x.2 …) wear the same colours, quieter
 const CODENAMES={5:{n:"Tugendhat",why:["Named after Villa Tugendhat in Brno's Černá Pole, the functionalist house by Mies van der Rohe, because version 5 is about order and clarity: a calmer, more official look, with the fun kept in its own mode.","Pomenovaná podľa vily Tugendhat v brnianskych Černých Poliach, funkcionalistického domu od Miesa van der Rohe, lebo verzia 5 je o poriadku a jasnosti: pokojnejší, oficiálnejší vzhľad a zábava v samostatnom režime."]},4:{n:"Orloj",why:["Named after the astronomical clock on Brno's Freedom Square, because version 4 is all about time: exam dates, deadlines and countdowns.","Pomenovaná podľa orloja na náměstí Svobody v Brne, lebo verzia 4 je celá o čase: termíny skúšok, odovzdania a odpočty."]}};
@@ -11,6 +11,19 @@ const codeOf=e=>CODENAMES[parseInt(e.v,10)];
    v = version; major = a major update (glows in the list and opens with its codename); n / i / f = new / improved /
    fixed, each item [English, Slovak] */
 const CHANGELOG=[
+ {v:"5.1.12",d:"2026-12-27",t:["Post-Christmas update","Povianočná aktualizácia"],
+  i:[["When this device and another one both changed while apart, sync asks which version to keep","Keď sa toto aj iné zariadenie zmenili, kým neboli spojené, synchronizácia sa opýta, ktorú verziu ponechať"],
+     ["Settings says when your data is too large for the cloud, instead of showing sync as on","Nastavenia povedia, keď sú tvoje údaje pre cloud príliš veľké, namiesto toho, aby ukazovali zapnutú synchronizáciu"],
+     ["More students on one network, such as a dormitory, can turn on sync the same day","Synchronizáciu môže v jeden deň zapnúť viac študentov v jednej sieti, napríklad na internáte"]],
+  f:[["A change made offline or just before closing Hulko is now sent to your other devices the next time you open it","Zmena urobená offline alebo tesne pred zatvorením Hulka sa teraz pošle na ostatné zariadenia pri ďalšom otvorení"],
+     ["A slow upload can no longer undo a new sync code or turn it off","Pomalé odosielanie už nemôže zrušiť nový synchronizačný kód ani ho vypnúť"],
+     ["With sync on, a copy restored after using an older version is sent to your other devices, so they don't overwrite it","So zapnutou synchronizáciou sa kópia obnovená po použití staršej verzie pošle aj na ostatné zariadenia, takže ju neprepíšu"],
+     ["Data you delete in an older version stays deleted when you come back to the newest","Údaje, ktoré vymažeš v staršej verzii, ostanú vymazané aj po návrate na najnovšiu"],
+     ["Closing the question about changes from an older version with Escape keeps the changes, and it isn't asked again","Zatvorenie otázky o zmenách zo staršej verzie klávesom Escape zmeny ponechá a otázka sa už neukáže znova"],
+     ["A maximum with a decimal can be typed: 7.5 no longer becomes 75","Maximum s desatinným číslom sa dá napísať: zo 7,5 už nie je 75"],
+     ["Hulko opens again on iPhones and Macs with Safari older than 16.4","Hulko sa znova otvorí na iPhonoch a Macoch so Safari starším ako 16.4"],
+     ["An all-day exam from an imported calendar stays in Dates on its day","Celodenná skúška z importovaného kalendára ostáva v Termínoch aj vo svoj deň"],
+     ["Calendar import no longer skips events that have a reminder","Import kalendára už nevynecháva udalosti s pripomienkou"]]},
  {v:"5.1.11",d:"2026-12-22",t:["Sync and reset fixes","Opravy synchronizácie a vymazania"],
   i:[["An older version from Version history now opens only after you pick it there. Any other link to an old version opens the newest","Staršia verzia z Histórie verzií sa teraz otvorí, len keď ju tam vyberieš. Iný odkaz na starú verziu otvorí najnovšiu"],
      ["The cloud limits how many new sync codes one network can make in a day, so nobody can fill it up for everyone else","Cloud obmedzuje, koľko nových kódov synchronizácie môže jedna sieť vytvoriť za deň, aby ho nikto nezaplnil pre ostatných"]],

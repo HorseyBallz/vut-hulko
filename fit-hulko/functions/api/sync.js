@@ -8,8 +8,9 @@ const ID = /^[0-9a-f]{32}$/;
 const MAX = 50000, B64U = /^[A-Za-z0-9_-]+$/;
 // a row (or tombstone) no device changed for 180 days goes: its devices see 404 and turn sync off, their data stays
 const KEEP = 180 * 864e5, DAY = 864e5;
-// new-row tries a day from one network: even kept for all 180 days, one network's rows stay under CAP (20 × 180 × 50 KB = 180 MB)
-const PER_IP = 20;
+// what one network can add in a day, in characters: even kept for all 180 days, its rows stay under CAP (180 × 1 MB = 180 MB). A row
+// counts as at least SMALL, so a campus or dormitory behind one address gets 80 new rows a day; growing past SMALL later counts too
+const PER_IP = 1e6, SMALL = 12500;
 // no new row once the database (500 MB on the free plan, shared with the user counter) is this big; rows already there still save
 const CAP = 300e6;
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
@@ -31,15 +32,15 @@ async function query(db, run) {
 
 // an IPv6 address's /64 (one user usually has a whole one), with "::" expanded first: 2001:db8::1 is in 2001:db8:0:0
 const v6net = a => { const [h, t] = a.split("::"), H = h ? h.split(":") : [], T = t ? t.split(":") : [], g = t === undefined ? H : [...H, ...Array(Math.max(0, 8 - H.length - T.length)).fill("0"), ...T]; return g.slice(0, 4).map(x => parseInt(x, 16).toString(16)).join(":"); };
-// counts this try for the client's network and says whether it is over PER_IP today. The address is kept only as a hash
+// counts `add` characters for the client's network, or says true (and counts nothing) when that would pass PER_IP today. The address is kept only as a hash
 // salted with a secret (the Pages secret IP_SALT), for its day: expired rows go here, before counting, and on a returning
 // browser's daily counter visit (users.js, which counts new ids in the same table, under "u")
-async function tooMany(db, request, env, now) {
+async function tooMany(db, request, env, now, add) {
   if (!env.IP_SALT) throw new Error("IP_SALT is not set");
   const ip = request.headers.get("cf-connecting-ip") || "", h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(env.IP_SALT + "|" + (ip.includes(":") ? v6net(ip) : ip)));
   const [, r] = await db.batch([db.prepare("DELETE FROM hits WHERE exp <= ?").bind(now),
-    db.prepare("INSERT INTO hits (k, n, exp) VALUES (?, 1, ?) ON CONFLICT (k) DO UPDATE SET n = n + 1 RETURNING n").bind("s" + [...new Uint8Array(h, 0, 16)].map(b => b.toString(16).padStart(2, "0")).join(""), now + DAY)]);
-  return r.results[0].n > PER_IP;
+    db.prepare("INSERT INTO hits (k, n, exp) VALUES (?1, ?2, ?3) ON CONFLICT (k) DO UPDATE SET n = n + ?2 WHERE n + ?2 <= ?4 RETURNING n").bind("s" + [...new Uint8Array(h, 0, 16)].map(b => b.toString(16).padStart(2, "0")).join(""), add, now + DAY, PER_IP)]);
+  return !r.results.length;
 }
 
 export async function onRequest({ request, env }) {
@@ -67,10 +68,14 @@ export async function onRequest({ request, env }) {
   // New rows are the only way the table grows: the network's daily limit comes first (a refused try reads nothing more),
   // then old rows are cleared (the sync_at index finds them) and the database size is read from that query's answer
   if (rev === 0) {
-    if (await query(db, () => tooMany(db, request, env, now))) return json({ error: "busy" }, 429);
+    if (await query(db, () => tooMany(db, request, env, now, Math.max(data.length, SMALL)))) return json({ error: "busy" }, 429);
     const old = await query(db, () => db.prepare("DELETE FROM sync WHERE at < ?").bind(now - KEEP).run());
     // written so that an answer without size_after counts as full
     if (!(old.meta.size_after <= CAP)) return json({ error: "full" }, 507);
+  } else if (data.length > SMALL) {
+    const old = await query(db, () => db.prepare("SELECT LENGTH(data) AS n FROM sync WHERE id = ? AND rev = ? AND data <> ''").bind(id, rev).first());
+    const add = old ? data.length - Math.max(old.n, SMALL) : 0;
+    if (add > 0 && await query(db, () => tooMany(db, request, env, now, add))) return json({ error: "busy" }, 429);
   }
   const res = await query(db, () => rev === 0
     // and no new row while 100 were made in the last hour site-wide, however many networks they came from; existing rows

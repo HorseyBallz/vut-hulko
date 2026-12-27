@@ -777,9 +777,9 @@ document.addEventListener("input",e=>{
 });
 // notes come from backups and cloud sync too, so only http(s) links and e-mail addresses become links, escaped
 // an address starts at a word's start (also after š, á …) and ends in a letter domain (so wrangler@4.156.0 is no address; the
-// lookbehind also keeps a huge pasted token linear); quotes „“”‘’«» end a link; a ")" stays when the link opened a "("
+// character before it is matched too, which keeps a huge pasted token linear; no lookbehind: Safari before 16.4 rejects the file); quotes „“”‘’«» end a link; a ")" stays when the link opened a "("
 function noteLinks(s){
-  return (String(s||"").match(/https?:\/\/[^\s<>"'„“”‘’«»]+|(?<![\p{L}\p{N}._%+-])[\p{L}\p{N}._%+-]+@[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)*\.\p{L}{2,}(?![\p{L}\p{N}])/gu)||[]).map(m=>{
+  return [...String(s||"").matchAll(/https?:\/\/[^\s<>"'„“”‘’«»]+|(?:^|[^\p{L}\p{N}._%+-])([\p{L}\p{N}._%+-]+@[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)*\.\p{L}{2,})(?![\p{L}\p{N}])/gu)].map(([u,m])=>{m=m||u;
     m=m.replace(/[.,;:!?\]]+$/,"");while(m.endsWith(")")&&m.split(")").length>m.split("(").length)m=m.slice(0,-1).replace(/[.,;:!?]+$/,"");return m}).map(m=>{
     const web=/^https?:/.test(m);return `<a href="${esc(web?m:"mailto:"+m)}"${web?' target="_blank" rel="noopener"':""}>${esc(web?m.replace(/^https?:\/\/(www\.)?/,""):m)}</a>`}).join("");
 }

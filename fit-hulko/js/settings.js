@@ -93,18 +93,20 @@ async function installApp(){
 function openReset(step){
   closeModal();const t=L(),fac=step==="restore"?bkFac(pendingBk):"";
   if(fac==="bad"){pendingBk=null;return toastMsg(t.bkFacBad,4200,true)}
-  const m=document.createElement("div");m.className="modal";m.id="modal";m.dataset.step=step;if(["exit","restore","over","overexit","pin","pinback"].includes(step))m.dataset.kind="exit";
-  const txt=step==="pin"?[t.pinT(verPick),t.pinB+" "+(verNewer("2.1.0",verPick)?t.pinWayOld:t.pinWay),t.pinYes]:step==="pinback"?[t.pbT(esc(pinBack.v)),t.pbB,t.pbRestore,t.pbKeep]:step==="over"?[t.goOverT,t.goOverB,t.goOverYes]:step==="overexit"?[t.goExitT,t.goOverB,t.goOverYes]:step==="exit"?[t.exTitle,t.exBody,t.exYes]:step==="restore"?(pendingBk.sync?[t.syncQT,t.syncQB+(fac?" "+t.bkFacOdd:""),t.syncQYes]:[t.bkQTitle,t.bkQBody(pendingBk.when)+(fac?" "+t.bkFacOdd:""),t.bkYes]):step===1?[t.r1Title,t.r1Body,t.r1Yes]:[t.r2Title,t.r2Body,t.r2Yes];
+  const m=document.createElement("div");m.className="modal";m.id="modal";m.dataset.step=step;if(["exit","restore","over","overexit","pin","pinback","clash"].includes(step))m.dataset.kind="exit";
+  const txt=step==="pin"?[t.pinT(verPick),t.pinB+" "+(verNewer("2.1.0",verPick)?t.pinWayOld:t.pinWay),t.pinYes]:step==="pinback"?[t.pbT(esc(pinBack.v)),t.pbB,t.pbRestore,t.pbKeep]:step==="clash"?[t.syApT,t.syApB,t.syApCloud,t.syApMine]:step==="over"?[t.goOverT,t.goOverB,t.goOverYes]:step==="overexit"?[t.goExitT,t.goOverB,t.goOverYes]:step==="exit"?[t.exTitle,t.exBody,t.exYes]:step==="restore"?(pendingBk.sync?[t.syncQT,t.syncQB+(fac?" "+t.bkFacOdd:""),t.syncQYes]:[t.bkQTitle,t.bkQBody(pendingBk.when)+(fac?" "+t.bkFacOdd:""),t.bkYes]):step===1?[t.r1Title,t.r1Body,t.r1Yes]:[t.r2Title,t.r2Body,t.r2Yes];
   m.innerHTML=`<div class="mbox${step===2?" lvl2":""}" role="alertdialog" aria-modal="true" aria-labelledby="m-title" aria-describedby="m-body">${TRI()}
     <h2 id="m-title">${txt[0]}</h2><p id="m-body">${esc(txt[1])}${syncGet()&&[1,2,"over","overexit"].includes(step)?" "+esc(t.syncResetNote):""}</p>${step===2||step==="over"||step==="overexit"?`<label class="mall"><input type="checkbox" id="m-all"><span>${t.goAll}</span></label>`:""}
     <div class="acts"><button class="btn plain" type="button" id="m-cancel">${txt[3]||t.cancel}</button><button class="btn danger" type="button" id="m-yes">${txt[2]}</button></div></div>`;
   document.body.append(m);
-  m.addEventListener("click",e=>{if(e.target===m)closeModal(true)});
-  m.querySelector("#m-cancel").onclick=()=>{if(step==="pinback")pinKeep();closeModal(true)};
+  // Escape and a click outside mean the same as the plain button (for pinback: keep the changes)
+  const shut=m.escape=()=>{if(step==="pinback")pinKeep();closeModal(true)};
+  m.addEventListener("click",e=>{if(e.target===m)shut()});m.querySelector("#m-cancel").onclick=()=>{shut();if(step==="clash")syncPick()};
   const all=()=>{const c=m.querySelector("#m-all");return !!(c&&c.checked)};
-  m.querySelector("#m-yes").onclick=()=>step==="pin"?pinTo(verPick):step==="pinback"?pinRestore():step==="over"?(closeModal(),freshFade(()=>resetStudy(false,all()))):step==="overexit"?(()=>{const a=all();closeModal();lockAgain(()=>resetStudy(true,a))})():step==="exit"?(closeModal(),lockAgain()):step==="restore"?restoreBackup():step===1?openReset(2):all()?(closeModal(),lockAgain(()=>resetStudy(true,true))):resetAll();
+  m.querySelector("#m-yes").onclick=()=>step==="pin"?pinTo(verPick):step==="pinback"?pinRestore():step==="clash"?(closeModal(),syncPick(true)):step==="over"?(closeModal(),freshFade(()=>resetStudy(false,all()))):step==="overexit"?(()=>{const a=all();closeModal();lockAgain(()=>resetStudy(true,a))})():step==="exit"?(closeModal(),lockAgain()):step==="restore"?restoreBackup():step===1?openReset(2):all()?(closeModal(),lockAgain(()=>resetStudy(true,true))):resetAll();
   document.addEventListener("keydown",modalKey);
-  m.querySelector("#m-cancel").focus();spinMark(m.querySelector(".tri"));
+  // the sync question can open while you type: the window gets the focus, so a Space or Enter picks nothing
+  const fo=m.querySelector(step==="clash"?".mbox":"#m-cancel");if(step==="clash")fo.tabIndex=-1;fo.focus();spinMark(m.querySelector(".tri"));
 }
 /* ---------- Backup: download all data as a .json file, or load one back (after a confirmation) ---------- */
 let downloads=null,pendingBk=null;
@@ -360,53 +362,90 @@ document.getElementById("bk-file").addEventListener("change",e=>{const f=e.targe
    The key is made here and stays on the user's devices (in fit-sync, never in S, so it is not in backups or transfer
    codes). The server gets only an id made from the key and the data encrypted with it (AES-GCM), so it can't read
    them. Every saved change is sent; other devices fetch it when they come back to the page and every 30 seconds. */
-const SYNC_KEY="fit-sync";let pendingSync=null,syncT=0,syncBusy=false,syncDirty=false,syncQuiet=false,syncReady=false;
+const SYNC_KEY="fit-sync";let pendingSync=null,syncT=0,syncBusy=false,syncQuiet=false,syncReady=false,syncClash=null,syncSeen=null;
 const syncCan=()=>!window.claude&&window.isSecureContext&&/^https?:$/.test(location.protocol)&&!!(window.crypto&&crypto.subtle);
 // only a key this app could have made (32 bytes, base64url): it goes into the page and the QR code as it is
 function syncGet(){try{const o=JSON.parse(localStorage.getItem(SYNC_KEY)||"null");return o&&/^[A-Za-z0-9_-]{43}$/.test(o.k)?o:null}catch(e){return null}}
-function syncPut(o){try{o?localStorage.setItem(SYNC_KEY,JSON.stringify(o)):localStorage.removeItem(SYNC_KEY)}catch(e){}}
+// i = this device's mark, made once per link: every upload starts with it (syncSeal), so a device knows its own
+function syncPut(o){try{o?localStorage.setItem(SYNC_KEY,JSON.stringify({...o,i:o.i||syncGet()?.i||b64u.enc(crypto.getRandomValues(new Uint8Array(3)))})):localStorage.removeItem(SYNC_KEY)}catch(e){}}
 async function syncKeys(k){const raw=b64u.dec(k),h=new Uint8Array(await crypto.subtle.digest("SHA-256",raw));
   return {id:[...h.slice(0,16)].map(b=>b.toString(16).padStart(2,"0")).join(""),key:await crypto.subtle.importKey("raw",raw,"AES-GCM",false,["encrypt","decrypt"])}}
 // a request that hangs gives up after 15 s, so a slow first fetch can't keep the sync waiting for good
 async function syncApi(k,opt){const {id}=await syncKeys(k);return fetch("api/sync?id="+id,{cache:"no-store",signal:AbortSignal.timeout?AbortSignal.timeout(15000):undefined,...opt})}
-async function syncSeal(k){const {key}=await syncKeys(k),iv=crypto.getRandomValues(new Uint8Array(12));
+async function syncSeal(k,i){const {key}=await syncKeys(k),iv=crypto.getRandomValues(new Uint8Array(12));if(i)iv.set(b64u.dec(i).slice(0,3));
   const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},key,new TextEncoder().encode(await packState())));
   const out=new Uint8Array(12+ct.length);out.set(iv);out.set(ct,12);return b64u.enc(out)}
 async function syncOpen(k,data){const {key}=await syncKeys(k),u8=b64u.dec(data);
   return unpackState(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:u8.slice(0,12)},key,u8.slice(12))))}
 const syncSend=(k,rev,data)=>syncApi(k,{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify({rev,data})});
+// fit-sync holds {k: key, rev, at: last time it matched the cloud, i: device mark} and, while a change here is not sent yet, d (when it was made),
+// so one made offline or just before closing is still sent next time. big = the cloud refused the data as too large
+function syncMark(){const o=syncGet();if(o)syncPut({...o,d:Math.max(Date.now(),(o.d||0)+1),big:undefined})}
+// what sync carries, without the semester on screen: switching it, the view or a backup reminder is no change to send
+const syncBody=()=>JSON.stringify({...S,...Object.fromEntries(TR_SKIP.map(k=>[k,undefined])),current:undefined});
 // statuses worked out on load (before the tracker is drawn, msReady) are not sent, so a device that was away for a
 // while takes the newer data first instead of overwriting it. Your own change made while the first fetch is still
-// running is kept (syncDirty) and sent when that fetch ends
-function syncSoon(){if(!syncGet()||syncQuiet||!(syncReady||msReady))return;syncDirty=true;if(!syncReady)return;clearTimeout(syncT);syncT=setTimeout(syncPush,2000)}
+// running is marked and sent when that fetch ends
+function syncSoon(){if(!syncGet()||syncQuiet||!(syncReady||msReady))return;const b=syncBody();if(b===syncSeen)return;syncSeen=b;syncMark();if(!syncReady)return;clearTimeout(syncT);syncT=setTimeout(syncPush,2000)}
+// returns the server's status (0 = no answer)
 async function syncPush(){
-  const o=syncGet();if(!o)return;if(syncBusy){clearTimeout(syncT);syncT=setTimeout(syncPush,1000);return}
-  syncBusy=true;syncDirty=false;
-  try{const data=await syncSeal(o.k);let r=await syncSend(o.k,o.rev,data);
-    // shortcut: the last change wins; one made on another device in the same half minute is overwritten. A merge per course would fix that
-    // revs only grow and Start sync always makes a new key, so 0 or a lower rev means the row was deleted (and made again)
-    if(r.status===409){const j=await r.json();if(!j.rev||j.rev<o.rev)return syncOff(true);r=await syncSend(o.k,j.rev,data)}
-    if(r.ok){const j=await r.json();if(syncGet())syncPut({k:o.k,rev:j.rev,at:Date.now()})}else syncDirty=true;
-  }catch(e){syncDirty=true}
+  const o=syncGet();if(!o||o.big||syncClash)return;if(syncBusy){clearTimeout(syncT);syncT=setTimeout(syncPush,1000);return}
+  syncBusy=true;
+  // the record as it is now, or nothing when sync was turned off or linked to another code meanwhile: then nothing here may touch it
+  const mine=()=>{const n=syncGet();return n&&n.k===o.k?n:null};
+  try{const data=await syncSeal(o.k,o.i);if(!mine())return;
+    let r=await syncSend(o.k,o.rev,data);if(!mine())return;
+    if(r.status===409){const j=await r.json();if(!mine())return;
+      // revs only grow and Start sync always makes a new key, so 0 or a lower rev means the row was deleted (and made again)
+      if(!j.rev||j.rev<o.rev)return syncOff(true);
+      // shortcut: within a minute of the last match the last change wins, one made on another device just then is overwritten. A
+      // merge per course would fix that. After a longer time apart you choose, unless the cloud holds this device's own upload whose
+      // answer got lost (the page was closed, the signal dropped)
+      if(!(Date.now()-o.at<6e4)){const g=await syncApi(o.k),c=g.ok?await g.json():null;if(!c||!mine())return;
+        if(!o.i||!c.data.startsWith(o.i)){syncClash={k:o.k,rev:c.rev};syncAsk();return}j.rev=c.rev}
+      r=await syncSend(o.k,j.rev,data)}
+    const j=r.ok?await r.json():null,n=mine();if(!n)return;
+    // a change made during the request keeps its mark and is sent next
+    if(j)syncPut({k:o.k,rev:j.rev,at:Date.now(),d:n.d===o.d?undefined:n.d});
+    else if(r.status===400&&n.d===o.d)syncPut({...n,big:1});
+    return r.status;
+  }catch(e){return 0}
   finally{syncBusy=false;syncRow()}
 }
 async function syncPull(){
+  if(syncSeen==null)syncSeen=syncBody();
   const o=syncGet();if(!o||!syncCan()){syncReady=true;return}if(syncBusy||document.hidden)return;
-  if(syncDirty){syncReady=true;return syncPush()}
+  if(syncClash)return syncAsk();
+  // too large to send: nothing is fetched over it either; the next change tries again
+  if(o.big){syncReady=true;return}
+  if(o.d){syncReady=true;return syncPush()}
   syncBusy=true;
-  try{const r=await syncApi(o.k),j=r.ok?await r.json():null,same=()=>syncGet()?.k===o.k;
+  const mine=()=>{const n=syncGet();return n&&n.k===o.k?n:null};
+  try{const r=await syncApi(o.k),j=r.ok?await r.json():null;
     // sync was turned off (or linked to another code) while this was fetching: nothing here may write the old key back
-    if(!same())return;
+    if(!mine())return;
     if(r.status===404)return syncOff(true);
     if(!j)return;
     if(j.rev<o.rev)return syncOff(true);
-    if(j.rev<=o.rev){syncPut({...o,at:Date.now()});return}
+    if(j.rev<=o.rev){syncPut({...mine(),at:Date.now()});return}
     const st=await syncOpen(o.k,j.data);
     // changed here while it was fetching: this device's change is sent instead
-    if(!st||syncDirty||!same())return;
+    if(!st||!mine()||mine().d)return;
     syncApply(st);syncPut({k:o.k,rev:j.rev,at:Date.now()});
   }catch(e){}
-  finally{syncBusy=false;syncReady=true;syncRow();if(syncDirty){clearTimeout(syncT);syncT=setTimeout(syncPush,2000)}}
+  finally{syncBusy=false;syncReady=true;syncRow();if(syncGet()?.d){clearTimeout(syncT);syncT=setTimeout(syncPush,2000)}}
+}
+// both this device and the cloud changed while they were apart: you pick one. Asked once the tracker is open with no other
+// pop-up on it (syncPull tries again every 30 s); closed without an answer, sync waits and the Settings button asks again
+function syncAsk(again){
+  if(!syncClash||syncClash.k!==syncGet()?.k){syncClash=null;return}
+  if(!again&&(syncClash.asked||pinBack||!document.getElementById("gate").hidden||!document.getElementById("settings").hidden||document.querySelector("#modal,.gameover")))return;
+  syncClash.asked=1;openReset("clash");
+}
+function syncPick(cloud){
+  const c=syncClash,o=syncGet();syncClash=null;if(!c||!o||o.k!==c.k)return;
+  if(cloud){syncPut({...o,d:undefined});return syncPull()}
+  syncPut({...o,rev:c.rev,at:Date.now()});syncPush();
 }
 // data from another device: like a restore, but the language and this device's own things (timetable, history,
 // views, the semester on screen) stay, and nothing is sent back. The semester comes back only after the courses are
@@ -415,18 +454,18 @@ function syncApply(st){
   const keep={lang:S.lang},here=S.current;for(const k of TR_SKIP)if(S[k]!=null)keep[k]=S[k];
   syncQuiet=true;
   try{load(Object.assign(st,keep));migrate();loadedQuiet();allCourses().forEach(d=>autoStatus(d.c));S.current=here;rerender();localSave()}
-  finally{syncQuiet=false}
+  finally{syncQuiet=false;syncSeen=syncBody()}
 }
 function syncOff(remote){
-  syncPut(null);syncDirty=false;clearTimeout(syncT);syncRow();
+  syncPut(null);syncClash=null;clearTimeout(syncT);syncRow();
   if(remote)toastMsg(L().syncGone,3200);
 }
 setInterval(syncPull,30000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncPull()});addEventListener("focus",syncPull);
 function syncRow(){
   const row=document.getElementById("sync-row");if(!row)return;row.hidden=!syncCan();if(row.hidden)return;
   const t=L(),o=syncGet();
-  document.getElementById("sync-desc").textContent=o?t.syncOn(o.at?new Date(o.at).toLocaleTimeString(LOC(),{hour:"2-digit",minute:"2-digit"}):null):t.syncDesc;
-  document.getElementById("sync-btn").textContent=o?t.syncManage:t.syncStart;
+  document.getElementById("sync-desc").textContent=o&&syncClash?t.syApD:o&&o.big?t.syncBig:o?t.syncOn(o.at?new Date(o.at).toLocaleTimeString(LOC(),{hour:"2-digit",minute:"2-digit"}):null):t.syncDesc;
+  document.getElementById("sync-btn").textContent=o&&syncClash?t.syApBtn:o?t.syncManage:t.syncStart;
 }
 // linking a device: the data in the cloud replaces this device's after the usual confirmation
 async function syncJoin(code,say){
@@ -437,6 +476,7 @@ async function syncJoin(code,say){
   catch(e){say&&say(t.syncFail,true)}
 }
 async function openSync(){
+  if(syncClash)return syncAsk(true);
   closeModal();const t=L(),o=syncGet(),code=o?"HKS1."+o.k:"";
   const m=document.createElement("div");m.className="modal";m.id="modal";m.dataset.kind="exit";
   m.innerHTML=`<div class="mbox imp" role="dialog" aria-modal="true" aria-labelledby="m-title"><h2 id="m-title">${t.syncT}</h2><p>${o?t.syncOnHow:t.syncHow}</p>
@@ -452,8 +492,8 @@ async function openSync(){
   if(!o){
     m.querySelector("#sy-join").onclick=()=>syncJoin(ta.value,say);
     m.querySelector("#sy-new").onclick=async()=>{
-      say(t.saving);syncPut({k:b64u.enc(crypto.getRandomValues(new Uint8Array(32))),rev:0});syncReady=true;await syncPush();
-      const n=syncGet();if(!n||!n.rev){syncPut(null);syncRow();return say(t.syncFail,true)}openSync()};
+      say(t.saving);syncPut({k:b64u.enc(crypto.getRandomValues(new Uint8Array(32))),rev:0});syncReady=true;const st=await syncPush();
+      const n=syncGet();if(!n||!n.rev){syncPut(null);syncRow();return say(st===400?t.syncBigNew:st===429?t.syncFull:t.syncFail,true)}openSync()};
     return ta.focus();
   }
   m.querySelector("#sy-copy").onclick=async()=>{try{await navigator.clipboard.writeText(code);say(t.trCopied)}catch(e){ta.select();say(t.trCopyHand)}};
@@ -473,7 +513,7 @@ const KEEP=["lang","layout","noDates","preciseCd","tt","crView","view","cview","
 // defaults, fun mode goes off with its parts unpicked (core.js), and the setup guide runs again
 // both also drop the copy from before the last load: deleted for good means Bring back can't restore it
 function resetStudy(quiet,all){
-  const keep={lang:S.lang};if(!all)for(const k of KEEP)if(S[k]!=null)keep[k]=S[k];try{localStorage.removeItem(PRE_KEY)}catch(e){}
+  const keep={lang:S.lang};if(!all)for(const k of KEEP)if(S[k]!=null)keep[k]=S[k];try{localStorage.removeItem(PRE_KEY);pinKeep()}catch(e){}
   if(all){try{localStorage.removeItem("fit-theme");localStorage.removeItem("fit-accent");localStorage.removeItem(PERF_KEY);localStorage.removeItem(FUN_OFF);localStorage.removeItem(SONG_KEY)}catch(e){}xReset();funOff="music cursor anim race".split(" ");setFun(false);perf="full";document.documentElement.setAttribute("data-perf",perf);document.documentElement.removeAttribute("data-mode")}
   closeModal();S=Object.assign(defaults(),keep,{idm5:1,optV2:1,board1:1,board2:1,welcomed:all?0:1,since:Date.now()});if(all)S.layout=stdLayout();
   metPrev=null;nfPrev=null;snapPrev=null;dtEdit=null;rerender();changed();
@@ -482,7 +522,7 @@ function resetStudy(quiet,all){
   toastMsg(L().goFresh);
 }
 function resetAll(){
-  const keep={};for(const k of KEEP)if(S[k]!=null)keep[k]=S[k];try{localStorage.removeItem(PRE_KEY)}catch(e){}closeModal();
+  const keep={};for(const k of KEEP)if(S[k]!=null)keep[k]=S[k];try{localStorage.removeItem(PRE_KEY);pinKeep()}catch(e){}closeModal();
   S=Object.assign(defaults(),keep,{idm5:1,optV2:1,board1:1,board2:1,welcomed:1});if(!S.layout)S.layout=stdLayout();
   metPrev=null;
   rerender();changed();spinMark(document.querySelector("#app .hlogo"));

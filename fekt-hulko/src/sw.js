@@ -1,7 +1,7 @@
 // Hulko offline support: the page and its files are fetched fresh when online and kept in a cache,
 // so the tracker still opens without a connection (your data is in the browser's own storage, not here)
-const CACHE="hulko-fekt-1.1.8";
-const CORE=["./","index.html","css/tokens.css","css/app.css","css/look.css","fonts/archivo-latin.woff2","fonts/archivo-latin-ext.woff2","css/fekt.css","js/programmes.js","js/core.js","js/strings.js","js/strings.cs.js","js/faculty.js","js/changelog.js","js/changelog.cs.js","js/app.js","js/gate.js","js/settings.js","js/features.js","js/version.js","js/fun.js","js/xmas.js","js/events.js","js/pin.js","js/sw-reg.js","css/fun.css",
+const CACHE="hulko-fekt-1.1.9";
+const CORE=["./","index.html","css/tokens.css","css/app.css","css/look.css","fonts/archivo-latin.woff2","fonts/archivo-latin-ext.woff2","css/fekt.css","js/programmes.js","js/core.js","js/strings.js","js/strings.cs.js","js/faculty.js","js/changelog.js","js/changelog.cs.js","js/app.js","js/gate.js","js/settings.js","js/features.js","js/version.js","js/fun.js","js/xmas.js","js/newyear.js","js/events.js","js/pin.js","js/sw-reg.js","css/fun.css","css/newyear.css",
   "img/logo-en.svg","img/logo-cz.svg","manifest.webmanifest","img/icon-192.png","img/icon-512.png","img/icon-180.png","img/favicon-64.png","img/favicon.svg"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.registration.navigationPreload?.enable()).then(()=>self.clients.claim()))});

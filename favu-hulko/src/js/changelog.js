@@ -2,7 +2,7 @@
 // like an app release: small fixes go into the current version, a new feature set gets the next number (3.5 → 3.6),
 // a big change starts a new major (3.x → 4.0)
 // FaVU has its own version line: it shares the FIT, FSI and FEKT trackers' code but is a new app, so it starts at 1.0.0
-const APP_VER="1.1.5",APP_DATE="2026-12-27";
+const APP_VER="1.1.6",APP_DATE="2026-12-29";
 // every major version is named after a Brno landmark, the way macOS versions are named after places in California:
 // its x.0 opens with the name in big letters, and the updates after it (x.1, x.2 …) wear the same colours, quieter
 const CODENAMES={1:{n:"Dům umění",why:["Named after Brno's House of Arts, the city's gallery for new art since 1911, because version 1 is the FaVU tracker's opening show.","Pomenovaná podľa brnianskeho Domu umenia, mestskej galérie nového umenia od roku 1911, lebo verzia 1 je vernisáž trackera pre FaVU."]}};
@@ -12,6 +12,8 @@ const codeOf=e=>CODENAMES[parseInt(e.v,10)];
    v = version; major = a major update (glows in the list and opens with its codename); n / i / f = new / improved /
    fixed, each item [English, Slovak, Czech] */
 const CHANGELOG=[
+ {v:"1.1.6",d:"2026-12-29",t:["New Year countdown","Odpočítavanie do nového roka","Odpočet do nového roku"],
+  n:[["A live countdown to 2027 from 30 December, with fireworks at midnight. Turn it off in Settings → Appearance → Christmas","Živé odpočítavanie do roku 2027 od 30. decembra, o polnoci s ohňostrojom. Vypneš ho v Nastavenia → Zobrazenie → Vianoce","Živý odpočet do roku 2027 od 30. prosince, o půlnoci s ohňostrojem. Vypneš ho v Nastavení → Zobrazení → Vánoce"]]},
  {v:"1.1.5",d:"2026-12-27",t:["Post-Christmas update","Povianočná aktualizácia","Povánoční aktualizace"],
   f:[["A maximum with a decimal can be typed: 7.5 no longer becomes 75","Maximum s desatinným číslom sa dá napísať: zo 7,5 už nie je 75","Maximum s desetinným číslem jde napsat: ze 7,5 už není 75"],
      ["Hulko opens again on iPhones and Macs with Safari older than 16.4","Hulko sa znova otvorí na iPhonoch a Macoch so Safari starším ako 16.4","Hulko se znovu otevře na iPhonech a Macích se Safari starším než 16.4"],

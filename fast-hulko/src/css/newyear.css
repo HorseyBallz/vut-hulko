@@ -1,0 +1,78 @@
+/* New Year 2027 (js/newyear.js): the countdown card is a winter night in both themes, like the beta's farewell page: northern lights,
+   snow, far fireworks and snowy hills. --ny-w is one part's width; it grows as parts leave (data-n: how many are left) */
+.ny{--ny-w:min(17vw,96px);--ny-snow:#e8f1fa;--ny-h:45;position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;width:100%;padding:22px 12px 58px;border-radius:var(--r,16px);text-align:center;color:#e8f1fb;background:#0a1d3d;font-family:var(--f-display,system-ui,sans-serif)}
+.ny[data-n="3"]{--ny-w:min(24vw,118px)}.ny[data-n="2"]{--ny-w:min(32vw,140px)}.ny[data-n="1"]{--ny-w:min(46vw,190px)}
+.gate>.ny{width:min(420px,100%);border-radius:max(var(--r,16px),6px)}
+.gate>.ny{--ny-w:min(17vw,82px);margin-bottom:14px}.gate>.ny[data-n="3"]{--ny-w:min(24vw,104px)}.gate>.ny[data-n="2"]{--ny-w:min(32vw,130px)}.gate>.ny[data-n="1"]{--ny-w:min(46vw,170px)}
+.ny p,.ny b,.ny em{margin:0;font-style:normal}
+.ny-sky,.ny-sky i{position:absolute;display:block;pointer-events:none}
+.ny-sky{inset:0;z-index:-1;overflow:hidden;background:linear-gradient(#040b1e,#0a1d3d 45%,#15406a 80%,#2a6a96)}
+.ny-sky::before{content:"";position:absolute;inset:0 0 35%;background:radial-gradient(1.5px 1.5px at 12% 22%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 68% 12%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 38% 48%,#dbeaff 50%,transparent 60%),radial-gradient(1.5px 1.5px at 86% 36%,#fff 50%,transparent 60%);background-size:230px 130px,310px 160px,190px 120px,420px 150px}
+.ny-aur{inset:-10% -15% auto;height:80%;opacity:.75;background:radial-gradient(ellipse 32% 45% at 24% 50%,rgba(70,255,180,.42),transparent 70%),radial-gradient(ellipse 30% 40% at 60% 35%,rgba(60,200,255,.36),transparent 70%),radial-gradient(ellipse 25% 40% at 86% 55%,rgba(170,110,255,.36),transparent 70%)}
+.ny-glow{inset:0;opacity:0;transition:opacity 1s;background:radial-gradient(ellipse 60% 85% at 50% 48%,hsl(var(--ny-h) 95% 60%/.75),transparent 72%)}
+.ny-hills{position:absolute;left:0;bottom:-1px;width:100%;height:92px;overflow:visible}.ny-front{fill:var(--ny-snow)}
+.ny-snow{inset:-200px 0 0;opacity:.8;background:radial-gradient(2px 2px at 30px 40px,#fff 50%,transparent 70%),radial-gradient(1.5px 1.5px at 120px 150px,#fff 50%,transparent 70%),radial-gradient(2.5px 2.5px at 170px 70px,#fff 50%,transparent 70%),radial-gradient(1.5px 1.5px at 80px 180px,#e6f2ff 50%,transparent 70%);background-size:200px 200px}
+.ny-fw{width:4px;height:4px;border-radius:50%;opacity:0;top:30%;left:10%;color:#ffd36b;box-shadow:0 -44px,22px -38px,38px -22px,44px 0,38px 22px,22px 38px,0 44px,-22px 38px,-38px 22px,-44px 0,-38px -22px,-22px -38px,11px -19px,22px 0,11px 19px,-11px 19px,-22px 0,-11px -19px}
+.ny-fw+.ny-fw{top:24%;left:88%;color:#ff7aa8;animation-delay:2.5s!important}.ny-fw+.ny-fw+.ny-fw{top:46%;left:78%;color:#7fe7ff;animation-delay:5s!important}
+.ny .ny-k{margin:0 0 12px;font-size:16px;line-height:1.3;font-weight:600;color:#ffd36b}
+.ny-cd{position:relative;display:flex;justify-content:center}
+.ny-u{flex:none;width:var(--ny-w);margin:0 4px;transition:width .9s cubic-bezier(.65,0,.2,1),margin .9s cubic-bezier(.65,0,.2,1),opacity .5s,filter .5s}
+/* a part that is over fades first, then its place closes and the rest grow into it */
+.ny-gone{width:0;margin:0;opacity:0;filter:blur(6px);visibility:hidden;transition:opacity .6s,filter .6s,width .9s cubic-bezier(.65,0,.2,1) .45s,margin .9s cubic-bezier(.65,0,.2,1) .45s,visibility 0s 1.4s}
+.ny-b{position:relative;display:grid;justify-items:center;overflow:hidden;padding:15px 0 9px;border-radius:min(var(--r,14px),14px);background:rgba(16,40,78,.72);border:1px solid rgba(200,230,255,.34)}
+/* snow lying on each part */
+.ny-b::before{content:"";position:absolute;inset:0 0 auto;height:9px;background:radial-gradient(circle at 20% 4px,#fff 4px,transparent 5px),radial-gradient(circle at 55% 3px,#fff 5px,transparent 6px),radial-gradient(circle at 85% 4px,#fff 4px,transparent 5px),linear-gradient(#fff 0 4px,transparent 4px)}
+.ny-b b{font-size:calc(var(--ny-w)*.5);line-height:1.05;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#fff;transition:font-size .9s cubic-bezier(.65,0,.2,1)}
+.ny-b em{font-size:12.5px;line-height:1.3;font-weight:600;color:#c6def5;white-space:nowrap}
+/* the last minute: only seconds, in colours that turn with every one */
+.ny-last .ny-glow{opacity:.35}
+.ny-last .ny-u .ny-b{overflow:visible;border-color:rgba(255,255,255,.7);background:linear-gradient(135deg,hsl(var(--ny-h) 85% 38%),hsl(calc(var(--ny-h) + 60) 85% 32%));box-shadow:0 0 44px hsl(var(--ny-h) 95% 60%/.7)}
+.ny-last .ny-u em{color:#fff}.ny-last .ny-u .ny-b::before{display:none}
+.ny-ring{position:absolute;left:50%;top:50%;width:calc(var(--ny-w)*1.1);aspect-ratio:1;border-radius:50%;border:3px solid hsl(var(--ny-h) 95% 70%);opacity:0;pointer-events:none}
+/* 1 January */
+.ny-done{display:none}.ny-over .ny-k,.ny-over .ny-cd{display:none}.ny-over .ny-done{display:grid;justify-items:center;gap:6px}
+.ny-done b{font-size:clamp(56px,14vw,84px);line-height:.95;font-weight:800;letter-spacing:-.03em;color:#ffd36b;font-variant-numeric:tabular-nums}
+.ny-done p{font-size:20px;font-weight:700;color:#fff}
+.ny-again{margin-top:4px;min-height:40px;padding:8px 18px;border:1px solid rgba(255,255,255,.55);border-radius:min(var(--r,99px),99px);background:rgba(4,11,30,.55);color:#fff;font-family:inherit;font-size:14px;font-weight:600;line-height:1.2;cursor:pointer}
+.ny-again:hover{background:rgba(4,11,30,.85)}.ny-again:focus-visible{outline:3px solid #ffd36b;outline-offset:2px}
+/* the main site: a band across the top cut along the front hill, so the page's own paper is the snow */
+.ny-band{background:none;--ny-w:min(20vw,112px);border-radius:0;padding:max(26px,env(safe-area-inset-top,0px)) 12px 76px;font-stretch:75%}
+.ny-band[data-n="3"]{--ny-w:min(25vw,132px)}.ny-band[data-n="2"]{--ny-w:min(33vw,156px)}.ny-band[data-n="1"]{--ny-w:min(48vw,210px)}
+.ny-band .ny-hills{height:120px}.ny-band .ny-front{display:none}
+.ny-band .ny-sky{--ny-cut:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 180' preserveAspectRatio='xMidYMax slice'%3E%3Cpath d='M0 0H1600V152Q1500 94 1240 130Q980 166 640 138Q300 110 0 150z'/%3E%3C/svg%3E") bottom/100% 120px no-repeat,linear-gradient(#000 0 0) top/100% calc(100% - 119px) no-repeat;-webkit-mask:var(--ny-cut);mask:var(--ny-cut)}.ny-band .ny-k{font-size:20px}.ny-band .ny-b{border-radius:6px}
+
+/* midnight */
+.nyx{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;cursor:pointer;color:#fff;text-align:center;background:linear-gradient(#03081a,#0a1d3d 60%,#1b3f73);font-family:var(--f-display,system-ui,sans-serif);transition:opacity .7s}
+.nyx canvas{position:absolute;inset:0;width:100%;height:100%}
+.nyx-in{position:relative;padding:20px;text-shadow:0 2px 24px rgba(3,8,26,.8)}
+.nyx p{margin:0}
+.nyx-y{display:flex;justify-content:center;font-size:min(34vw,44vh,340px);line-height:1;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:#ffd36b}
+.nyx-y span{display:grid;overflow:hidden}.nyx-y i{grid-area:1/1;font-style:normal}.nyx-y i:first-child{visibility:hidden}
+.nyx .nyx-w{margin-top:.1em;font-size:clamp(32px,7vw,76px);line-height:1.1;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.nyx .nyx-s{margin-top:.6em;font-size:clamp(17px,2.2vw,24px);line-height:1.4;font-weight:500;color:#dce9f8;text-wrap:balance}
+.nyx-x{position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid rgba(255,255,255,.4);border-radius:50%;background:rgba(3,8,26,.55);color:#fff;cursor:pointer}
+.nyx-x svg{width:20px;height:20px}.nyx-x:focus-visible{outline:3px solid #ffd36b;outline-offset:2px}
+.nyx-out{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+  :root:not([data-perf="low"]) .ny-aur{animation:nyaur 16s ease-in-out infinite alternate}
+  :root:not([data-perf="low"]) .ny-snow{animation:nysnow 14s linear infinite}
+  :root:not([data-perf="low"]) .ny-fw{animation:nyfw 7.5s ease-out infinite}
+  :root:not([data-perf="low"]) .ny-last .ny-fw{animation-duration:2.6s}
+  .nyx:not(.nyx-still){animation:nyin .35s ease-out}
+  .nyx:not(.nyx-still)::after{content:"";position:absolute;inset:0;background:#fff;pointer-events:none;opacity:0;animation:nyflash .9s ease-out}
+  .nyx:not(.nyx-still) .nyx-y{animation:nypop .8s cubic-bezier(.16,1,.3,1)}
+  .nyx:not(.nyx-still) .nyx-y i:first-child{visibility:visible;animation:nyold .8s cubic-bezier(.65,0,.2,1) .7s both}
+  .nyx:not(.nyx-still) .nyx-y i:last-child{animation:nynew .8s cubic-bezier(.65,0,.2,1) .7s both}
+  .nyx:not(.nyx-still) .nyx-w{animation:nyup .8s cubic-bezier(.16,1,.3,1) 1.4s both}
+  .nyx:not(.nyx-still) .nyx-s{animation:nyup .8s cubic-bezier(.16,1,.3,1) 1.8s both}
+}
+@media (prefers-reduced-motion:reduce){.ny-u,.ny-gone,.ny-b b,.ny-glow,.nyx{transition:none}}
+@keyframes nyaur{to{transform:translateX(6%) skewX(-8deg)}}
+@keyframes nysnow{to{transform:translateY(200px)}}
+@keyframes nyfw{0%{transform:scale(.1);opacity:0}2%{opacity:1}14%,100%{transform:none;opacity:0}}
+@keyframes nyin{from{opacity:0}}
+@keyframes nyflash{from{opacity:.85}}
+@keyframes nypop{from{transform:scale(.6);opacity:0}}
+@keyframes nyold{to{transform:translateY(-105%)}}
+@keyframes nynew{from{transform:translateY(105%)}}
+@keyframes nyup{from{opacity:0;transform:translateY(28px)}}

@@ -2,7 +2,7 @@
 // like an app release: small fixes go into the current version, a new feature set gets the next number (3.5 → 3.6),
 // a big change starts a new major (3.x → 4.0)
 // FEKT has its own version line: it shares the FIT and FSI trackers' code but is a new app, so it starts at 1.0.0
-const APP_VER="1.1.9",APP_DATE="2026-12-29";
+const APP_VER="1.1.9",APP_DATE="2026-12-28";
 // every major version is named after a Brno landmark, the way macOS versions are named after places in California:
 // its x.0 opens with the name in big letters, and the updates after it (x.1, x.2 …) wear the same colours, quieter
 const CODENAMES={1:{n:"Mahen",why:["Named after Brno's Mahen Theatre, in 1882 the first theatre in Europe lit entirely by Edison's electric light, because version 1 is where the FEKT tracker switches on.","Pomenovaná podľa brnianskeho Mahenovho divadla, ktoré v roku 1882 ako prvé divadlo v Európe svietilo celé Edisonovým elektrickým svetlom, lebo verzia 1 je miesto, kde sa tracker pre FEKT zapína."]}};
@@ -12,7 +12,7 @@ const codeOf=e=>CODENAMES[parseInt(e.v,10)];
    v = version; major = a major update (glows in the list and opens with its codename); n / i / f = new / improved /
    fixed, each item [English, Slovak, Czech] */
 const CHANGELOG=[
- {v:"1.1.9",d:"2026-12-29",t:["New Year countdown","Odpočítavanie do nového roka","Odpočet do nového roku"],
+ {v:"1.1.9",d:"2026-12-28",t:["New Year countdown","Odpočítavanie do nového roka","Odpočet do nového roku"],
   n:[["A live countdown to 2027 from 30 December, with fireworks at midnight. Turn it off in Settings → Appearance → Christmas","Živé odpočítavanie do roku 2027 od 30. decembra, o polnoci s ohňostrojom. Vypneš ho v Nastavenia → Zobrazenie → Vianoce","Živý odpočet do roku 2027 od 30. prosince, o půlnoci s ohňostrojem. Vypneš ho v Nastavení → Zobrazení → Vánoce"]]},
  {v:"1.1.8",d:"2026-12-27",t:["Post-Christmas update","Povianočná aktualizácia","Povánoční aktualizace"],
   f:[["A maximum with a decimal can be typed: 7.5 no longer becomes 75","Maximum s desatinným číslom sa dá napísať: zo 7,5 už nie je 75","Maximum s desetinným číslem jde napsat: ze 7,5 už není 75"],

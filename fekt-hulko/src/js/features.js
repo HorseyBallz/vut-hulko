@@ -49,24 +49,33 @@ function isParse(html,text){
 // what the paste would change: one line per Studis row, each with the tracker row it goes to
 function isPlan(d,rows){
   const r=cs(d.c),parts=partsOf(d),plan=[],taken=new Set();
-  const base=parts.filter(p=>!p.custom).map(p=>({...p,kind:itemKind(d.parts[+p.key.slice(1)].en)}));
+  // a tracker row's kind from its Czech and English names: Studis names its rows in Czech
+  const base=parts.filter(p=>!p.custom).map(p=>{const q=d.parts[+p.key.slice(1)];return {...p,kind:itemKind(q.cs+" "+q.en)}});
   const by={};rows.forEach(x=>{const k=itemKind(x.n);(by[k]=by[k]||[]).push(x)});
   const line=(src,p,pts,max)=>{const mxCh=max>0&&p&&num(p.max)!==max,ptCh=pts!=null&&(!p||num(p.val)!==pts);
     plan.push({src,key:p?p.key:null,to:p?p.n:null,a:p?p.val:"",b:pts,am:p?p.max:"",bm:max,mxCh,ptCh:ptCh,ch:!p?(max>0||pts!=null):mxCh||ptCh})};
   for(const kind in by){const list=by[kind];
-    if(kind==="exam"){
-      if(!d.exam){list.forEach(x=>line(x.n,null,x.pts,x.max));continue}
+    if(kind==="exam"&&d.exam){
+      const at={}; // term -> the rows with points for it
       for(const x of list){
         const tries=x.kids.filter(y=>y.ord>=1&&y.ord<=3&&y.pts!=null);
         if(!tries.length&&x.pts!=null)tries.push({ord:Math.max(1,r.exam.filter(v=>num(v)!=null).length),pts:x.pts,date:""});
         if(!tries.length)plan.push({src:x.n,exam:-1,b:null,ch:false});
-        for(const y of tries){const i=y.ord-1,dt=(r.examDate||[])[i]||"";
-          const ch=num(r.exam[i])!==y.pts||(!!y.date&&!S.noDates&&dt!==y.date);
-          plan.push({src:x.n,exam:i,a:r.exam[i],b:y.pts,date:y.date,ch})}
+        for(const y of tries)(at[y.ord-1]=at[y.ord-1]||[]).push({n:x.n,max:x.max||0,pts:y.pts,date:y.date});
       }
+      // a written and an oral part of one term are added up when their maximums fit into the exam's; else one of the rows is
+      // the whole exam already, the one with the highest maximum
+      for(const k in at){const i=+k,xs=at[k],dt=(r.examDate||[])[i]||"";
+        const whole=xs.length>1&&!(xs.every(x=>x.max>0)&&xs.reduce((a,x)=>a+x.max,0)<=d.exam.max)?[xs.reduce((a,x)=>x.max>a.max?x:a)]:xs;
+        const pts=fmt(whole.reduce((a,x)=>a+x.pts,0)),date=whole.map(x=>x.date).filter(Boolean).sort().pop()||"";
+        plan.push({src:whole.map(x=>x.n).join(" + "),exam:i,a:r.exam[i],b:pts,date,ch:num(r.exam[i])!==pts||(!!date&&!S.noDates&&dt!==date)})}
       continue;
     }
-    const mine=base.filter(p=>p.kind===kind&&!taken.has(p.key));
+    // the rows of a kind go to the tracker's point rows of that kind; where it has only tick boxes ("Control test 1: 6+ of
+    // 12"), the boxes take them, so they make no new rows, and you tick them yourself: a paste never ticks or unticks a box
+    const all=base.filter(p=>p.kind===kind&&!taken.has(p.key)),mine=all.filter(p=>!p.check),boxes=mine.length?[]:all;
+    if(boxes.length){const box=(p,xs)=>{taken.add(p.key);plan.push({src:xs.map(x=>x.n).join(" + "),key:p.key,to:p.n,box:1,by:!p.done,ch:false})};
+      if(boxes.length===list.length)list.forEach((x,i)=>box(boxes[i],[x]));else box(boxes[0],list);continue}
     // several Studis rows into one tracker row (e.g. 6 labs into "Labs (6 × 3 pts)"): add them up
     if(mine.length===1&&list.length>1){const p=mine[0];taken.add(p.key);
       // the max is left alone here: Studis may not list every lab yet
@@ -75,7 +84,7 @@ function isPlan(d,rows){
     list.forEach((x,i)=>{
       let p=mine[i];if(p)taken.add(p.key);
       // no regular row left: an own row with the same name (from an earlier paste), or a new one
-      if(!p)p=parts.find(q=>q.custom&&fold(q.n)===fold(x.n));
+      if(!p){p=parts.find(q=>q.custom&&!taken.has(q.key)&&fold(q.n)===fold(x.n));if(p)taken.add(p.key)}
       line(x.n,p,x.pts,x.max);
     });
   }
@@ -117,7 +126,7 @@ function showImport(res){
   }
   out.innerHTML=(note?`<div class="verdict info">${note}</div>`:"")+`<table class="impt"><tbody>${plan.map(x=>{
     const to=x.exam!=null?(x.exam<0?"":t.isExamN(x.exam)):x.key?esc(x.to):`<span class="newr">+ ${t.isNew}</span>`;
-    const val=x.b==null&&!x.ch?`<span class="to">${t.isEmpty}</span>`:!x.ch?`<span class="to">${v(x.b)} · ${t.isSame}</span>`
+    const val=x.box?`<span class="to">${x.by?t.isTick:t.isSame}</span>`:x.b==null&&!x.ch?`<span class="to">${t.isEmpty}</span>`:!x.ch?`<span class="to">${v(x.b)} · ${t.isSame}</span>`
       :(x.exam!=null?`${v(x.a)} → <b>${v(x.b)}</b>${x.date&&!S.noDates?` <span class="to">· ${fmtDate(x.date)}</span>`:""}`
       :`${x.ptCh||!x.key?`${x.key?v(x.a)+" → ":""}<b>${v(x.b)}</b>`:v(x.a)} <span class="to">/ ${x.mxCh?`${x.key?v(x.am)+" → ":""}<b>${v(x.bm)}</b>`:v(x.key?x.am:x.bm)}</span>`);
     return `<tr class="${x.ch?"ch":"nc"}"><td>${esc(x.src)}${to?`<div class="to">→ ${to}</div>`:""}</td><td class="n">${val}</td></tr>`}).join("")}</tbody></table><p class="setnote">${t.isNote}</p>`;
@@ -529,7 +538,7 @@ function parseTimetable(text){
     const s=st.getHours()*60+st.getMinutes(),en=icsWhen(ev.DTEND),days=[],e=en&&en.getHours()*60+en.getMinutes()>s?en.getHours()*60+en.getMinutes():s+90;
     const rr=Object.fromEntries((ev.RRULE||"").split(";").filter(Boolean).map(x=>x.split("=")));
     if(rr.FREQ==="WEEKLY"){const step=7*(+rr.INTERVAL||1),until=rr.UNTIL?icsWhen(rr.UNTIL):null,count=+rr.COUNT||0;
-      for(let n=0,d=new Date(st);n<(count||40);n++,d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+step)){if(until&&d>until)break;days.push(isoOf(d))}}
+      for(let n=0,d=new Date(st);n<Math.min(count||40,200);n++,d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+step)){if(until&&d>until)break;days.push(isoOf(d))}}
     else days.push(isoOf(st));
     for(const d of days)if(!ev.ex.includes(d))out.push(fin?{c,k,d,s,e,x:1}:{c,k,d,s,e});
   }

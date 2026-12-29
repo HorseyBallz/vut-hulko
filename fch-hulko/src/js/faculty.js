@@ -2,6 +2,7 @@
    Rules and numbers come from core.js (sem1(), total(), YEAR_MIN, YEAR_MAX, RESIT2, the PV groups); keep the two in step.
    Texts that name the programme or its numbers are getters at the end, so they follow the programme picked */
 Object.assign(T.en,{
+  gateWhat:"Free tracker for bachelor's students at FCH VUT Brno: your points, course credits, exams and credits in one place.",
   gateNote:"Unofficial student tool. Not made or run by VUT or FCH.",
   logoAlt:"Brno University of Technology, Faculty of Chemistry",
   noteY:`Every year needs ${YEAR_MIN} credits by the end of the summer exam period. Winter and summer count together; recognised courses don't. Only compulsory and PV courses count.`,
@@ -24,6 +25,7 @@ Object.assign(T.en,{
 for(const [l,x] of [["en","Failed · no retake needed"],["sk","Neúspešné · opakovať netreba"],["cs","Neúspěšné · opakovat není třeba"]])T[l].ns={...T[l].ns,optFail:x};
 T.en.wel=[["Welcome to Hulko","A tracker for FCH bachelor's students: your points, course credits, exams and credits in one place. Is this your first time here?"],T.en.wel[1],["Your programme","Pick your bachelor's programme and, if it has them, your specialisation. You can change both any time in Settings."],...T.en.wel.slice(2)];
 Object.assign(T.sk,{
+  gateWhat:"Bezplatný tracker pre bakalárskych študentov FCH VUT v Brne: body, zápočty, skúšky a kredity na jednom mieste.",
   gateNote:"Neoficiálny študentský nástroj. Nevytvorilo ani neprevádzkuje VUT ani FCH.",
   logoAlt:"Vysoké učení technické v Brně, Fakulta chemická",
   noteY:`Každý ročník potrebuje ${YEAR_MIN} kreditov do konca letného skúškového obdobia. Zimný a letný semester sa sčítavajú; uznané predmety nie. Rátajú sa len povinné a PV predmety.`,
@@ -44,6 +46,7 @@ Object.assign(T.sk,{
 });
 T.sk.wel=[["Vitaj v Hulkovi","Tracker pre bakalárskych študentov FCH: body, zápočty, skúšky a kredity na jednom mieste. Si tu prvýkrát?"],T.sk.wel[1],["Tvoj program","Vyber si bakalársky program a, ak ich má, špecializáciu. Oboje zmeníš kedykoľvek v Nastaveniach."],...T.sk.wel.slice(2)];
 Object.assign(T.cs,{
+  gateWhat:"Bezplatný tracker pro bakalářské studenty FCH VUT v Brně: body, zápočty, zkoušky a kredity na jednom místě.",
   gateNote:"Neoficiální studentský nástroj. Nevytvořilo ani neprovozuje VUT ani FCH.",
   logoAlt:"Vysoké učení technické v Brně, Fakulta chemická",
   noteY:`Každý ročník potřebuje ${YEAR_MIN} kreditů do konce letního zkouškového období. Zimní a letní semestr se sčítají; uznané předměty ne. Počítají se jen povinné a PV předměty.`,

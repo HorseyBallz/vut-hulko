@@ -25,6 +25,8 @@ funAttrs();
 /* ---------- Curriculum: FSI VUT, B-STR-P Strojírenství (programme 9647), plan for ac. y. 2026/27 ----------
    vut.cz/studenti/programy/program/9647 (the other FSI bachelor programmes are in programmes.js); the 1st year is common, years 2-3 follow the specialisation (obor) picked in
    the welcome or Settings (S.spec): AIŘ 17954, KSB 17955, SSZ 17957, STG 17958 (vut.cz/studenti/programy/obor/<id>) */
+// a course VUT's English page lists without a title keeps its Czech name
+for(const x of Object.values(PROG_NAMES))if(!x[4])x[4]=x[3];
 const SLOTS=["1W","1S","2W","2S","3W","3S","4W","4S"];
 const P=(en,sk,cs,max,min)=>({en,sk,cs,max,min});
 const EX=(max,min)=>({max,min});
@@ -96,8 +98,11 @@ for(const d of COURSES)d.pg="STR";
 const PROGS={STR:{a:"B-STR",id:9647,n:["Engineering","Strojárstvo","Strojírenství"],sem1:12,years:3,total:180,specs:SPECS,groups:{}},...PROGS_X};
 // a course B-STR has with a point layout keeps it in every programme that teaches it (same course id)
 const RICH_BY_ID={};for(const d of COURSES)if(!d.sp)RICH_BY_ID[d.id]=d;
+// PROG_NAMES keeps one ending per code; these end differently in these programmes (their plans on vut.cz, checked 29 Dec 2026)
+const ENDS={MET:{"3SV":"Cr","6KP":"Cr+Ex"},PDS:{"6KT":"ClCr"},ZSI:{"6SM":"ClCr"}};
+const progName=(pg,c)=>{const x=PROG_NAMES[c].slice();x[2]=(ENDS[pg]||{})[c]||x[2];return x};
 for(const [pg,p] of Object.entries(PROGS_X))for(const [s,rows] of Object.entries(p.C))for(const [c,sps] of rows){
-  const [id,cr,t,cs,en]=PROG_NAMES[c],base=RICH_BY_ID[id]&&RICH_BY_ID[id].cr===cr&&RICH_BY_ID[id].t===t?RICH_BY_ID[id]:null;
+  const [id,cr,t,cs,en]=progName(pg,c),base=RICH_BY_ID[id]&&RICH_BY_ID[id].cr===cr&&RICH_BY_ID[id].t===t?RICH_BY_ID[id]:null;
   for(const sp of sps?sps.split(" "):[undefined])
     COURSES.push(base?{...base,s,pg,...(sp?{sp}:{})}:{c,id,en,sk:cs,cs,cr,t,k:"C",s,pg,...(sp?{sp}:{}),parts:[],free:1,exam:t==="Ex"||t==="Cr+Ex"?EX(100):null})}
 // the picked programme (B-STR until one is picked, as before programmes came) and its specialisations
@@ -127,7 +132,7 @@ const CAT={"1W":[["0ZK","Selected Chapters from Fundamentals of Design","Vybran�
 // every programme's catalogue in CAT's form: [code, English name, Czech name, credits, ends with, T|E, course id, specialisations, PV group]
 const PCAT={STR:CAT};
 for(const [pg,p] of Object.entries(PROGS_X)){PCAT[pg]={};for(const [s,rows] of Object.entries(p.cat))
-  PCAT[pg][s]=rows.map(([c,k,g,sp])=>{const [id,cr,t,cs,en]=PROG_NAMES[c];return [c,en,cs,cr,t,k,id,sp,g]})}
+  PCAT[pg][s]=rows.map(([c,k,g,sp])=>{const [id,cr,t,cs,en]=progName(pg,c);return [c,en,cs,cr,t,k,id,sp,g]})}
 // the catalogue rows of a semester for the picked programme and specialisation
 const catRows=s=>(PCAT[prog()][s]||[]).filter(r=>!r[7]||(S.spec&&r[7].split(" ").includes(S.spec)));
 // FSI dean's directive 1/2026 (Směrnice děkana č. 1/2026), art. 3 and 9: at most 85 credits enrolled in a year; after the

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds the FSI tracker (fsi.hulko.xyz) into site/: src/ as it is, plus pwa/ (app icons and manifest; images go to img/).
+# Builds the FSI tracker (fsi.hulko.xyz) into site/: src/ with its scripts and styles joined, plus pwa/ (app icons and manifest; images go to img/).
 # The code is the FIT tracker's 5.0.0 (../fit-hulko/src), but FSI has its own version line (1.0.0 Kaplan, js/changelog*.js) and look:
 # css/tokens.css (palette, Sofia Sans), css/fsi.css (the drawing sheet, loaded last), the mark's Kaplan runner (js/gate.js SPARK), pwa/ icons.
 # What differs in content: src/js/core.js (B-STR curriculum, rules, the programme layer), src/js/programmes.js (the other
@@ -10,6 +10,9 @@ S=site
 rm -rf $S; mkdir -p $S/img
 for f in pwa/*; do case $(basename "$f") in *.png|*.svg) cp "$f" $S/img/;; *) cp "$f" $S/;; esac; done
 cp -R src/. $S/
+# one small script and one small stylesheet instead of twenty-odd files (tools/bundle.mjs); the first build fetches esbuild
+[ -d node_modules/esbuild ] || npm ci --no-audit --no-fund
+node tools/bundle.mjs $S
 # what js/version.js asks for (a function on FIT): the newest version, so an open older tracker offers the update
 mkdir -p $S/api
 node -e 'const m=/APP_VER="(\d+\.\d+\.\d+)"/.exec(require("fs").readFileSync(process.argv[1],"utf8"));if(!m)throw Error("no APP_VER");

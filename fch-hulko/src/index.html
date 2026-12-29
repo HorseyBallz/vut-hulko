@@ -2,7 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#00a590"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#00a590"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="64x64" href="img/favicon-64.png"><link rel="icon" type="image/svg+xml" sizes="any" href="img/favicon.svg"><link rel="apple-touch-icon" href="img/icon-180.png"><meta name="apple-mobile-web-app-title" content="Hulko FCH">
-<title>Hulko · FCH</title>
+<title>Hulko · FCH VUT: body, zápočty a zkoušky</title>
+<!-- for search engines and link previews: in Czech, the language most people search VUT in; the page itself speaks the visitor's -->
+<meta name="description" content="Hulko, neoficiální studijní index pro bakalářské studenty FCH VUT v Brně (Fakulta chemická): body, zápočty, zkoušky, známky a kredity na jednom místě. Zdarma.">
+<link rel="canonical" href="https://fch.hulko.xyz/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://fch.hulko.xyz/"><meta property="og:title" content="Hulko · FCH VUT: body, zápočty a zkoušky"><meta property="og:description" content="Hulko, neoficiální studijní index pro bakalářské studenty FCH VUT v Brně (Fakulta chemická): body, zápočty, zkoušky, známky a kredity na jednom místě. Zdarma."><meta property="og:image" content="https://hulko.xyz/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Hulko FCH","alternateName":"Hulko · FCH VUT","url":"https://fch.hulko.xyz/"}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <script src="/js/pin.js"></script>
 <link rel="stylesheet" href="css/tokens.css">
@@ -30,11 +35,13 @@
 <script defer src="js/sw-reg.js"></script>
 </head>
 <body>
+<noscript><p lang="cs">Bezplatný tracker pro bakalářské studenty FCH VUT v Brně: body, zápočty, zkoušky a kredity na jednom místě. Hulko potřebuje zapnutý JavaScript.</p><p lang="en">Free tracker for bachelor's students at FCH VUT Brno: your points, course credits, exams and credits in one place. Hulko needs JavaScript turned on.</p><p><a href="https://hulko.xyz/">hulko.xyz</a></p></noscript>
 
 <div class="gate" id="gate" hidden>
   <div class="bigx" id="bigx" hidden aria-hidden="true"><svg viewBox="0 0 100 100"><line x1="18" y1="18" x2="82" y2="82"/><line x1="82" y1="18" x2="18" y2="82"/></svg></div>
   <div class="gbrand"><div class="hmark"><h1 class="wmh"><svg data-wm aria-hidden="true"></svg><span class="sr-only">Hulko</span></h1></div><img id="logo3" class="logo" src="img/logo-en.svg" alt="Brno University of Technology, Faculty of Chemistry"></div>
   <div class="seg slide" data-key="glang" role="group" aria-label="Language"><button id="g-en" type="button" aria-pressed="true">EN</button><button id="g-sk" type="button" aria-pressed="false">SK</button><button id="g-cs" type="button" aria-pressed="false">CZ</button></div>
+  <p class="gnote gwhat" id="g-what">Free tracker for bachelor's students at FCH VUT Brno: your points, course credits, exams and credits in one place.</p>
   <p class="gver mono" id="g-ver"></p>
   <p class="gnote" id="g-note">Unofficial student tool. Not made or run by VUT or FCH.</p>
   <form id="gate-form" novalidate>

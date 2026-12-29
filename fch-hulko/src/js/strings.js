@@ -22,7 +22,7 @@ const T={
   isHow:"In Studis open Electronic index → click the course name. Select the “Dílčí hodnocení” table (or the whole page with Cmd/Ctrl+A), copy it and paste it here.",
   isPh:"Paste here (Cmd/Ctrl+V)",isNone:"No points table found. Copy the “Dílčí hodnocení” table from the course detail in Studis.",
   isOther:(a,b)=>`This is ${a}, not ${b}, so the points will go into ${a}.`,isUnknown:c=>`This is ${c}, which isn't in your tracker. Add it first.`,
-  isOdd:(c,u)=>`Studis lists a different points scheme for ${c} than the tracker. If it's the same for everyone, <a href="${u}" target="_blank" rel="noopener">report it on GitHub</a> so it can be fixed.`,isNew:"new row",isSame:"no change",isEmpty:"no points yet",isExamN:i=>["Exam · regular","Exam · 1st resit","Exam · 2nd resit"][i],
+  isOdd:(c,u)=>`Studis lists a different points scheme for ${c} than the tracker. If it's the same for everyone, <a href="${u}" target="_blank" rel="noopener">report it on GitHub</a> so it can be fixed.`,isNew:"new row",isSame:"no change",isTick:"tick it yourself",isEmpty:"no points yet",isExamN:i=>["Exam · regular","Exam · 1st resit","Exam · 2nd resit"][i],
   isApply:n=>n?`Fill in ${n} change${n>1?"s":""}`:"Nothing to change",isDone:(n,c)=>`${n} change${n>1?"s":""} from Studis in ${c}`,
   isNote:"Only rows with points are filled in. Each change goes to History.",
   min:"min",exam:"Exam",examAttempts:"Exam attempts",regular:"Regular",resit1:"1st resit",resit2:"2nd resit",
@@ -45,7 +45,7 @@ const T={
   ccNote:"Graded credit · total out of 100 sets the grade",
   src:"Rules from",fitPage:"the course page",remove:"Remove course",
   elCode:"Code",elName:"Name",elCr:"Cr",elType:"Ends with",
-  saved:"Saved",saving:"Saving…",unsaved:"Unsaved changes",local:"Saved on this device",readonly:"View only · saved on this device",saveErr:"Could not save · kept on this device",
+  saved:"Saved",saving:"Saving…",unsaved:"Unsaved changes",local:"Saved on this device",readonly:"View only · saved on this device",saveErr:"Could not save · kept on this device",storeErr:"Not saved: this browser refused to store it. Download a backup.",
   
   
   gradesH:"Grade scale",yearLbl:"Year",semLbl:"Semester",semCap:{W:"Winter",S:"Summer"},cvLbl:"Course view",foldLayD:"Course view, preset and windows",layWinT:"Windows",foldBk:"Backup and devices",foldBkD:"Backup file, another device, cloud sync",cv:{grid:"Grid",deck:"Deck",side:"Side"},cvSide:"List side",cvLR:{l:"Left",r:"Right"},
@@ -97,7 +97,7 @@ const T={
   isHow:"V Studise otvor Elektronický index → klikni na názov predmetu. Označ tabuľku „Dílčí hodnocení“ (alebo celú stránku cez Cmd/Ctrl+A), skopíruj ju a vlož sem.",
   isPh:"Vlož sem (Cmd/Ctrl+V)",isNone:"Nenašla sa tabuľka s bodmi. Skopíruj tabuľku „Dílčí hodnocení“ z detailu predmetu v Studise.",
   isOther:(a,b)=>`Toto je ${a}, nie ${b}, body pôjdu do ${a}.`,isUnknown:c=>`Toto je ${c}, ktorý v trackeri nemáš. Najprv ho pridaj.`,
-  isOdd:(c,u)=>`Studis uvádza pre ${c} iné bodovanie ako tracker. Ak to platí pre všetkých, <a href="${u}" target="_blank" rel="noopener">nahlás to na GitHube</a>, aby sa to opravilo.`,isNew:"nový riadok",isSame:"bez zmeny",isEmpty:"zatiaľ bez bodov",isExamN:i=>["Skúška · riadny","Skúška · 1. opravný","Skúška · 2. opravný"][i],
+  isOdd:(c,u)=>`Studis uvádza pre ${c} iné bodovanie ako tracker. Ak to platí pre všetkých, <a href="${u}" target="_blank" rel="noopener">nahlás to na GitHube</a>, aby sa to opravilo.`,isNew:"nový riadok",isSame:"bez zmeny",isTick:"odfajkni si to",isEmpty:"zatiaľ bez bodov",isExamN:i=>["Skúška · riadny","Skúška · 1. opravný","Skúška · 2. opravný"][i],
   isApply:n=>n?`Doplniť ${n} ${n===1?"zmenu":n<5?"zmeny":"zmien"}`:"Nie je čo meniť",isDone:(n,c)=>`${n} ${n===1?"zmena":n<5?"zmeny":"zmien"} zo Studisu v ${c}`,
   isNote:"Doplnia sa len riadky s bodmi. Každá zmena sa zapíše do Histórie.",
   min:"min",exam:"Skúška",examAttempts:"Termíny skúšky",regular:"Riadny",resit1:"1. opravný",resit2:"2. opravný",
@@ -120,7 +120,7 @@ const T={
   ccNote:"Klasifikovaný zápočet · známku určuje súčet zo 100",
   src:"Pravidlá zo",fitPage:"stránky predmetu",remove:"Odstrániť predmet",
   elCode:"Skratka",elName:"Názov",elCr:"Kr",elType:"Ukončenie",
-  saved:"Uložené",saving:"Ukladám…",unsaved:"Neuložené zmeny",local:"Uložené v tomto zariadení",readonly:"Len na čítanie · uložené v zariadení",saveErr:"Nepodarilo sa uložiť · ostáva v zariadení",
+  saved:"Uložené",saving:"Ukladám…",unsaved:"Neuložené zmeny",local:"Uložené v tomto zariadení",readonly:"Len na čítanie · uložené v zariadení",saveErr:"Nepodarilo sa uložiť · ostáva v zariadení",storeErr:"Neuložené: prehliadač to odmietol uložiť. Stiahni si zálohu.",
   
   
   gradesH:"Stupnica hodnotenia",yearLbl:"Ročník",semLbl:"Semester",semCap:{W:"Zimný",S:"Letný"},cvLbl:"Zobrazenie predmetov",foldLayD:"Zobrazenie predmetov, predvoľba a okná",layWinT:"Okná",foldBk:"Záloha a zariadenia",foldBkD:"Záložný súbor, iné zariadenie, synchronizácia",cv:{grid:"Mriežka",deck:"Balíček",side:"Stĺpec"},cvSide:"Strana zoznamu",cvLR:{l:"Vľavo",r:"Vpravo"},
@@ -200,7 +200,7 @@ Object.assign(T.en,{
   goOverB:"Your points, courses and history are cleared so you can begin a new study. Your settings stay: language, theme, layout and timetable.",goOverYes:"Start over",goAll:"Also reset my settings (theme, layout, timetable, animations) and show the setup again",goFresh:"A fresh start. Good luck!",
   welT:"Setup guide",welDesc:"Language, theme, year, layout and timetable, step by step.",welReplay:"Replay setup",foldLook:"Theme and colour",foldLookD:"Light or dark, and the colour of the buttons.",foldDt:"Dates and time",foldDtD:"Exam dates, deadlines and hours and minutes in countdowns.",goBody:w=>`${w}: under the BUT rules your studies end here. If one of them was a mistake, undo it.`,goUndo:c=>`Undo the last fail (${c})`,goStay:"Look at my data",goReset:"Start over",crT:"Credits",crV:{sem:"Semester",year:"Year",all:"Whole study"},crPrev:"Previous",crNext:"Next",crPassed:"passed",
   crOver:w=>`<b>${w}:</b> under the BUT rules you can't continue your studies.`,crSemNote:y=>`This semester counts toward year ${y}'s minimum of 30 credits.`,
-  crMet:n=>`<b>Minimum reached:</b> ${n} credits passed.`,crCant:(n,m)=>`<b>${n} can't be reached:</b> only ${m} credits are still possible here.`,
+  crMet:n=>`<b>Minimum reached:</b> ${n} credits passed.`,crAdd:(n,m)=>`<b>${m} more credits are missing in your plan:</b> add courses worth at least that much to reach the minimum of ${n}.`,crCant:(n,m)=>`<b>${n} can't be reached:</b> only ${m} credits are still possible here.`,
   crNeed:(n,m)=>`<b>${n} more credits</b> needed for the minimum · ${m} still open`,cr65:n=>`<b>${n} credits enrolled:</b> FIT allows 65 a year; 70 to 80 only with good results, at most 80.`,
   crAll:(p,n)=>`${p} / 180 credits passed · ${n} in your plan`,ccTip:(s,p,g,f)=>`${s}: ${p} passed · ${g} in progress`+(f?` · ${f} failed`:""),semAb:{W:"W",S:"S"},
   winT:{summary:"Progress",upnext:"Up next",dates:"Dates",plan:"Credits",courses:"Courses",ms:"Milestones",hist:"History"},
@@ -264,7 +264,7 @@ Object.assign(T.sk,{
   goOverB:"Tvoje body, predmety a história sa vymažú, aby si mohol začať nové štúdium. Nastavenia ostanú: jazyk, vzhľad, rozloženie a rozvrh.",goOverYes:"Začať odznova",goAll:"Vymazať aj nastavenia (vzhľad, rozloženie, rozvrh, animácie) a znova spustiť sprievodcu",goFresh:"Nový začiatok. Veľa šťastia!",
   welT:"Sprievodca nastavením",welDesc:"Jazyk, vzhľad, ročník, rozloženie a rozvrh, krok za krokom.",welReplay:"Spustiť znova",foldLook:"Vzhľad a farba",foldLookD:"Svetlý alebo tmavý, a farba tlačidiel.",foldDt:"Dátumy a čas",foldDtD:"Termíny skúšok, odovzdania a hodiny a minúty v odpočtoch.",goBody:w=>`${w}: podľa pravidiel VUT sa tu tvoje štúdium končí. Ak bol niektorý omyl, vráť ho.`,goUndo:c=>`Vrátiť posledný neúspech (${c})`,goStay:"Pozrieť moje údaje",goReset:"Začať odznova",crT:"Kredity",crV:{sem:"Semester",year:"Ročník",all:"Celé štúdium"},crPrev:"Predchádzajúci",crNext:"Ďalší",crPassed:"získaných",
   crOver:w=>`<b>${w}:</b> podľa pravidiel VUT v štúdiu nemôžeš pokračovať.`,crSemNote:y=>`Tento semester sa počíta do minima 30 kreditov za ${y}. ročník.`,
-  crMet:n=>`<b>Minimum splnené:</b> ${n} kreditov získaných.`,crCant:(n,m)=>`<b>${n} sa už nedá dosiahnuť:</b> zostáva možných len ${m} kreditov.`,
+  crMet:n=>`<b>Minimum splnené:</b> ${n} kreditov získaných.`,crAdd:(n,m)=>`<b>V pláne ti chýba ešte ${m} kr.:</b> pridaj si predmety aspoň za toľko, nech je splnené minimum ${n}.`,crCant:(n,m)=>`<b>${n} sa už nedá dosiahnuť:</b> zostáva možných len ${m} kreditov.`,
   crNeed:(n,m)=>`<b>Ešte ${n} kreditov</b> do minima · ${m} ešte otvorených`,cr65:n=>`<b>${n} zapísaných kreditov:</b> FIT dovoľuje 65 za rok; 70 až 80 len s dobrými výsledkami, najviac 80.`,
   crAll:(p,n)=>`${p} / 180 kreditov získaných · ${n} v pláne`,ccTip:(s,p,g,f)=>`${s}: ${p} získaných · ${g} prebieha`+(f?` · ${f} neúspešných`:""),semAb:{W:"Z",S:"L"},
   winT:{summary:"Postup",upnext:"Čo ďalej",dates:"Dátumy",plan:"Kredity",courses:"Predmety",ms:"Míľniky",hist:"História"},

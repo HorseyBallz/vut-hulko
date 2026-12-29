@@ -26,6 +26,8 @@ funAttrs();
    Every programme (courses, PV groups, specialisations) is generated into programmes.js by tools/programmes.sh from
    vut.cz/studenti/programy/program/<id>. This file adds the point layouts of the 1st-year courses most programmes
    share, from each course's page (vut.cz/studenti/predmety/detail/<id>, "Způsob zakončení předmětu a pravidla hodnocení") */
+// a course VUT's English page lists without a title keeps its Czech name
+for(const x of Object.values(PROG_NAMES))if(!x[4])x[4]=x[3];
 const SLOTS=["1W","1S","2W","2S","3W","3S","4W","4S"];
 const P=(en,sk,cs,max,min)=>({en,sk,cs,max,min});
 const EX=(max,min)=>({max,min});

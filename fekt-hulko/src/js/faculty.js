@@ -4,6 +4,7 @@
    compulsory or enrolled PV course failed on its repeated enrolment ends the study, 6 second resits for the whole study.
    Texts that name the programme or its numbers are getters at the end, so they follow the programme picked */
 Object.assign(T.en,{
+  gateWhat:"Free tracker for bachelor's students at FEKT VUT Brno: your points, course credits, exams and credits in one place.",
   gateNote:"Unofficial student tool. Not made or run by VUT or FEKT.",
   logoAlt:"Brno University of Technology, Faculty of Electrical Engineering and Communication",
   noteY:`Every year needs ${YEAR_MIN} credits by the end of the summer exam period. Winter and summer count together; recognised courses don't.`,
@@ -18,11 +19,12 @@ Object.assign(T.en,{
   budget:(n,c,s)=>`<b>Resit budget:</b> ${n} exam term${n===1?"":"s"} left in ${c} course${c===1?"":"s"} · ${s} of ${RESIT2()} second resits left for your whole study`,
   crSemNote:y=>`This semester counts toward year ${y}'s minimum of ${YEAR_MIN} credits.`,
   cr65:n=>`<b>${n} credits enrolled:</b> FEKT allows at most ${YEAR_MAX} a year (more only on request).`,
-  endH:"Before the state exam",endFrom:"FEKT announces the thesis and state exam dates in a notice for students.",
+  endH:"Before the state exam",endFrom:"In 2027 the thesis is due by 4 June and the state exams are 14 to 17 June; FEKT confirms it in a notice for students.",
   y65:(y,n)=>`Year ${y}: ${n}/${YEAR_MAX} credits`,over65:`over ${YEAR_MAX}`,
 });
 T.en.wel=[["Welcome to Hulko","A tracker for FEKT bachelor's students: your points, course credits, exams and credits in one place. Is this your first time here?"],T.en.wel[1],["Your programme","Pick your bachelor's programme and, if it has them, your specialisation. You can change both any time in Settings."],...T.en.wel.slice(2)];
 Object.assign(T.sk,{
+  gateWhat:"Bezplatný tracker pre bakalárskych študentov FEKT VUT v Brne: body, zápočty, skúšky a kredity na jednom mieste.",
   gateNote:"Neoficiálny študentský nástroj. Nevytvorilo ani neprevádzkuje VUT ani FEKT.",
   logoAlt:"Vysoké učení technické v Brně, Fakulta elektrotechniky a komunikačních technologií",
   noteY:`Každý ročník potrebuje ${YEAR_MIN} kreditov do konca letného skúškového obdobia. Zimný a letný semester sa sčítavajú; uznané predmety nie.`,
@@ -37,11 +39,12 @@ Object.assign(T.sk,{
   budget:(n,c,s)=>`<b>Rezerva termínov:</b> zostávajúce termíny skúšok: ${n} (predmety: ${c}) · druhé opravné termíny: zostáva ${s} z ${RESIT2()} na celé štúdium`,
   crSemNote:y=>`Tento semester sa počíta do minima ${YEAR_MIN} kreditov za ${y}. ročník.`,
   cr65:n=>`<b>${n} zapísaných kreditov:</b> FEKT dovoľuje najviac ${YEAR_MAX} za rok (viac len na žiadosť).`,
-  endH:"Pred štátnicou",endFrom:"Termíny bakalárky a štátnice FEKT oznamuje vyhláškou pre študentov.",
+  endH:"Pred štátnicou",endFrom:"V roku 2027 sa bakalárka odovzdáva do 4. júna a štátnice sú 14. až 17. júna; FEKT to potvrdzuje vyhláškou pre študentov.",
   y65:(y,n)=>`${y}. ročník: ${n}/${YEAR_MAX} kreditov`,over65:`nad ${YEAR_MAX}`,
 });
 T.sk.wel=[["Vitaj v Hulkovi","Tracker pre bakalárskych študentov FEKT: body, zápočty, skúšky a kredity na jednom mieste. Si tu prvýkrát?"],T.sk.wel[1],["Tvoj program","Vyber si bakalársky program a, ak ich má, špecializáciu. Oboje zmeníš kedykoľvek v Nastaveniach."],...T.sk.wel.slice(2)];
 Object.assign(T.cs,{
+  gateWhat:"Bezplatný tracker pro bakalářské studenty FEKT VUT v Brně: body, zápočty, zkoušky a kredity na jednom místě.",
   gateNote:"Neoficiální studentský nástroj. Nevytvořilo ani neprovozuje VUT ani FEKT.",
   logoAlt:"Vysoké učení technické v Brně, Fakulta elektrotechniky a komunikačních technologií",
   noteY:`Každý ročník potřebuje ${YEAR_MIN} kreditů do konce letního zkouškového období. Zimní a letní semestr se sčítají; uznané předměty ne.`,
@@ -56,7 +59,7 @@ Object.assign(T.cs,{
   budget:(n,c,s)=>`<b>Rezerva termínů:</b> zbývající termíny zkoušek: ${n} (předměty: ${c}) · druhé opravné termíny: zbývá ${s} z ${RESIT2()} na celé studium`,
   crSemNote:y=>`Tento semestr se počítá do minima ${YEAR_MIN} kreditů za ${y}. ročník.`,
   cr65:n=>`<b>${n} zapsaných kreditů:</b> FEKT dovoluje nejvýše ${YEAR_MAX} za rok (víc jen na žádost).`,
-  endH:"Před státnicí",endFrom:"Termíny bakalářky a státnice FEKT oznamuje vyhláškou pro studenty.",
+  endH:"Před státnicí",endFrom:"V roce 2027 se bakalářka odevzdává do 4. června a státnice jsou 14. až 17. června; FEKT to potvrzuje vyhláškou pro studenty.",
   y65:(y,n)=>`${y}. ročník: ${n}/${YEAR_MAX} kreditů`,over65:`nad ${YEAR_MAX}`,
 });
 T.cs.wel=[["Vítej v Hulkovi","Tracker pro bakalářské studenty FEKT: body, zápočty, zkoušky a kredity na jednom místě. Jsi tu poprvé?"],T.cs.wel[1],["Tvůj program","Vyber si bakalářský program a, pokud je má, specializaci. Obojí změníš kdykoli v Nastavení."],...T.cs.wel.slice(2)];

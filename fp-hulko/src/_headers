@@ -7,3 +7,6 @@
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+# the joined script and stylesheet have a hash of their content in the name: a browser that has one never asks again
+/b/*
+  Cache-Control: public, max-age=31536000, immutable

@@ -30,7 +30,7 @@ Your points stay **in your own browser** on your device and are never sent anywh
 python3 -m http.server -d site 8000
 ```
 
-Then open http://localhost:8000. `build.sh` copies `src/` and `pwa/` into `site/`, the folder that gets deployed.
+Then open http://localhost:8000. `build.sh` copies `src/` and `pwa/` into `site/`, the folder that gets deployed, and joins the scripts and styles into one small file each (`tools/bundle.mjs`; needs Node, the first build fetches esbuild).
 
 ## Project layout
 
@@ -42,7 +42,7 @@ Then open http://localhost:8000. `build.sh` copies `src/` and `pwa/` into `site/
 | `src/js/faculty.js` | FEKT's texts in English, Slovak and Czech |
 | `src/css/fekt.css`, `tokens.css` | FEKT's own look (the colour code) |
 | `pwa/` | App icons and manifest |
-| `build.sh` | Builds `site/` |
+| `build.sh`, `tools/bundle.mjs` | Builds `site/` |
 | `cloudflare.config.ts` | The Cloudflare Worker that serves fekt.hulko.xyz |
 
 ## Versions

@@ -2,7 +2,7 @@
 // like an app release: small fixes go into the current version, a new feature set gets the next number (3.5 → 3.6),
 // a big change starts a new major (3.x → 4.0)
 // FaVU has its own version line: it shares the FIT, FSI and FEKT trackers' code but is a new app, so it starts at 1.0.0
-const APP_VER="1.1.6",APP_DATE="2026-12-28";
+const APP_VER="1.1.8",APP_DATE="2026-12-29";
 // every major version is named after a Brno landmark, the way macOS versions are named after places in California:
 // its x.0 opens with the name in big letters, and the updates after it (x.1, x.2 …) wear the same colours, quieter
 const CODENAMES={1:{n:"Dům umění",why:["Named after Brno's House of Arts, the city's gallery for new art since 1911, because version 1 is the FaVU tracker's opening show.","Pomenovaná podľa brnianskeho Domu umenia, mestskej galérie nového umenia od roku 1911, lebo verzia 1 je vernisáž trackera pre FaVU."]}};
@@ -12,8 +12,26 @@ const codeOf=e=>CODENAMES[parseInt(e.v,10)];
    v = version; major = a major update (glows in the list and opens with its codename); n / i / f = new / improved /
    fixed, each item [English, Slovak, Czech] */
 const CHANGELOG=[
+ {v:"1.1.8",d:"2026-12-29",t:["Quicker start","Rýchlejší štart","Rychlejší start"],
+  n:[["The login screen says what the tracker does","Prihlasovacia obrazovka povie, čo tracker robí","Přihlašovací obrazovka řekne, co tracker dělá"]],
+  i:[["The first visit loads a third less data and opens sooner, mostly on slow connections and older devices","Prvá návšteva stiahne o tretinu menej dát a otvorí sa skôr, hlavne na pomalom pripojení a starších zariadeniach","První návštěva stáhne o třetinu méně dat a otevře se dřív, hlavně na pomalém připojení a starších zařízeních"],
+     ["Less work for the device when you type points or switch semesters","Menej práce pre zariadenie, keď píšeš body alebo prepínaš semestre","Méně práce pro zařízení, když píšeš body nebo přepínáš semestry"]]},
+ {v:"1.1.7",d:"2026-12-29",t:["After the review","Po kontrole","Po kontrole"],
+  f:[["The exam periods follow FaVU's schedule: 7 to 30 June, the final year 17 May to 4 June","Skúškové obdobie je podľa harmonogramu FaVU: 7. až 30. júna, posledný ročník 17. mája až 4. júna","Zkouškové období je podle harmonogramu FaVU: 7. až 30. června, poslední ročník 17. května až 4. června"],
+     ["Extra credits from compulsory electives count towards the optional ones","Kredity navyše z povinne voliteľných predmetov sa rátajú medzi voliteľné","Kredity navíc z povinně volitelných předmětů se počítají mezi volitelné"],
+     ["Reset keeps your programme and specialisation","Vymazanie ponechá tvoj program a špecializáciu","Vymazání ponechá tvůj program a specializaci"],
+     ["With too few courses planned, Hulko says how many credits to add instead of that the minimum can't be reached","Keď máš v pláne málo predmetov, Hulko povie, koľko kreditov pridať, a nie že minimum sa nedá dosiahnuť","Když máš v plánu málo předmětů, Hulko řekne, kolik kreditů přidat, a ne že minimum nejde dosáhnout"],
+     ["Exam parts pasted from Studis for one term are added up","Časti skúšky z jedného termínu vložené zo Studisu sa sčítajú","Části zkoušky z jednoho termínu vložené ze Studisu se sečtou"],
+     ["On a phone, Version history shows its notes again","Na telefóne História verzií znova ukazuje svoje poznámky","Na telefonu Historie verzí znovu ukazuje svoje poznámky"],
+     ["Messages with Undo show above Settings and fit a phone's screen","Správy s tlačidlom Späť sú nad Nastaveniami a zmestia sa na telefón","Zprávy s tlačítkem Zpět jsou nad Nastavením a vejdou se na telefon"],
+     ["A long link in a note no longer makes the page scroll sideways","Dlhý odkaz v poznámke už neposúva stránku do strany","Dlouhý odkaz v poznámce už neposouvá stránku do strany"],
+     ["A double click on Retake no longer moves the course two years ahead or deletes the first attempt","Dvojklik na opakovanie už neposunie predmet o dva roky ani nezmaže prvý pokus","Dvojklik na opakování už neposune předmět o dva roky ani nesmaže první pokus"],
+     ["Picking a later year in the setup sets the right courses as in progress","Výber vyššieho ročníka na začiatku označí ako prebiehajúce správne predmety","Výběr vyššího ročníku na začátku označí jako probíhající správné předměty"],
+     ["When the browser refuses to save, Hulko says so and offers a backup","Keď prehliadač odmietne ukladať, Hulko to povie a odporučí zálohu","Když prohlížeč odmítne ukládat, Hulko to řekne a doporučí zálohu"],
+     ["Decimal points that add up to 50 pass, and an exam score above the maximum is ignored","Desatinné body, ktoré dajú spolu 50, stačia a body zo skúšky nad maximum sa nerátajú","Desetinné body, které dají dohromady 50, stačí a body ze zkoušky nad maximum se nepočítají"],
+     ["A damaged backup or calendar file can no longer block Hulko","Poškodená záloha alebo súbor kalendára už nezablokuje Hulko","Poškozená záloha nebo soubor kalendáře už nezablokuje Hulko"]]},
  {v:"1.1.6",d:"2026-12-28",t:["New Year countdown","Odpočítavanie do nového roka","Odpočet do nového roku"],
-  n:[["A live countdown to 2027 from 30 December, with fireworks at midnight. Turn it off in Settings → Appearance → Christmas","Živé odpočítavanie do roku 2027 od 30. decembra, o polnoci s ohňostrojom. Vypneš ho v Nastavenia → Zobrazenie → Vianoce","Živý odpočet do roku 2027 od 30. prosince, o půlnoci s ohňostrojem. Vypneš ho v Nastavení → Zobrazení → Vánoce"]]},
+  n:[["A live countdown to 2027 from 30 December, with fireworks at midnight. It beats harder as midnight comes closer, and the speaker button adds ticking. Turn it off in Settings → Appearance → Christmas","Živé odpočítavanie do roku 2027 od 30. decembra, o polnoci s ohňostrojom. Čím bližšie je polnoc, tým silnejšie pulzuje, a tlačidlo s reproduktorom pridá tikanie. Vypneš ho v Nastavenia → Zobrazenie → Vianoce","Živý odpočet do roku 2027 od 30. prosince, o půlnoci s ohňostrojem. Čím blíž je půlnoc, tím silněji pulzuje, a tlačítko s reproduktorem přidá tikání. Vypneš ho v Nastavení → Zobrazení → Vánoce"]]},
  {v:"1.1.5",d:"2026-12-27",t:["Post-Christmas update","Povianočná aktualizácia","Povánoční aktualizace"],
   f:[["A maximum with a decimal can be typed: 7.5 no longer becomes 75","Maximum s desatinným číslom sa dá napísať: zo 7,5 už nie je 75","Maximum s desetinným číslem jde napsat: ze 7,5 už není 75"],
      ["Hulko opens again on iPhones and Macs with Safari older than 16.4","Hulko sa znova otvorí na iPhonoch a Macoch so Safari starším ako 16.4","Hulko se znovu otevře na iPhonech a Macích se Safari starším než 16.4"],

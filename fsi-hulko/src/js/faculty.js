@@ -3,6 +3,7 @@
    Rules and numbers come from core.js (sem1(), total(), YEAR_MIN, YEAR_MAX, the PV groups); keep the two in step.
    Texts that name the programme or its numbers are getters at the end, so they follow the programme picked */
 Object.assign(T.en,{
+  gateWhat:"Free tracker for bachelor's students at FSI VUT Brno: your points, course credits, exams and credits in one place.",
   gateNote:"Unofficial student tool. Not made or run by VUT or FSI.",
   logoAlt:"Brno University of Technology, Faculty of Mechanical Engineering",
   noteY:`Every year needs ${YEAR_MIN} credits, ${YEAR_MIN-10} of them from compulsory or PV courses. Winter and summer count together.`,
@@ -17,11 +18,12 @@ Object.assign(T.en,{
   budget:(n,c)=>`<b>Resit budget:</b> ${n} exam term${n===1?"":"s"} left in ${c} course${c===1?"":"s"} · FSI allows 2 second resits a year (unused ones carry over)`,
   crSemNote:y=>`This semester counts toward year ${y}'s minimum of ${YEAR_MIN} credits.`,
   cr65:n=>`<b>${n} credits enrolled:</b> FSI allows at most ${YEAR_MAX} a year.`,
-  endH:"Before the state exam",endFrom:"FSI announces the thesis and state exam dates in Studis.",
+  endH:"Before the state exam",endFrom:"In 2027 the thesis is due by 21 May and the state exams are 7 to 18 June (dean's decision 6/2026); your exact day is in Studis.",
   y65:(y,n)=>`Year ${y}: ${n}/${YEAR_MAX} credits`,over65:`over ${YEAR_MAX}`,
 });
 T.en.wel=[["Welcome to Hulko","A tracker for FSI bachelor's students: your points, course credits, exams and credits in one place. Is this your first time here?"],T.en.wel[1],["Your programme","Pick your bachelor's programme and, if it has them, your specialisation. You can change both any time in Settings."],...T.en.wel.slice(2)];
 Object.assign(T.sk,{
+  gateWhat:"Bezplatný tracker pre bakalárskych študentov FSI VUT v Brne: body, zápočty, skúšky a kredity na jednom mieste.",
   gateNote:"Neoficiálny študentský nástroj. Nevytvorilo ani neprevádzkuje VUT ani FSI.",
   logoAlt:"Vysoké učení technické v Brně, Fakulta strojního inženýrství",
   noteY:`Každý ročník potrebuje ${YEAR_MIN} kreditov, z toho ${YEAR_MIN-10} z povinných alebo PV predmetov. Zimný a letný semester sa sčítavajú.`,
@@ -36,11 +38,12 @@ Object.assign(T.sk,{
   budget:(n,c)=>`<b>Rezerva termínov:</b> zostávajúce termíny skúšok: ${n} (predmety: ${c}) · FSI dovoľuje 2 druhé opravné termíny za rok (nevyužité sa prenášajú)`,
   crSemNote:y=>`Tento semester sa počíta do minima ${YEAR_MIN} kreditov za ${y}. ročník.`,
   cr65:n=>`<b>${n} zapísaných kreditov:</b> FSI dovoľuje najviac ${YEAR_MAX} za rok.`,
-  endH:"Pred štátnicou",endFrom:"Termíny bakalárky a štátnice FSI oznamuje v Studise.",
+  endH:"Pred štátnicou",endFrom:"V roku 2027 sa bakalárka odovzdáva do 21. mája a štátnice sú 7. až 18. júna (rozhodnutie dekana 6/2026); presný deň nájdeš v Studise.",
   y65:(y,n)=>`${y}. ročník: ${n}/${YEAR_MAX} kreditov`,over65:`nad ${YEAR_MAX}`,
 });
 T.sk.wel=[["Vitaj v Hulkovi","Tracker pre bakalárskych študentov FSI: body, zápočty, skúšky a kredity na jednom mieste. Si tu prvýkrát?"],T.sk.wel[1],["Tvoj program","Vyber si bakalársky program a, ak ich má, špecializáciu. Oboje zmeníš kedykoľvek v Nastaveniach."],...T.sk.wel.slice(2)];
 Object.assign(T.cs,{
+  gateWhat:"Bezplatný tracker pro bakalářské studenty FSI VUT v Brně: body, zápočty, zkoušky a kredity na jednom místě.",
   gateNote:"Neoficiální studentský nástroj. Nevytvořilo ani neprovozuje VUT ani FSI.",
   logoAlt:"Vysoké učení technické v Brně, Fakulta strojního inženýrství",
   noteY:`Každý ročník potřebuje ${YEAR_MIN} kreditů, z toho ${YEAR_MIN-10} z povinných nebo PV předmětů. Zimní a letní semestr se sčítají.`,
@@ -55,7 +58,7 @@ Object.assign(T.cs,{
   budget:(n,c)=>`<b>Rezerva termínů:</b> zbývající termíny zkoušek: ${n} (předměty: ${c}) · FSI dovoluje 2 druhé opravné termíny za rok (nevyužité se přenášejí)`,
   crSemNote:y=>`Tento semestr se počítá do minima ${YEAR_MIN} kreditů za ${y}. ročník.`,
   cr65:n=>`<b>${n} zapsaných kreditů:</b> FSI dovoluje nejvýše ${YEAR_MAX} za rok.`,
-  endH:"Před státnicí",endFrom:"Termíny bakalářky a státnice FSI oznamuje ve Studisu.",
+  endH:"Před státnicí",endFrom:"V roce 2027 se bakalářka odevzdává do 21. května a státnice jsou 7. až 18. června (rozhodnutí děkana 6/2026); přesný den najdeš ve Studisu.",
   y65:(y,n)=>`${y}. ročník: ${n}/${YEAR_MAX} kreditů`,over65:`nad ${YEAR_MAX}`,
 });
 T.cs.wel=[["Vítej v Hulkovi","Tracker pro bakalářské studenty FSI: body, zápočty, zkoušky a kredity na jednom místě. Jsi tu poprvé?"],T.cs.wel[1],["Tvůj program","Vyber si bakalářský program a, pokud je má, specializaci. Obojí změníš kdykoli v Nastavení."],...T.cs.wel.slice(2)];

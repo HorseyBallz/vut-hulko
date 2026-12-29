@@ -17,9 +17,10 @@ const calm=()=>root.dataset.perf==="low"||matchMedia("(prefers-reduced-motion: r
 const isOff=()=>{try{return(localStorage.getItem("fit-xmas-off")||"").split(" ").includes("newyear")}catch(e){return false}};
 let seen=false;try{seen=!off&&localStorage.getItem(SEEN)==="1"}catch(e){}
 
-/* the ticking: off until the speaker button turns it on (students open this in lectures). Everything is made here, because the sites'
+/* the ticking: off on every visit until the speaker button turns it on, and never remembered: a site left ticking at home must not start
+   in a lecture. Everything is made here, because the sites'
    CSP lets no outside file in. One engine for every card on the page, so two cards never tick twice */
-const AC=window.AudioContext||window.webkitAudioContext,SND="hulko-ny-sound";
+const AC=window.AudioContext||window.webkitAudioContext;
 // fewer parts, louder ticks: [from, to] seconds left and the peak in dBFS at each end, so it also creeps up inside a stage
 const LOUD={4:[172800,86400,-31,-28],3:[86400,3600,-26,-22.5],2:[3600,60,-21,-17.5],1:[59,11,-16,-13],ten:[10,1,-11,-8]};
 const loud=(s,n)=>{const [a,b,x,y]=LOUD[s<=10?"ten":n];return 10**((x+(y-x)*Math.min(1,Math.max(0,(a-s)/(a-b))))/20)};
@@ -43,9 +44,9 @@ function bell(x,out,at){
     g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(v*p,at+.012);g.gain.exponentialRampToValueAtTime(1e-5,at+d);
     o.connect(g);g.connect(out);o.start(at);o.stop(at+d)}
 }
-let want=false,ctx=null,out=null,heard=-1;try{want=localStorage.getItem(SND)==="1"}catch(e){}
+let want=false,ctx=null,out=null,heard=-1;
 const may=()=>want&&cards.length>0&&!document.hidden&&now()<END,live=()=>!!out&&ctx.state==="running";
-// the button says on only while sound really runs: a remembered choice that still waits for a gesture looks off, and a click then starts it
+// the button says on only while sound really runs: if the browser holds it back, it looks off and a click starts it
 function buttons(){
   const on=String(live()),l=tx().snd;
   for(const c of cards){const b=c.querySelector(".ny-snd");if(!b)continue;
@@ -58,14 +59,14 @@ function wake(){
     // the state also changes by itself: a phone call makes it "interrupted" on iOS, and may bring it back after the sound was turned off
     if(!ctx){ctx=new AC();ctx.onstatechange=()=>{if(!out&&ctx.state==="running")rest();buttons()}}
     if(!out){out=ctx.createGain();out.connect(ctx.destination)}
-    Promise.resolve(ctx.resume()).catch(()=>{}); // refused: the next gesture tries again
+    Promise.resolve(ctx.resume()).catch(()=>{}); // refused: the button looks off, and a click tries again
   }catch(e){}
   buttons();
 }
 const rest=()=>{Promise.resolve(ctx.suspend()).catch(()=>{})};
 function hush(){if(!out)return;out.disconnect();out=null;rest();buttons()}
 function flip(e){
-  e.stopPropagation();want=!live();try{want?localStorage.setItem(SND,"1"):localStorage.removeItem(SND)}catch(e){}
+  e.stopPropagation();want=!live();
   want?wake():hush();
 }
 // paint() calls this all the time; it makes one sound per second, and none for a second that is already partly over (a tab coming back)
@@ -76,11 +77,6 @@ function sound(s,n){
   if(!live()||document.hidden||s-(END-now())/1e3>.3)return;
   try{const at=ctx.currentTime+.01;s?strike(ctx,out,at,s,n):bell(ctx,out,at)}catch(e){} // the clock goes on whatever the sound does
 }
-// browsers start sound only on a gesture; for a finger that is the lift, not the touch. The speaker button answers for itself
-if(AC)for(const ev of ["pointerdown","pointerup","keydown"])addEventListener(ev,e=>{
-  if(live()||!may()||e.target.closest?.(".ny-snd"))return;
-  const u=navigator.userActivation;if(!u||u.isActive)wake();
-},true);
 
 /* the card: on a tracker's entry screen and above its first box; on the main site a band across the top */
 const pine=(x,y,h)=>`<path d="M${x} ${y-h}l${.26*h} ${.38*h}h-${.12*h}l${.24*h} ${.34*h}h-${.12*h}l${.32*h} ${.28*h}h-${1.16*h}l${.32*h}-${.28*h}h-${.12*h}l${.24*h}-${.34*h}h-${.12*h}z"/>`;
@@ -126,8 +122,8 @@ function paint(){
     c.style.setProperty("--ny-f",f.toFixed(2)); // in steps of .01: the card is repainted now and then, not every second
     if(done)continue;
     for(const u of c.querySelectorAll(".ny-u")){const k=u.dataset.u,on=show.includes(k);
-      u.classList.toggle("ny-gone",!on);if(!on)continue; // it leaves with its last number on; in the last hour the seconds only beat, a slide would blank them at the peak
-      put(u.querySelector("b"),k===show[0]?String(v[k]):two(v[k]),k!=="s"||s>=3600);put(u.querySelector("em"),t[k][form(v[k])])}
+      u.classList.toggle("ny-gone",!on);if(!on)continue; // it leaves with its last number on; once the seconds beat they don't slide, which would blank them at the peak
+      put(u.querySelector("b"),k===show[0]?String(v[k]):two(v[k]),k!=="s"||!f);put(u.querySelector("em"),t[k][form(v[k])])}
     const say=t.k+" "+(last?t.s[2]:show.filter(k=>k!=="s").map(k=>v[k]+" "+t[k][form(v[k])]).join(" ")),cd=c.querySelector(".ny-cd");
     if(cd.getAttribute("aria-label")!==say)cd.setAttribute("aria-label",say);
     c.style.setProperty("--ny-h",hue);

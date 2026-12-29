@@ -43,9 +43,9 @@ function bell(x,out,at){
     g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(v*p,at+.012);g.gain.exponentialRampToValueAtTime(1e-5,at+d);
     o.connect(g);g.connect(out);o.start(at);o.stop(at+d)}
 }
-// "six, seven, six, seven": a voice made for Hulko, timed to the hands (its vowels fall where the digits land). Without the file only the chord plays
+// "six, seven": a voice made for Hulko, timed to the hands (its vowels fall where the digits land). Without the file only the chord plays
 const VOICE="/js/six-seven.mp3";let voice=null;
-const load=()=>voice=voice||fetch(VOICE).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((y,n)=>{const p=ctx.decodeAudioData(b,y,n);if(p)p.catch(n)})).catch(()=>{voice=null});
+const load=()=>voice=voice||fetch(VOICE,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((y,n)=>{const p=ctx.decodeAudioData(b,y,n);if(p)p.catch(n)})).catch(()=>{voice=null});
 let want=false,ctx=null,out=null,heard=-1;
 const may=()=>want&&cards.length>0&&!document.hidden&&(now()<END||!!over),live=()=>!!out&&ctx.state==="running";
 // the button says on only while sound really runs: if the browser holds it back, it looks off and a click starts it
@@ -89,7 +89,7 @@ async function cheer(o,t0,still){
     const p=(performance.now()-t0)/1e3,at=ctx.currentTime+.01;
     if(still)return p<2&&bell(ctx,out,at);
     if(v&&p<v.duration){const k=ctx.createBufferSource();k.buffer=v;k.connect(out);k.start(at,p)}
-    if(p<6)bell(ctx,out,at+Math.max(0,3.75-p));
+    if(p<4.5)bell(ctx,out,at+Math.max(0,2.25-p));
   }catch(e){}
 }
 

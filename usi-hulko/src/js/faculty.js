@@ -2,6 +2,7 @@
    Rules and numbers come from core.js (sem1(), total(), YEAR_MIN, YEAR_MAX, RESIT2, the PV groups); keep the two in step.
    Texts that name the programme or its numbers are getters at the end, so they follow the programme picked */
 Object.assign(T.en,{
+  gateWhat:"Free tracker for master's students at ÚSI VUT Brno: your points, course credits, exams and credits in one place.",
   gateNote:"Unofficial student tool. Not made or run by VUT or ÚSI.",
   logoAlt:"Brno University of Technology, Institute of Forensic Engineering",
   noteY:`Every year needs ${YEAR_MIN} credits by the end of the summer exam period. Winter and summer count together; recognised courses don't.`,
@@ -21,6 +22,7 @@ Object.assign(T.en,{
 });
 T.en.wel=[["Welcome to Hulko","A tracker for ÚSI master's students: your points, course credits, exams and credits in one place. Is this your first time here?"],T.en.wel[1],["Your programme","Pick your master's programme and, if it has them, your specialisation. You can change both any time in Settings."],...T.en.wel.slice(2)];
 Object.assign(T.sk,{
+  gateWhat:"Bezplatný tracker pre magisterských študentov ÚSI VUT v Brne: body, zápočty, skúšky a kredity na jednom mieste.",
   gateNote:"Neoficiálny študentský nástroj. Nevytvorilo ani neprevádzkuje VUT ani ÚSI.",
   logoAlt:"Vysoké učení technické v Brně, Ústav soudního inženýrství",
   noteY:`Každý ročník potrebuje ${YEAR_MIN} kreditov do konca letného skúškového obdobia. Zimný a letný semester sa sčítavajú; uznané predmety nie.`,
@@ -40,6 +42,7 @@ Object.assign(T.sk,{
 });
 T.sk.wel=[["Vitaj v Hulkovi","Tracker pre magisterských študentov ÚSI: body, zápočty, skúšky a kredity na jednom mieste. Si tu prvýkrát?"],T.sk.wel[1],["Tvoj program","Vyber si magisterský program a, ak ich má, špecializáciu. Oboje zmeníš kedykoľvek v Nastaveniach."],...T.sk.wel.slice(2)];
 Object.assign(T.cs,{
+  gateWhat:"Bezplatný tracker pro magisterské studenty ÚSI VUT v Brně: body, zápočty, zkoušky a kredity na jednom místě.",
   gateNote:"Neoficiální studentský nástroj. Nevytvořilo ani neprovozuje VUT ani ÚSI.",
   logoAlt:"Vysoké učení technické v Brně, Ústav soudního inženýrství",
   noteY:`Každý ročník potřebuje ${YEAR_MIN} kreditů do konce letního zkouškového období. Zimní a letní semestr se sčítají; uznané předměty ne.`,

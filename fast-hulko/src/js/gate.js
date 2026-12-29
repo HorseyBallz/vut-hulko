@@ -82,7 +82,7 @@ function renderGate(){
   // Settings → Open the tracker: a plain button with a lock (default), slide right or slide left
   i.classList.toggle("rtl",m==="l");i.classList.toggle("tap",m==="tap");i.setAttribute("role",m==="tap"?"button":"slider");
   for(const [k,v] of [["aria-valuemin",0],["aria-valuemax",100],["aria-valuenow",0]])m==="tap"?i.removeAttribute(k):i.setAttribute(k,v);
-  document.getElementById("g-txt").textContent=go;i.setAttribute("aria-label",go);document.getElementById("g-note").textContent=t.gateNote;document.getElementById("g-hometxt").textContent=t.homeBtn;
+  document.getElementById("g-txt").textContent=go;i.setAttribute("aria-label",go);document.getElementById("g-what").textContent=t.gateWhat;document.getElementById("g-note").textContent=t.gateNote;document.getElementById("g-hometxt").textContent=t.homeBtn;
   // the first page says which version you are using (an older one says it in its own banner, versions/shim.js)
   document.getElementById("g-ver").textContent=`Hulko ${APP_VER}`+(CODENAMES[parseInt(APP_VER,10)]?` · ${CODENAMES[parseInt(APP_VER,10)].n}`:"");
   {const g=document.getElementById("logo3");setLogo(g);g.alt=t.logoAlt;snapSoon()}

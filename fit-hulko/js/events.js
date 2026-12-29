@@ -345,7 +345,7 @@ document.addEventListener("click",e=>{
   if(b.dataset.pick){pickTo(b.dataset.pick,document.activeElement===b);return}
   if(b.dataset.year||b.dataset.half){const c=cur();toSlot((b.dataset.year||c[0])+(b.dataset.half||c[1]));return}
   // retake keeps a copy of the first attempt, so "Undo" (toast now, or the button on the moved card later) can put it back
-  if(b.dataset.retake){const c=b.dataset.retake,r=cs(c);r.prev={taken:r.taken,status:r.status,auto:r.auto,pts:r.pts,extra:r.extra,exam:r.exam,examDate:r.examDate,due:r.due,plan:r.plan,reg:r.reg};
+  if(b.dataset.retake){const c=b.dataset.retake,r=cs(c);if(r.status!=="failed"||r.enroll===2)return;r.prev={taken:r.taken,status:r.status,auto:r.auto,pts:r.pts,extra:r.extra,exam:r.exam,examDate:r.examDate,due:r.due,plan:r.plan,reg:r.reg};
     logIt({c,f:"retake",b:SLOTS[SLOTS.indexOf(r.taken)+2]});
     r.taken=SLOTS[SLOTS.indexOf(r.taken)+2];r.enroll=2;r.status="planned";r.exam=["","",""];r.examDate=["","",""];r.pts={};r.extra=[];r.due={};delete r.auto;delete r.plan;delete r.reg;glide(c);changed();
     undoToast(L().movedTo(c,slotName(r.taken)),()=>unretake(c,false));return}

@@ -1,7 +1,7 @@
 /* ---------- App version: the newest entry of the version log (data auto-saves do not count) ---------- */
 // like an app release: small fixes go into the current version, a new feature set gets the next number (3.5 → 3.6),
 // a big change starts a new major (3.x → 4.0)
-const APP_VER="5.1.13",APP_DATE="2026-12-28";
+const APP_VER="5.1.14",APP_DATE="2026-12-29";
 // every major version is named after a Brno landmark, the way macOS versions are named after places in California:
 // its x.0 opens with the name in big letters, and the updates after it (x.1, x.2 …) wear the same colours, quieter
 const CODENAMES={5:{n:"Tugendhat",why:["Named after Villa Tugendhat in Brno's Černá Pole, the functionalist house by Mies van der Rohe, because version 5 is about order and clarity: a calmer, more official look, with the fun kept in its own mode.","Pomenovaná podľa vily Tugendhat v brnianskych Černých Poliach, funkcionalistického domu od Miesa van der Rohe, lebo verzia 5 je o poriadku a jasnosti: pokojnejší, oficiálnejší vzhľad a zábava v samostatnom režime."]},4:{n:"Orloj",why:["Named after the astronomical clock on Brno's Freedom Square, because version 4 is all about time: exam dates, deadlines and countdowns.","Pomenovaná podľa orloja na náměstí Svobody v Brne, lebo verzia 4 je celá o čase: termíny skúšok, odovzdania a odpočty."]}};
@@ -11,6 +11,16 @@ const codeOf=e=>CODENAMES[parseInt(e.v,10)];
    v = version; major = a major update (glows in the list and opens with its codename); n / i / f = new / improved /
    fixed, each item [English, Slovak] */
 const CHANGELOG=[
+ {v:"5.1.14",d:"2026-12-29",t:["New Year countdown","Odpočítavanie do nového roka","Odpočet do nového roku"],
+  n:[["A live countdown to 2027 from 30 December, with fireworks at midnight. It beats harder as midnight comes closer, and the speaker button adds ticking. Turn it off in Settings → Appearance → Christmas","Živé odpočítavanie do roku 2027 od 30. decembra, o polnoci s ohňostrojom. Čím bližšie je polnoc, tým silnejšie pulzuje, a tlačidlo s reproduktorom pridá tikanie. Vypneš ho v Nastavenia → Zobrazenie → Vianoce","Živý odpočet do roku 2027 od 30. prosince, o půlnoci s ohňostrojem. Čím blíž je půlnoc, tím silněji pulzuje, a tlačítko s reproduktorem přidá tikání. Vypneš ho v Nastavení → Zobrazení → Vánoce"]],
+  f:[["On a phone, Version history shows its notes again","Na telefóne História verzií znova ukazuje svoje poznámky","Na telefonu Historie verzí znovu ukazuje svoje poznámky"],
+     ["Messages with Undo show above Settings and fit a phone's screen","Správy s tlačidlom Späť sú nad Nastaveniami a zmestia sa na telefón","Zprávy s tlačítkem Zpět jsou nad Nastavením a vejdou se na telefon"],
+     ["A long link in a note no longer makes the page scroll sideways","Dlhý odkaz v poznámke už neposúva stránku do strany","Dlouhý odkaz v poznámce už neposouvá stránku do strany"],
+     ["A double click on Retake no longer moves the course two years ahead or deletes the first attempt","Dvojklik na opakovanie už neposunie predmet o dva roky ani nezmaže prvý pokus","Dvojklik na opakování už neposune předmět o dva roky ani nesmaže první pokus"],
+     ["Picking a later year in the setup sets the right courses as in progress","Výber vyššieho ročníka na začiatku označí ako prebiehajúce správne predmety","Výběr vyššího ročníku na začátku označí jako probíhající správné předměty"],
+     ["When the browser refuses to save, Hulko says so and offers a backup","Keď prehliadač odmietne ukladať, Hulko to povie a odporučí zálohu","Když prohlížeč odmítne ukládat, Hulko to řekne a doporučí zálohu"],
+     ["Decimal points that add up to 50 pass, and an exam score above the maximum is ignored","Desatinné body, ktoré dajú spolu 50, stačia a body zo skúšky nad maximum sa nerátajú","Desetinné body, které dají dohromady 50, stačí a body ze zkoušky nad maximum se nepočítají"],
+     ["A damaged backup or calendar file can no longer block Hulko","Poškodená záloha alebo súbor kalendára už nezablokuje Hulko","Poškozená záloha nebo soubor kalendáře už nezablokuje Hulko"]]},
  {v:"5.1.13",d:"2026-12-28",t:["Clear in the dark","Jasná aj v tme"],
   i:[["The Hulko icon on the iPhone Home Screen and in the Mac Dock suits light and dark icons. To get it, add Hulko again, but turn on sync or export your data first: removing the old app can delete its data","Ikona Hulka na ploche iPhonu a v Docku na Macu ladí so svetlými aj tmavými ikonami. Ak ju chceš, pridaj si Hulko znova, ale najprv zapni synchronizáciu alebo si exportuj údaje: s odstránenou aplikáciou sa môžu zmazať"]]},
  {v:"5.1.12",d:"2026-12-27",t:["Post-Christmas update","Povianočná aktualizácia"],

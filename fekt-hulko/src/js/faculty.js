@@ -4,6 +4,7 @@
    compulsory or enrolled PV course failed on its repeated enrolment ends the study, 6 second resits for the whole study.
    Texts that name the programme or its numbers are getters at the end, so they follow the programme picked */
 Object.assign(T.en,{
+  gateWhat:"Free tracker for bachelor's students at FEKT VUT Brno: your points, course credits, exams and credits in one place.",
   gateNote:"Unofficial student tool. Not made or run by VUT or FEKT.",
   logoAlt:"Brno University of Technology, Faculty of Electrical Engineering and Communication",
   noteY:`Every year needs ${YEAR_MIN} credits by the end of the summer exam period. Winter and summer count together; recognised courses don't.`,
@@ -23,6 +24,7 @@ Object.assign(T.en,{
 });
 T.en.wel=[["Welcome to Hulko","A tracker for FEKT bachelor's students: your points, course credits, exams and credits in one place. Is this your first time here?"],T.en.wel[1],["Your programme","Pick your bachelor's programme and, if it has them, your specialisation. You can change both any time in Settings."],...T.en.wel.slice(2)];
 Object.assign(T.sk,{
+  gateWhat:"Bezplatný tracker pre bakalárskych študentov FEKT VUT v Brne: body, zápočty, skúšky a kredity na jednom mieste.",
   gateNote:"Neoficiálny študentský nástroj. Nevytvorilo ani neprevádzkuje VUT ani FEKT.",
   logoAlt:"Vysoké učení technické v Brně, Fakulta elektrotechniky a komunikačních technologií",
   noteY:`Každý ročník potrebuje ${YEAR_MIN} kreditov do konca letného skúškového obdobia. Zimný a letný semester sa sčítavajú; uznané predmety nie.`,
@@ -42,6 +44,7 @@ Object.assign(T.sk,{
 });
 T.sk.wel=[["Vitaj v Hulkovi","Tracker pre bakalárskych študentov FEKT: body, zápočty, skúšky a kredity na jednom mieste. Si tu prvýkrát?"],T.sk.wel[1],["Tvoj program","Vyber si bakalársky program a, ak ich má, špecializáciu. Oboje zmeníš kedykoľvek v Nastaveniach."],...T.sk.wel.slice(2)];
 Object.assign(T.cs,{
+  gateWhat:"Bezplatný tracker pro bakalářské studenty FEKT VUT v Brně: body, zápočty, zkoušky a kredity na jednom místě.",
   gateNote:"Neoficiální studentský nástroj. Nevytvořilo ani neprovozuje VUT ani FEKT.",
   logoAlt:"Vysoké učení technické v Brně, Fakulta elektrotechniky a komunikačních technologií",
   noteY:`Každý ročník potřebuje ${YEAR_MIN} kreditů do konce letního zkouškového období. Zimní a letní semestr se sčítají; uznané předměty ne.`,

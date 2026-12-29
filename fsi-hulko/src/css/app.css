@@ -422,6 +422,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 .ghome:hover{color:var(--ink);background:var(--blue-soft)}
 .ghome:hover svg{transform:translateX(-2px)}
 .gnote{margin:0;max-width:320px;text-align:center;font-size:13px;color:var(--muted)}
+.gwhat{color:var(--ink);font-size:14px;text-wrap:balance}
 @media (prefers-reduced-motion:no-preference){.secret.nope{animation:shake .4s}}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 .brand p{margin:0;color:var(--muted);font-size:13px}

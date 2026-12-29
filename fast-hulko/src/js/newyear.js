@@ -137,12 +137,19 @@ function paint(){
   }
 }
 
-/* the two hands of the "six, seven" gesture: palms up, seen from the front, weighing the two numbers. One hand is drawn, the CSS mirrors the other.
-   The fingers are thick round lines, first in the outline's colour and wider, then in yellow, so palm and fingers get one outline around them */
+/* the two hands of the "six, seven" gesture: open palms like in an inked comic, grey skin, hard white light and brush-thick creases.
+   One hand is drawn, the CSS mirrors the other */
 const HAND=(()=>{
-  const limbs=(c,k)=>["19M96 80Q58 74 42 38","19M84 90Q42 84 20 52","18M80 102Q38 104 9 77","17M84 114Q46 122 16 105","21M130 88Q134 62 120 38"].map(l=>`<path stroke="${c}" stroke-width="${+l.slice(0,2)+k}" d="${l.slice(2)}"/>`).join("");
-  const palm='d="M92 72Q74 84 76 106Q84 130 122 140L164 118Q160 88 136 74Q112 64 92 72Z"',cuff='d="M119 144L169 121"',ink="#5a2a0c",skin="#ffcb3d";
-  return `<i><svg viewBox="-6 22 200 174"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path fill="#d93a5e" stroke="${ink}" stroke-width="5" d="M122 142L168 122L190 172Q166 190 142 190Z"/><path stroke="${ink}" stroke-width="27" ${cuff}/><path stroke="#f3f8ff" stroke-width="18" ${cuff}/>${limbs(ink,9)}<path fill="${ink}" stroke="${ink}" stroke-width="9" ${palm}/>${limbs(skin,0)}<path fill="${skin}" ${palm}/><ellipse cx="112" cy="101" rx="26" ry="14" fill="#f6b534" transform="rotate(10 112 101)"/><path stroke="#b86a12" stroke-width="4" d="M116 82Q142 88 142 116"/></g></svg></i>`;
+  const ink="#0d070f",skin="#978c9c",d=(c,p)=>`<path fill="${c}" d="${p}"/>`;
+  return `<i><svg viewBox="-24 40 250 274"><g stroke="${ink}" stroke-width="9" stroke-linejoin="round">${d("#ff1463","M72 262Q128 274 184 262L190 274L186 284L194 292L182 296L186 304Q130 312 74 304L80 296L66 290L76 282Z")}`
+    // the fingers from the little one on, each with its own outline, then the palm with the thumb
+    +["M160 176Q166 148 180 122Q186 104 198 100Q214 100 216 114Q216 128 208 144Q202 162 200 184Z", "M124 168Q128 130 138 102Q142 74 158 62Q176 56 184 70Q188 84 178 108Q170 136 168 172Z", "M84 166Q84 128 88 98Q86 66 98 52Q114 42 126 54Q134 68 130 96Q130 130 130 168Z", "M52 174Q46 138 40 112Q32 82 40 66Q54 54 68 66Q78 78 82 108Q88 138 94 168Z"].map(p=>d(skin,p)).join("")
+    +d(skin,"M54 162Q92 150 130 152Q172 154 200 176Q206 206 190 230Q178 246 172 266L84 266Q76 250 56 238Q28 220 12 196Q-6 172 -12 146Q-18 124 -4 118Q12 114 20 134Q30 156 50 166Z")+"</g>"
+    // no ink where fingers and palm meet; the shadow side, the light and the creases
+    +d(skin,"M56 146L92 140L132 142L168 146L200 160L198 190L58 184Z")
+    +d("#6f6478","M46 118Q52 144 58 170L67 166Q61 138 46 118ZM91 104Q89 132 90 160L98 160Q95 128 91 104ZM140 110Q133 138 130 164L138 164Q139 134 140 110ZM181 128Q170 152 166 172L174 172Q177 152 181 128ZM118 214Q134 236 133 262L149 262Q149 248 138 232Z")
+    +d("#fdf3f9","M-6 128Q4 126 8 142Q14 158 26 170Q12 168 4 156Q-6 142 -6 128ZM22 190Q50 176 78 194Q106 214 112 246Q112 258 104 260Q92 262 86 250Q78 238 60 228Q34 212 22 190ZM194 192Q198 212 184 228Q172 242 166 258Q152 262 144 252Q138 238 150 220Q168 200 194 192ZM84 170Q120 158 156 166Q178 170 188 182Q170 188 150 186Q114 182 84 170ZM52 146Q62 136 78 136L83 150Q70 150 58 158ZM94 134Q108 126 122 132L123 146Q108 140 94 148ZM138 138Q150 132 163 138L160 150Q148 146 136 150ZM176 150Q188 146 198 154L196 164Q184 158 173 162ZM100 60Q111 52 119 60Q123 72 119 84Q112 66 100 60ZM162 70Q173 66 176 76Q177 86 171 96Q169 78 162 70ZM44 74Q54 66 62 74Q68 84 67 96Q58 78 44 74ZM200 108Q209 106 210 114Q210 124 204 132Q205 116 200 108Z")
+    +d(ink,"M42 182Q86 176 116 212Q132 238 126 262Q122 262 121 258Q122 238 106 218Q82 190 42 182ZM192 184Q160 198 124 192Q94 186 76 170Q100 182 126 185Q160 190 192 184ZM190 200Q160 212 144 238Q154 208 190 200ZM36 108Q56 114 80 98Q58 122 36 108ZM86 96Q106 108 132 94Q108 116 86 96ZM137 104Q156 114 181 106Q156 124 137 104ZM178 124Q194 136 212 134Q192 144 178 124ZM50 146Q66 134 88 138Q66 138 50 146ZM92 134Q108 124 126 132Q108 129 92 134ZM136 138Q152 128 168 139Q152 133 136 138ZM174 151Q188 143 202 154Q188 148 174 151ZM-10 146Q0 150 12 140Q2 158 -10 146Z")+"</svg></i>";
 })();
 
 /* midnight: the year rolls over from 2026 to 2027 under fireworks while the hands weigh 6 against 7, the wish takes

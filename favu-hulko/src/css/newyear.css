@@ -64,8 +64,8 @@
 .nyx .nyx-s{margin-top:.6em;font-size:clamp(17px,2.2vw,24px);line-height:1.4;font-weight:500;color:#dce9f8;text-wrap:balance}
 /* the hands and the wish share one place, as tall as the taller of them, so nothing jumps when one follows the other */
 .nyx-m{display:grid;justify-items:center}.nyx-m>*{grid-area:1/1}
-.nyx-h{display:flex;gap:min(4vw,30px);padding-top:min(5vw,3.5vh);pointer-events:none}.nyx-h i{--ny-d:1;width:min(38vw,32vh,240px)}.nyx-h i+i{--ny-d:-1}
-.nyx-h svg{display:block;width:100%;overflow:visible}.nyx-h i+i svg{transform:scaleX(-1)}
+.nyx-h{display:flex;gap:min(4vw,30px);padding-top:min(5vw,3.5vh);pointer-events:none}.nyx-h i{--ny-d:1;width:min(34vw,25vh,210px)}.nyx-h i+i{--ny-d:-1}
+.nyx-h svg{display:block;width:100%;overflow:visible;transform:rotate(-14deg)}.nyx-h i+i svg{transform:scaleX(-1) rotate(-14deg)}
 .nyx-x{position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid rgba(255,255,255,.4);border-radius:50%;background:rgba(3,8,26,.55);color:#fff;cursor:pointer}
 .nyx-x svg{width:20px;height:20px}.nyx-x:focus-visible{outline:3px solid #ffd36b;outline-offset:2px}
 .nyx-out{opacity:0;pointer-events:none}

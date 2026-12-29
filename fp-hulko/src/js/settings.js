@@ -169,6 +169,7 @@ function openWelcome(){
     // slide would freeze it). Each window then grows or shrinks from its old height while its new content fades in, so
     // the windows below glide (year 1's Progress is taller than year 2's, for one) instead of jumping
     if(b.dataset.wy||b.dataset.wh){const c=cur();S.current=(b.dataset.wy||c[0])+(b.dataset.wh||c[1]);if(b.dataset.wy)S.me=+b.dataset.wy;
+      if(!S.welcomed)for(const d of allCourses()){const r=cs(d.c);if(r.enroll===1&&["planned","enrolled"].includes(r.status)&&!r.extra.length&&!r.exam.some(Boolean)&&!Object.values(r.pts).some(v=>v!==""))r.status=r.taken===S.current?"enrolled":"planned"}
       b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));syncSegs();
       clearTimeout(welPage);welPage=setTimeout(()=>glideWins(winsShown(),()=>{render();changed()}),noMotion()?0:330);return}
     if(b.dataset.wwin){const l=lay();l.off[b.dataset.wwin]=!l.off[b.dataset.wwin];S.layout={order:l.order,off:l.off};applyLayoutAnim();changed();b.setAttribute("aria-checked",String(!l.off[b.dataset.wwin]));presetSync();return}
@@ -473,7 +474,7 @@ async function openSync(){
 
 // start a new study after game over: points, courses, history and goals go; the setup stays (language, theme,
 // layout, date settings, timetable), so the welcome is not shown again; Settings → Replay setup brings it back
-const KEEP=["lang","layout","noDates","preciseCd","tt","crView","view","cview","cside","msOpt","upOpt","lay5","quickExit","opener","lockMin"];
+const KEEP=["prog","spec","lang","layout","noDates","preciseCd","tt","crView","view","cview","cside","msOpt","upOpt","lay5","quickExit","opener","lockMin"];
 // all = the box "also reset my settings" was ticked: only the language stays, theme and animations go back to the
 // defaults, fun mode goes off with its parts unpicked (core.js), and the setup guide runs again
 // both also drop the copy from before the last load: deleted for good means Bring back can't restore it

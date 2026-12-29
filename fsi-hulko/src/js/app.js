@@ -27,7 +27,7 @@ function allCourses(){
    What doesn't is dropped; an optional course's code is cut down to letters, digits, - and _ so its points survive */
 const CODE=/^[\p{L}\p{N}][\p{L}\p{N}_-]{0,11}$/u,isObj=o=>!!o&&typeof o==="object"&&!Array.isArray(o);
 // a "__proto__" key in the data would hand its fields to the record unchecked
-const plain=s=>JSON.parse(s,(k,v)=>k==="__proto__"?undefined:v);
+const plain=s=>JSON.parse(s,(k,v)=>["__proto__","toString","valueOf"].includes(k)?undefined:v);
 // one course record, or a part of one (r.prev, r.unfail, r.unpass): only the fields that are there are checked
 function cleanRec(r){
   if(!isObj(r))return null;
@@ -75,7 +75,7 @@ function clean(json){
     const c=e.c.replace(/[^\p{L}\p{N}_-]/gu,"").slice(0,12);
     if(!CODE.test(c)||c in {}||seen.has(c))return false;
     seen.add(c);if(c!==e.c)ren[e.c]=c;e.c=c;
-    if(!SLOTS.includes(e.s))e.s="1W";e.cr=num(e.cr)||0;if(!TYPE.en[e.t])e.t="Cr";if(e.g&&!["A","T","E"].includes(e.g))e.g="E";if(!Number.isInteger(e.id))delete e.id;
+    if(!SLOTS.includes(e.s))e.s="1W";e.cr=num(e.cr)||0;if(!TYPE.en[e.t])e.t="Cr";if((ENDS[st.prog]||{})[c]&&e.id)e.t=ENDS[st.prog][c];if(e.g&&!["A","T","E"].includes(e.g))e.g="E";if(!Number.isInteger(e.id))delete e.id;
     return true});
   const old=isObj(st.courses)?st.courses:{};st.courses={};
   for(const [k,r] of Object.entries(old)){const c=Object.hasOwn(ren,k)?ren[k]:k;
@@ -87,7 +87,7 @@ function clean(json){
 function load(json){
   S=Object.assign(defaults(),clean(json));
 }
-function localSave(){try{localStorage.setItem(LS,JSON.stringify({at:Date.now(),s:S}))}catch(e){}}
+function localSave(){try{localStorage.setItem(LS,JSON.stringify({at:Date.now(),s:S}));return true}catch(e){return false}}
 // another tab (or the installed app next to a browser tab) saved: take its data, so this tab's next save doesn't undo it.
 // Nothing is saved or sent from here (that tab already did); the semester on screen stays
 addEventListener("storage",e=>{
@@ -103,7 +103,8 @@ function localLoad(){try{const r=JSON.parse(localStorage.getItem(LS)||"null");re
 // restart the class each time so "saved" plays its ring-to-dot animation again even when it was already saved
 function setChip(kind,txt){const c=document.getElementById("savechip");c.className="chip";void c.offsetWidth;c.className="chip "+kind;document.getElementById("savetxt").textContent=txt}
 function changed(){
-  localSave();syncSoon();
+  const kept=localSave();syncSoon();
+  if(!kept&&(!artifact||!canPublish)){setChip("err",L().storeErr);return}
   if(!artifact||!canPublish){setChip("saved",L()[canPublish?"local":"readonly"]);return}
   dirty=true;setChip("pending",L().unsaved);
   clearTimeout(timer);timer=setTimeout(publishNow,3000);
@@ -122,7 +123,7 @@ async function publishNow(){
 const num=v=>{const n=parseFloat(String(v).replace(",","."));return isFinite(n)?n:null};
 const fmt=n=>Math.round(n*10)/10;
 const L=()=>T[S.lang];
-const nm=o=>o[S.lang]||o.en;
+const nm=o=>o[S.lang]||o.cs||o.sk||o.en;
 // the browser locale for dates and numbers, and which of a text's [en, sk, cs] forms to show
 const LOC=()=>({sk:"sk-SK",cs:"cs-CZ"})[S.lang]||"en-GB",LI=()=>Math.max(0,["en","sk","cs"].indexOf(S.lang));
 function grade(p){return p>=90?"A":p>=80?"B":p>=70?"C":p>=60?"D":p>=50?"E":"F"}
@@ -151,9 +152,10 @@ function partsOf(d){
   return [...base,...extra];
 }
 let exTyping=null;
+const r6=n=>Math.round(n*1e6)/1e6; // 12.1 + 21.2 + 9.4 + 7.3 is 50, not 49.99999999999999
 function calc(d){
   const r=cs(d.c), parts=partsOf(d);
-  const semPts=parts.reduce((a,p)=>a+(num(p.val)||0),0);
+  const semPts=r6(parts.reduce((a,p)=>a+(num(p.val)||0),0));
   const anyPts=parts.some(p=>num(p.val)!=null);
   const threshold=d.credit!=null?d.credit:(r.credit!=null?r.credit:null);
   const partFails=parts.filter(p=>p.check?!p.done:p.min&&(num(p.val)||0)<p.min);
@@ -163,26 +165,26 @@ function calc(d){
   // with 0 points and the board minimum. It is given as soon as it can't be lost: a test not written yet counts as a zero
   let zeros=0,missing=0,credPts=semPts;
   if(d.zeroMax!=null){const base=parts.filter(p=>!p.custom&&!p.bonus);zeros=base.filter(p=>num(p.val)===0).length;missing=base.filter(p=>num(p.val)==null).length;
-    credPts=base.reduce((a,p)=>a+(num(p.val)||0),0);creditOk=zeros+missing<=d.zeroMax&&(threshold==null||credPts>=threshold)&&!partFails.length}
+    credPts=r6(base.reduce((a,p)=>a+(num(p.val)||0),0));creditOk=zeros+missing<=d.zeroMax&&(threshold==null||credPts>=threshold)&&!partFails.length}
   // course credit out of reach: every regular part is filled in and even the full points of the parts still open
   // (bonus or own extra parts) would not reach the threshold; with zeroMax only the tests count, so once all are written
   const open=parts.filter(p=>num(p.val)==null);
   const creditLost=hasCreditStep&&threshold!=null&&parts.length>0&&(d.zeroMax!=null?!missing&&credPts<threshold
-    :!open.some(p=>!p.bonus&&!p.custom)&&semPts+open.reduce((a,p)=>a+(num(p.max)||0),0)<threshold);
+    :!open.some(p=>!p.bonus&&!p.custom)&&semPts+r6(open.reduce((a,p)=>a+(num(p.max)||0),0))<threshold);
   const exMin=d.exam&&d.exam.min||0;
   // the exam box you are typing in: a score that would fail (the "4" of a "45") counts only once you leave the box
-  const tries=r.exam.map((x,i)=>{const v=num(x);return v!=null&&exTyping===d.c+"|"+i&&!(v>=exMin&&semPts+v>=50)?null:v});
+  const tries=r.exam.map((x,i)=>{const v=num(x);return v!=null&&exTyping===d.c+"|"+i&&!(v>=exMin&&r6(semPts+v)>=50)?null:v});
   const used=tries.filter(x=>x!=null).length;
   const lastExam=[...tries].reverse().find(x=>x!=null);
-  const examOk=lastExam!=null&&lastExam>=exMin;
-  const total=semPts+(d.exam&&examOk?lastExam:0);
+  const examOk=lastExam!=null&&lastExam>=exMin&&!(d.exam&&d.exam.max&&lastExam>d.exam.max);
+  const total=r6(semPts+(d.exam&&examOk?lastExam:0));
   // did the course pass on points? (decides when the "add credits" button appears)
   let passedPts=false;
   if(d.exam) passedPts=examOk&&total>=50&&(d.t!=="Cr+Ex"||creditOk||(threshold==null&&!d.zeroMax&&!d.creditUnknown&&!partFails.length));
   else if(d.t==="ClCr") passedPts=anyPts&&semPts>=50&&!partFails.length;
   else if(d.t==="Cr"&&parts.length) passedPts=creditOk&&threshold!=null;
   // one box per exam term: X = failed attempt, ✓ = passed
-  const marks=tries.map(x=>x==null?"":(x>=exMin&&semPts+x>=50?"ok":"x"));
+  const marks=tries.map(x=>x==null?"":(x>=exMin&&r6(semPts+x)>=50?"ok":"x"));
   const fails=marks.filter(m=>m==="x").length;
     // the last allowed zero puts the course at risk only while a test is still to be written
   const zeroRisk=d.zeroMax!=null&&zeros>0&&(zeros>d.zeroMax||zeros===d.zeroMax&&missing>0);
@@ -220,13 +222,16 @@ function courseShare(d){
 // credits you are on track for: passed credits plus each running course weighted by its share
 const onTrack=list=>list.reduce((a,d)=>a+d.cr*courseShare(d),0);
 // VUT calendar 2026/27 (vut.cz/studenti/predpisy): winter teaching starts 14 Sep 2026, summer teaching 8 Feb 2027; SZŘ art. 4:
-// 13 weeks of teaching, then about 5 weeks of exams. FSI doesn't publish its exam periods on the web, so winter exams are
-// taken as 4 Jan - 5 Feb 2027 and summer exams as 10 May - 11 Jun 2027 (approximate). Later years reuse the same weekdays 364 days later.
-const CAL0={ws:"2026-09-14",wx:"2027-01-04",we:"2027-02-05",ss:"2027-02-08",sx:"2027-05-10",se:"2027-06-11"};
+// 13 weeks of teaching. The exam periods are in FSI dean's decision 6/2026 (vut.cz/uredni-deska/vnitrni-legislativa-fsi): winter
+// 14 - 18 Dec 2026 and 4 Jan - 2 Feb 2027, summer 10 May - 18 Jun 2027. Later years reuse the same weekdays 364 days later.
+const CAL0={ws:"2026-09-14",wx:"2026-12-14",we:"2027-02-02",ss:"2027-02-08",sx:"2027-05-10",se:"2027-06-18"};
+// the final year has its summer exams 10 May - 4 Jun 2027 (theses by 21 May, state exams 7 - 18 Jun)
+const calLast=()=>({se:"2027-06-04"});
 // your year in 2026/27: the one picked in setup (S.me) or the latest with a compulsory course you have started, whichever
 // is later; 0 when neither says. Study year N then falls N - that many years from 2026/27 (before it for years behind you)
 const myYear=()=>Math.max(S.me||0,...allCourses().filter(d=>d.k==="C").map(d=>S.courses[d.c]).filter(r=>r&&r.status!=="planned").map(r=>+r.taken[0]));
-function calOf(y){const o={},me=myYear()||1;for(const k in CAL0)o[k]=Date.parse(CAL0[k]+"T00:00:00")+(y-me)*364*864e5;return o}
+// the final year takes its own dates where its calendar differs (calLast, next to CAL0)
+function calOf(y){const o={},me=myYear()||1,c=y===PG().years&&calLast()?{...CAL0,...calLast()}:CAL0;for(const k in c)o[k]=Date.parse(c[k]+"T00:00:00")+(y-me)*364*864e5;return o}
 // the window the reaper walks: the 1st semester alone, one study year (the minimum is per year), or the whole bachelor's study
 function deadlineWindow(view,slot){
   const Y=PG().years;if(view==="all")return {a:calOf(1).ws,x:calOf(Y).sx,b:calOf(Y).se+864e5};
@@ -465,7 +470,8 @@ function nextStep(d,k,r,vs){
     if(left<=0)return t.retake;
     return left===3?t.exam(need):left===1?t.lastTry(need):t.resits(need,left);
   }
-  if(cc&&k.parts.length){const n=50-k.semPts;return n>0?t.toPass(fmt(n)):t.done(grade(k.semPts))}
+  // a graded course credit needs every part's minimum too (1IN's final test), not only 50 points in all
+  if(cc&&k.parts.length){const n=50-k.semPts,pf=k.partFails[0];return n>0?t.toPass(fmt(n)):pf?(pf.check?t.tick(pf.n):t.part(pf.n,fmt(pf.min-(num(pf.val)||0)))):t.done(grade(k.semPts))}
   if(d.t==="Cr")return k.parts.length&&k.creditOk?t.done(""):t.waitCr;
   return "";
 }
@@ -550,8 +556,9 @@ function courseCard(d){
     }
     if(!lock&&r.status!=="passed"&&!(k.lastExam!=null&&k.examOk&&k.total>=50))h+=whatIf(d,k);
   } else if(cc && k.anyPts){
-    const g=grade(k.semPts);
+    const g=k.partFails.length?"F":grade(k.semPts);
     h+=`<div class="totline"><span>${t.totalLbl}: <b class="mono" data-tw="tot">${fmt(k.semPts)}</b> / 100</span><span>${t.gradeLbl} <span class="grade" data-tw="grade" style="color:var(--g-${g})">${g}</span></span></div>`;
+    if(k.partFails.length)h+=`<div class="verdict warn">${k.partFails.map(p=>`<span>${p.check?t.ns.tick(esc(p.n)):t.partMin(esc(p.n),p.min)}</span>`).join("")}</div>`;
   }
   h+=`<label class="notef"><span>${t.noteLbl}</span><textarea id="nt-${id}" data-note="${id}" rows="2" placeholder="${t.notePh}">${esc(r.note||"")}</textarea></label><p class="notelinks" role="group" id="nl-${id}" aria-label="${t.noteLinks}">${noteLinks(r.note)}</p>`;
   h+=`<div class="row" style="justify-content:space-between">`;
@@ -901,7 +908,7 @@ function creditsHtml(){
   if(fl)vd=["bad",t.crOver(t.overWhy(...fs.over))];
   else if(tgt==null)vd=["info",t.crSemNote(y)];
   else if(P>=tgt)vd=["ok",t.crMet(tgt)];
-  else if(P+G+N<tgt)vd=["bad",t.crCant(tgt,P+G+N)];
+  else if(P+G+N<tgt)vd=v==="year"&&Date.now()<calOf(+y).se?["warn",t.crAdd(tgt,tgt-P-G-N)]:["bad",t.crCant(tgt,P+G+N)];
   else vd=["warn",t.crNeed(tgt-P,G+N)];
   h+=`<div class="verdict ${vd[0]}">${vd[1]}</div>`;
   // am I safe: the credits you could still lose and reach the minimum; a compulsory course on its repeated enrolment
@@ -922,8 +929,9 @@ const avgCut=v=>Math.floor(v*100+1e-9)/100;
 // the compulsory credits of the plan: the common 1st year plus the picked specialisation's courses
 const compCr=()=>allCourses().filter(d=>d.k==="C").reduce((a,d)=>a+d.cr,0);
 // the least the PV groups can give (the cheapest courses of each, or its credits) and what that leaves for optional courses
-const pvMin=()=>pvGroups().reduce((a,g)=>{const cr=allCourses().filter(d=>g.codes.includes(d.c)).map(d=>d.cr),k=catRows(g.slot).filter(r=>g.codes.includes(r[0])).map(r=>r[3]);
-  return a+(g.need.kr||[...cr,...k].sort((x,y)=>x-y).slice(0,g.need.c).reduce((b,x)=>b+x,0))},0);
+const pvMin=(seen=new Set())=>pvGroups().reduce((a,g)=>{const cr=allCourses().filter(d=>g.codes.includes(d.c)).map(d=>d.cr),k=catRows(g.slot).filter(r=>g.codes.includes(r[0])).map(r=>r[3]);
+  return a+Math.max(g.need.kr||[...cr,...k].sort((x,y)=>x-y).slice(0,g.need.c).reduce((b,x)=>b+x,0),
+    allCourses().filter(d=>!seen.has(d.c)&&g.codes.includes(d.c)&&cs(d.c).status!=="failed"&&seen.add(d.c)).reduce((b,d)=>b+d.cr,0))},0);
 const optNeed=()=>hasSpecs()&&!S.spec?0:Math.max(0,total()-compCr()-pvMin());
 // the credits at the end of each year but the last, for the ticks on the whole-study bar
 const yearMarks=()=>Array.from({length:PG().years-1},(_,i)=>60*(i+1));

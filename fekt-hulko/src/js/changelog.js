@@ -2,7 +2,7 @@
 // like an app release: small fixes go into the current version, a new feature set gets the next number (3.5 → 3.6),
 // a big change starts a new major (3.x → 4.0)
 // FEKT has its own version line: it shares the FIT and FSI trackers' code but is a new app, so it starts at 1.0.0
-const APP_VER="1.1.9",APP_DATE="2026-12-28";
+const APP_VER="1.1.10",APP_DATE="2026-12-29";
 // every major version is named after a Brno landmark, the way macOS versions are named after places in California:
 // its x.0 opens with the name in big letters, and the updates after it (x.1, x.2 …) wear the same colours, quieter
 const CODENAMES={1:{n:"Mahen",why:["Named after Brno's Mahen Theatre, in 1882 the first theatre in Europe lit entirely by Edison's electric light, because version 1 is where the FEKT tracker switches on.","Pomenovaná podľa brnianskeho Mahenovho divadla, ktoré v roku 1882 ako prvé divadlo v Európe svietilo celé Edisonovým elektrickým svetlom, lebo verzia 1 je miesto, kde sa tracker pre FEKT zapína."]}};
@@ -12,6 +12,23 @@ const codeOf=e=>CODENAMES[parseInt(e.v,10)];
    v = version; major = a major update (glows in the list and opens with its codename); n / i / f = new / improved /
    fixed, each item [English, Slovak, Czech] */
 const CHANGELOG=[
+ {v:"1.1.10",d:"2026-12-29",t:["After the review","Po kontrole","Po kontrole"],
+  f:[["Points pasted from Studis go to the right rows, and boxes with a condition are left for you to tick","Body vložené zo Studisu idú do správnych riadkov a políčka s podmienkou si odfajkneš ty","Body vložené ze Studisu jdou do správných řádků a políčka s podmínkou si odškrtneš ty"],
+     ["The final year has its own summer exam dates, 3 May to 2 June, and winter exams end on 4 February","Posledný ročník má vlastné letné skúškové, 3. mája až 2. júna, a zimné sa končí 4. februára","Poslední ročník má vlastní letní zkouškové, 3. května až 2. června, a zimní končí 4. února"],
+     ["Courses without an English name show their Czech one","Predmety bez anglického názvu ukážu český","Předměty bez anglického názvu ukážou český"],
+     ["Extra credits from compulsory electives count towards the optional ones","Kredity navyše z povinne voliteľných predmetov sa rátajú medzi voliteľné","Kredity navíc z povinně volitelných předmětů se počítají mezi volitelné"],
+     ["Retaking a course no longer gives back a second resit you already used","Opakovanie predmetu už nevráti druhý opravný termín, ktorý si už minul(a)","Opakování předmětu už nevrátí druhý opravný termín, který jsi už využil(a)"],
+     ["Reset keeps your programme and specialisation","Vymazanie ponechá tvoj program a špecializáciu","Vymazání ponechá tvůj program a specializaci"],
+     ["With too few courses planned, Hulko says how many credits to add instead of that the minimum can't be reached","Keď máš v pláne málo predmetov, Hulko povie, koľko kreditov pridať, a nie že minimum sa nedá dosiahnuť","Když máš v plánu málo předmětů, Hulko řekne, kolik kreditů přidat, a ne že minimum nejde dosáhnout"],
+     ["Exam parts pasted from Studis for one term are added up","Časti skúšky z jedného termínu vložené zo Studisu sa sčítajú","Části zkoušky z jednoho termínu vložené ze Studisu se sečtou"],
+     ["On a phone, Version history shows its notes again","Na telefóne História verzií znova ukazuje svoje poznámky","Na telefonu Historie verzí znovu ukazuje svoje poznámky"],
+     ["Messages with Undo show above Settings and fit a phone's screen","Správy s tlačidlom Späť sú nad Nastaveniami a zmestia sa na telefón","Zprávy s tlačítkem Zpět jsou nad Nastavením a vejdou se na telefon"],
+     ["A long link in a note no longer makes the page scroll sideways","Dlhý odkaz v poznámke už neposúva stránku do strany","Dlouhý odkaz v poznámce už neposouvá stránku do strany"],
+     ["A double click on Retake no longer moves the course two years ahead or deletes the first attempt","Dvojklik na opakovanie už neposunie predmet o dva roky ani nezmaže prvý pokus","Dvojklik na opakování už neposune předmět o dva roky ani nesmaže první pokus"],
+     ["Picking a later year in the setup sets the right courses as in progress","Výber vyššieho ročníka na začiatku označí ako prebiehajúce správne predmety","Výběr vyššího ročníku na začátku označí jako probíhající správné předměty"],
+     ["When the browser refuses to save, Hulko says so and offers a backup","Keď prehliadač odmietne ukladať, Hulko to povie a odporučí zálohu","Když prohlížeč odmítne ukládat, Hulko to řekne a doporučí zálohu"],
+     ["Decimal points that add up to 50 pass, and an exam score above the maximum is ignored","Desatinné body, ktoré dajú spolu 50, stačia a body zo skúšky nad maximum sa nerátajú","Desetinné body, které dají dohromady 50, stačí a body ze zkoušky nad maximum se nepočítají"],
+     ["A damaged backup or calendar file can no longer block Hulko","Poškodená záloha alebo súbor kalendára už nezablokuje Hulko","Poškozená záloha nebo soubor kalendáře už nezablokuje Hulko"]]},
  {v:"1.1.9",d:"2026-12-28",t:["New Year countdown","Odpočítavanie do nového roka","Odpočet do nového roku"],
   n:[["A live countdown to 2027 from 30 December, with fireworks at midnight. Turn it off in Settings → Appearance → Christmas","Živé odpočítavanie do roku 2027 od 30. decembra, o polnoci s ohňostrojom. Vypneš ho v Nastavenia → Zobrazenie → Vianoce","Živý odpočet do roku 2027 od 30. prosince, o půlnoci s ohňostrojem. Vypneš ho v Nastavení → Zobrazení → Vánoce"]]},
  {v:"1.1.8",d:"2026-12-27",t:["Post-Christmas update","Povianočná aktualizácia","Povánoční aktualizace"],

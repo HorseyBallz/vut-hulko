@@ -27,7 +27,7 @@ function allCourses(){
    What doesn't is dropped; an optional course's code is cut down to letters, digits, - and _ so its points survive */
 const CODE=/^[\p{L}\p{N}][\p{L}\p{N}_-]{0,15}$/u,isObj=o=>!!o&&typeof o==="object"&&!Array.isArray(o);
 // a "__proto__" key in the data would hand its fields to the record unchecked
-const plain=s=>JSON.parse(s,(k,v)=>k==="__proto__"?undefined:v);
+const plain=s=>JSON.parse(s,(k,v)=>["__proto__","toString","valueOf"].includes(k)?undefined:v);
 // one course record, or a part of one (r.prev, r.unfail, r.unpass): only the fields that are there are checked
 function cleanRec(r){
   if(!isObj(r))return null;
@@ -87,7 +87,7 @@ function clean(json){
 function load(json){
   S=Object.assign(defaults(),clean(json));
 }
-function localSave(){try{localStorage.setItem(LS,JSON.stringify({at:Date.now(),s:S}))}catch(e){}}
+function localSave(){try{localStorage.setItem(LS,JSON.stringify({at:Date.now(),s:S}));return true}catch(e){return false}}
 // another tab (or the installed app next to a browser tab) saved: take its data, so this tab's next save doesn't undo it.
 // Nothing is saved or sent from here (that tab already did); the semester on screen stays
 addEventListener("storage",e=>{
@@ -103,7 +103,8 @@ function localLoad(){try{const r=JSON.parse(localStorage.getItem(LS)||"null");re
 // restart the class each time so "saved" plays its ring-to-dot animation again even when it was already saved
 function setChip(kind,txt){const c=document.getElementById("savechip");c.className="chip";void c.offsetWidth;c.className="chip "+kind;document.getElementById("savetxt").textContent=txt}
 function changed(){
-  localSave();syncSoon();
+  const kept=localSave();syncSoon();
+  if(!kept&&(!artifact||!canPublish)){setChip("err",L().storeErr);return}
   if(!artifact||!canPublish){setChip("saved",L()[canPublish?"local":"readonly"]);return}
   dirty=true;setChip("pending",L().unsaved);
   clearTimeout(timer);timer=setTimeout(publishNow,3000);
@@ -151,9 +152,10 @@ function partsOf(d){
   return [...base,...extra];
 }
 let exTyping=null;
+const r6=n=>Math.round(n*1e6)/1e6; // 12.1 + 21.2 + 9.4 + 7.3 is 50, not 49.99999999999999
 function calc(d){
   const r=cs(d.c), parts=partsOf(d);
-  const semPts=parts.reduce((a,p)=>a+(num(p.val)||0),0);
+  const semPts=r6(parts.reduce((a,p)=>a+(num(p.val)||0),0));
   const anyPts=parts.some(p=>num(p.val)!=null);
   const threshold=d.credit!=null?d.credit:(r.credit!=null?r.credit:null);
   const partFails=parts.filter(p=>p.check?!p.done:p.min&&(num(p.val)||0)<p.min);
@@ -163,26 +165,26 @@ function calc(d){
   // with 0 points and the board minimum. It is given as soon as it can't be lost: a test not written yet counts as a zero
   let zeros=0,missing=0,credPts=semPts;
   if(d.zeroMax!=null){const base=parts.filter(p=>!p.custom&&!p.bonus);zeros=base.filter(p=>num(p.val)===0).length;missing=base.filter(p=>num(p.val)==null).length;
-    credPts=base.reduce((a,p)=>a+(num(p.val)||0),0);creditOk=zeros+missing<=d.zeroMax&&(threshold==null||credPts>=threshold)&&!partFails.length}
+    credPts=r6(base.reduce((a,p)=>a+(num(p.val)||0),0));creditOk=zeros+missing<=d.zeroMax&&(threshold==null||credPts>=threshold)&&!partFails.length}
   // course credit out of reach: every regular part is filled in and even the full points of the parts still open
   // (bonus or own extra parts) would not reach the threshold; with zeroMax only the tests count, so once all are written
   const open=parts.filter(p=>num(p.val)==null);
   const creditLost=hasCreditStep&&threshold!=null&&parts.length>0&&!d.retry&&(d.zeroMax!=null?!missing&&credPts<threshold
-    :!open.some(p=>!p.bonus&&!p.custom)&&semPts+open.reduce((a,p)=>a+(num(p.max)||0),0)<threshold);
+    :!open.some(p=>!p.bonus&&!p.custom)&&semPts+r6(open.reduce((a,p)=>a+(num(p.max)||0),0))<threshold);
   const exMin=d.exam&&d.exam.min||0;
   // the exam box you are typing in: a score that would fail (the "4" of a "45") counts only once you leave the box
-  const tries=r.exam.map((x,i)=>{const v=num(x);return v!=null&&exTyping===d.c+"|"+i&&!(v>=exMin&&semPts+v>=50)?null:v});
+  const tries=r.exam.map((x,i)=>{const v=num(x);return v!=null&&exTyping===d.c+"|"+i&&!(v>=exMin&&r6(semPts+v)>=50)?null:v});
   const used=tries.filter(x=>x!=null).length;
   const lastExam=[...tries].reverse().find(x=>x!=null);
-  const examOk=lastExam!=null&&lastExam>=exMin;
-  const total=semPts+(d.exam&&examOk?lastExam:0);
+  const examOk=lastExam!=null&&lastExam>=exMin&&!(d.exam&&d.exam.max&&lastExam>d.exam.max);
+  const total=r6(semPts+(d.exam&&examOk?lastExam:0));
   // did the course pass on points? (decides when the "add credits" button appears)
   let passedPts=false;
   if(d.exam) passedPts=examOk&&total>=50&&(d.t!=="Cr+Ex"||creditOk||(threshold==null&&!d.zeroMax&&!d.creditUnknown&&!partFails.length));
   else if(d.t==="ClCr") passedPts=anyPts&&semPts>=50&&!partFails.length;
   else if(d.t==="Cr"&&parts.length) passedPts=creditOk&&threshold!=null;
   // one box per exam term: X = failed attempt, ✓ = passed
-  const marks=tries.map(x=>x==null?"":(x>=exMin&&semPts+x>=50?"ok":"x"));
+  const marks=tries.map(x=>x==null?"":(x>=exMin&&r6(semPts+x)>=50?"ok":"x"));
   const fails=marks.filter(m=>m==="x").length;
     // the last allowed zero puts the course at risk only while a test is still to be written
   const zeroRisk=d.zeroMax!=null&&zeros>0&&(zeros>d.zeroMax||zeros===d.zeroMax&&missing>0);
@@ -925,7 +927,7 @@ function creditsHtml(){
   if(fl)vd=["bad",t.crOver(t.overWhy(...fs.over))];
   else if(tgt==null)vd=["info",t.crSemNote(y)];
   else if(P>=tgt)vd=["ok",t.crMet(tgt)];
-  else if(P+G+N<tgt)vd=["bad",t.crCant(tgt,P+G+N)];
+  else if(P+G+N<tgt)vd=v==="year"&&Date.now()<calOf(+y).se?["warn",t.crAdd(tgt,tgt-P-G-N)]:["bad",t.crCant(tgt,P+G+N)];
   else vd=["warn",t.crNeed(tgt-P,G+N)];
   h+=`<div class="verdict ${vd[0]}">${vd[1]}</div>`;
   // am I safe: the credits you could still lose and reach the minimum; a compulsory course on its repeated enrolment
@@ -948,7 +950,8 @@ const compCr=()=>allCourses().filter(d=>d.k==="C").reduce((a,d)=>a+d.cr,0);
 // the least the PV groups can give (the cheapest courses of each, or its credits) and what that leaves for optional courses;
 // where PV courses fill the total (core.js FILL), what the compulsory courses leave for them
 // (one credit value per course of the group: a course added from the list is still one course, FP UAD's 2-course groups)
-const pvMin=()=>pvGroups().reduce((a,g)=>a+(g.need.kr||Object.values(g.crs).sort((x,y)=>x-y).slice(0,g.need.c).reduce((b,x)=>b+x,0)),0);
+const pvMin=()=>{const seen=new Set();return pvGroups().reduce((a,g)=>a+Math.max(g.need.kr||Object.values(g.crs).sort((x,y)=>x-y).slice(0,g.need.c).reduce((b,x)=>b+x,0),
+  allCourses().filter(d=>!seen.has(d.c)&&inGrp(g,d)&&cs(d.c).status!=="failed"&&seen.add(d.c)).reduce((b,d)=>b+d.cr,0)),0)};
 const optNeed=()=>hasSpecs()&&!S.spec?0:Math.max(0,total()-compCr()-(FILL==="E"?pvMin():0));
 // the credits at the end of each year but the last, for the ticks on the whole-study bar
 const yearMarks=()=>Array.from({length:PG().years-1},(_,i)=>60*(i+1));

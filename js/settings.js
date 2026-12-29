@@ -163,6 +163,7 @@ function openWelcome(){
     // slide would freeze it). Each window then grows or shrinks from its old height while its new content fades in, so
     // the windows below glide (year 1's Progress is taller than year 2's, for one) instead of jumping
     if(b.dataset.wy||b.dataset.wh){const c=cur();S.current=(b.dataset.wy||c[0])+(b.dataset.wh||c[1]);if(b.dataset.wy)S.me=+b.dataset.wy;
+      if(!S.welcomed)for(const d of allCourses()){const r=cs(d.c);if(r.enroll===1&&["planned","enrolled"].includes(r.status)&&!r.extra.length&&!r.exam.some(Boolean)&&!Object.values(r.pts).some(v=>v!==""))r.status=r.taken===S.current?"enrolled":"planned"}
       b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));syncSegs();
       clearTimeout(welPage);welPage=setTimeout(()=>glideWins(winsShown(),()=>{render();changed()}),noMotion()?0:330);return}
     if(b.dataset.wwin){const l=lay();l.off[b.dataset.wwin]=!l.off[b.dataset.wwin];S.layout={order:l.order,off:l.off};applyLayoutAnim();changed();b.setAttribute("aria-checked",String(!l.off[b.dataset.wwin]));presetSync();return}

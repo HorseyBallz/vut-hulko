@@ -529,7 +529,7 @@ function parseTimetable(text){
     const s=st.getHours()*60+st.getMinutes(),en=icsWhen(ev.DTEND),days=[],e=en&&en.getHours()*60+en.getMinutes()>s?en.getHours()*60+en.getMinutes():s+90;
     const rr=Object.fromEntries((ev.RRULE||"").split(";").filter(Boolean).map(x=>x.split("=")));
     if(rr.FREQ==="WEEKLY"){const step=7*(+rr.INTERVAL||1),until=rr.UNTIL?icsWhen(rr.UNTIL):null,count=+rr.COUNT||0;
-      for(let n=0,d=new Date(st);n<(count||40);n++,d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+step)){if(until&&d>until)break;days.push(isoOf(d))}}
+      for(let n=0,d=new Date(st);n<Math.min(count||40,200);n++,d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+step)){if(until&&d>until)break;days.push(isoOf(d))}}
     else days.push(isoOf(st));
     for(const d of days)if(!ev.ex.includes(d))out.push(fin?{c,k,d,s,e,x:1}:{c,k,d,s,e});
   }

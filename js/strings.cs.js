@@ -40,7 +40,7 @@ T.cs=Object.assign({},T.sk,{
   ccNote:"Klasifikovaný zápočet · známku určuje součet ze 100",
   src:"Pravidla ze",fitPage:"stránky předmětu",remove:"Odstranit předmět",
   elCode:"Zkratka",elName:"Název",elCr:"Kr",elType:"Ukončení",
-  saved:"Uloženo",saving:"Ukládám…",unsaved:"Neuložené změny",local:"Uloženo v tomto zařízení",readonly:"Jen pro čtení · uloženo v zařízení",saveErr:"Nepodařilo se uložit · zůstává v zařízení",
+  saved:"Uloženo",saving:"Ukládám…",unsaved:"Neuložené změny",local:"Uloženo v tomto zařízení",readonly:"Jen pro čtení · uloženo v zařízení",saveErr:"Nepodařilo se uložit · zůstává v zařízení",storeErr:"Neuloženo: prohlížeč to odmítl uložit. Stáhni si zálohu.",
   gradesH:"Stupnice hodnocení",yearLbl:"Ročník",semLbl:"Semestr",semCap:{W:"Zimní",S:"Letní"},cvLbl:"Zobrazení předmětů",foldLayD:"Zobrazení předmětů, předvolba a okna",layWinT:"Okna",foldBk:"Záloha a zařízení",foldBkD:"Záložní soubor, jiné zařízení, synchronizace",cv:{grid:"Mřížka",deck:"Balíček",side:"Sloupec"},cvSide:"Strana seznamu",cvLR:{l:"Vlevo",r:"Vpravo"},
   retake:"Opakovat příští rok",dlTrack:(n,t)=>`na dobré cestě k ${n} z ${t} kreditů`,dlLeft:n=>`do konce zkouškového ${n===1?"zbývá 1 den":n<5?`zbývají ${n} dny`:`zbývá ${n} dní`}`,dlBefore:n=>`semestr začíná za ${n} ${n===1?"den":n<5?"dny":"dní"}`,
   dlOver:"tento semestr skončil",dlCaught:"dohání tě, sbírej víc bodů",dlClose:"je těsně před tebou, sbírej body dál",dlStudy:p=>`uplynulo ${p} % času tvého bakalářského studia`,
@@ -153,6 +153,6 @@ T.cs=Object.assign({},T.sk,{
   pinWay:"Zpět se dostaneš v jejím Nastavení přes Späť na najnovšiu.",pinWayOld:"Zpět se dostaneš tlačítkem Späť na najnovšiu dole na obrazovce.",
   upNew:v=>`Vyšlo Hulko ${v}`,upBtn:"Aktualizovat",upGoing:v=>`Aktualizuji na Hulko ${v}…`,upCancel:"Zrušit",upAvail:"Dostupná aktualizace",upTo:v=>`Aktualizovat na ${v}`,upLater:"Aktualizovat můžeš kdykoli v Nastavení → O aplikaci",logNew:v=>`Dostupná aktualizace · ${v}`,
   advT:"Adventní kalendář",advLeft:n=>`Do Štědrého dne ${n===1?"zbývá 1 den":n<5?`zbývají ${n} dny`:`zbývá ${n} dní`}`,advXmas:"Veselé Vánoce!",
-  xmasT:"Vánoce",xmasD:"Sníh, světýlka, čepice a adventní kalendář",xsnow:"Sníh",xlights:"Světýlka",xhat:"Čepice na logu",xadvent:"Adventní kalendář",xadventD:"Otevře se sám jednou denně až do 24."
+  xmasT:"Vánoce",xmasD:"Sníh, světýlka, čepice a adventní kalendář",xsnow:"Sníh",xlights:"Světýlka",xhat:"Čepice na logu",xadvent:"Adventní kalendář",xadventD:"Otevře se sám jednou denně až do 24.",xnewyear:"Odpočet do nového roku",xnewyearD:"Od 30. prosince do 1. ledna, o půlnoci s ohňostrojem"
 });
 TYPE.cs={"Cr+Ex":"Zápočet + zkouška","Ex":"Zkouška","Cr":"Zápočet","ClCr":"Klasifikovaný zápočet"};

@@ -150,6 +150,6 @@ T.cs=Object.assign({},T.sk,{
   pinWay:"Zpět se dostaneš v jejím Nastavení přes Späť na najnovšiu.",pinWayOld:"Zpět se dostaneš tlačítkem Späť na najnovšiu dole na obrazovce.",
   upNew:v=>`Vyšlo Hulko ${v}`,upBtn:"Aktualizovat",upGoing:v=>`Aktualizuji na Hulko ${v}…`,upCancel:"Zrušit",upAvail:"Dostupná aktualizace",upTo:v=>`Aktualizovat na ${v}`,upLater:"Aktualizovat můžeš kdykoli v Nastavení → O aplikaci",logNew:v=>`Dostupná aktualizace · ${v}`,
   advT:"Adventní kalendář",advLeft:n=>`Do Štědrého dne ${n===1?"zbývá 1 den":n<5?`zbývají ${n} dny`:`zbývá ${n} dní`}`,advXmas:"Veselé Vánoce!",
-  xmasT:"Vánoce",xmasD:"Sníh, světýlka, čepice a adventní kalendář",xsnow:"Sníh",xlights:"Světýlka",xhat:"Čepice na logu",xadvent:"Adventní kalendář",xadventD:"Otevře se sám jednou denně až do 24.",xnewyear:"Odpočet do nového roku",xnewyearD:"Od 30. prosince do 1. ledna, o půlnoci s ohňostrojem"
+  xmasT:"Vánoce",xmasD:"Sníh, světýlka, čepice a adventní kalendář",xsnow:"Sníh",xlights:"Světýlka",xhat:"Čepice na logu",xadvent:"Adventní kalendář",xadventD:"Otevře se sám jednou denně až do 24.",xnewyear:"Odpočet do nového roku",xnewyearD:"Od 29. prosince do 1. ledna, o půlnoci s ohňostrojem"
 });
 TYPE.cs={"Cr+Ex":"Zápočet + zkouška","Ex":"Zkouška","Cr":"Zápočet","ClCr":"Klasifikovaný zápočet"};

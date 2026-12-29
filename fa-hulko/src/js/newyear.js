@@ -1,11 +1,11 @@
 /* ---------- New Year 2027: a live countdown and, at midnight, fireworks. One file for the main site and the nine trackers
    (keep the copies the same); css/newyear.css draws it ----------
-   Brno time, wherever the visitor is: it comes up on 30 December at 00:00 with days, hours, minutes and seconds. The days go when
+   Brno time, wherever the visitor is: it comes up on 29 December at 20:00 with days, hours, minutes and seconds. The days go when
    New Year's Eve starts, the hours in the last hour, the minutes in the last minute. All that day the seconds beat, a little harder all
    the time (force). At 0 the year rolls over under fireworks. On 1 January the card keeps the wish, and whoever opens the site then sees the fireworks once.
    ?nye=2026-12-31T23:59:50 runs the clock from that Brno time, to look at any part of it */
 (()=>{
-const START=Date.UTC(2026,11,29,23),END=Date.UTC(2026,11,31,23),STOP=END+864e5,SEEN="hulko-ny2027";
+const START=Date.UTC(2026,11,29,19),END=Date.UTC(2026,11,31,23),STOP=END+864e5,SEEN="hulko-ny2027";
 const from=Date.parse(new URLSearchParams(location.search).get("nye")+"+01:00"),off=isNaN(from)?0:from-Date.now(),now=()=>Date.now()+off;
 const TX={
   en:{k:"2027 starts in",d:["day","days","days"],h:["hour","hours","hours"],m:["minute","minutes","minutes"],s:["second","seconds","seconds"],w:"Happy New Year!",b:"Hulko wishes you all the best in the new year 2027.",again:"Play again",snd:"Sound",x:"Close"},

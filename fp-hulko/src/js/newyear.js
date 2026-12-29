@@ -8,9 +8,9 @@
 const START=Date.UTC(2026,11,29,23),END=Date.UTC(2026,11,31,23),STOP=END+864e5,SEEN="hulko-ny2027";
 const from=Date.parse(new URLSearchParams(location.search).get("nye")+"+01:00"),off=isNaN(from)?0:from-Date.now(),now=()=>Date.now()+off;
 const TX={
-  en:{k:"2027 starts in",d:["day","days","days"],h:["hour","hours","hours"],m:["minute","minutes","minutes"],s:["second","seconds","seconds"],w:"Happy New Year!",b:"Hulko wishes you all the best in the new year 2027.",again:"Play again",snd:"Ticking sound",x:"Close"},
-  sk:{k:"Rok 2027 začne o",d:["deň","dni","dní"],h:["hodina","hodiny","hodín"],m:["minúta","minúty","minút"],s:["sekunda","sekundy","sekúnd"],w:"Šťastný nový rok!",b:"Hulko ti želá všetko najlepšie v novom roku 2027.",again:"Prehrať znova",snd:"Zvuk tikania",x:"Zavrieť"},
-  cs:{k:"Rok 2027 začne za",d:["den","dny","dní"],h:["hodina","hodiny","hodin"],m:["minuta","minuty","minut"],s:["sekunda","sekundy","sekund"],w:"Šťastný nový rok!",b:"Hulko ti přeje všechno nejlepší v novém roce 2027.",again:"Přehrát znovu",snd:"Zvuk tikání",x:"Zavřít"}};
+  en:{k:"2027 starts in",d:["day","days","days"],h:["hour","hours","hours"],m:["minute","minutes","minutes"],s:["second","seconds","seconds"],w:"Happy New Year!",b:"Hulko wishes you all the best in the new year 2027.",again:"Play again",snd:"Sound",x:"Close"},
+  sk:{k:"Rok 2027 začne o",d:["deň","dni","dní"],h:["hodina","hodiny","hodín"],m:["minúta","minúty","minút"],s:["sekunda","sekundy","sekúnd"],w:"Šťastný nový rok!",b:"Hulko ti želá všetko najlepšie v novom roku 2027.",again:"Prehrať znova",snd:"Zvuk",x:"Zavrieť"},
+  cs:{k:"Rok 2027 začne za",d:["den","dny","dní"],h:["hodina","hodiny","hodin"],m:["minuta","minuty","minut"],s:["sekunda","sekundy","sekund"],w:"Šťastný nový rok!",b:"Hulko ti přeje všechno nejlepší v novém roce 2027.",again:"Přehrát znovu",snd:"Zvuk",x:"Zavřít"}};
 const root=document.documentElement,tx=()=>TX[root.lang]||TX.en,form=n=>n===1?0:n>1&&n<5?1:2,two=n=>String(n).padStart(2,"0");
 const calm=()=>root.dataset.perf==="low"||matchMedia("(prefers-reduced-motion: reduce)").matches;
 // the trackers' switch (Settings → Appearance → Christmas) turns all of it off
@@ -18,8 +18,7 @@ const isOff=()=>{try{return(localStorage.getItem("fit-xmas-off")||"").split(" ")
 let seen=false;try{seen=!off&&localStorage.getItem(SEEN)==="1"}catch(e){}
 
 /* the ticking: off on every visit until the speaker button turns it on, and never remembered: a site left ticking at home must not start
-   in a lecture. Everything is made here, because the sites'
-   CSP lets no outside file in. One engine for every card on the page, so two cards never tick twice */
+   in a lecture. All of it is made here but the voice at midnight, which is one small file and is loaded only once the sound is on. One engine for every card on the page, so two cards never tick twice */
 const AC=window.AudioContext||window.webkitAudioContext;
 // fewer parts, louder ticks: [from, to] seconds left and the peak in dBFS at each end, so it also creeps up inside a stage
 const LOUD={4:[172800,86400,-31,-28],3:[86400,3600,-26,-22.5],2:[3600,60,-21,-17.5],1:[59,11,-16,-13],ten:[10,1,-11,-8]};
@@ -37,19 +36,22 @@ function strike(x,out,at,s,n){
   wood=wood||[knock(x,1180),knock(x,930)];
   const k=x.createBufferSource(),g=x.createGain();k.buffer=wood[s%2];g.gain.value=loud(s,n);k.connect(g);g.connect(out);k.start(at);
 }
-// midnight: one soft chord, C G C E; the upper partials of each bell die first
+// with the wish: one soft chord, C G C E; the upper partials of each bell die first
 function bell(x,out,at){
   for(const [f,v] of [[523.25,.08],[783.99,.06],[1046.5,.05],[1318.5,.035]])for(const [k,p,d] of [[1,1,4.5],[2,.35,2.4],[2.76,.18,1.2]]){
     const o=x.createOscillator(),g=x.createGain();o.frequency.value=f*k;
     g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(v*p,at+.012);g.gain.exponentialRampToValueAtTime(1e-5,at+d);
     o.connect(g);g.connect(out);o.start(at);o.stop(at+d)}
 }
+// "six, seven, six, seven": a voice made for Hulko, timed to the hands (its vowels fall where the digits land). Without the file only the chord plays
+const VOICE="/js/six-seven.mp3";let voice=null;
+const load=()=>voice=voice||fetch(VOICE).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((y,n)=>{const p=ctx.decodeAudioData(b,y,n);if(p)p.catch(n)})).catch(()=>{voice=null});
 let want=false,ctx=null,out=null,heard=-1;
-const may=()=>want&&cards.length>0&&!document.hidden&&now()<END,live=()=>!!out&&ctx.state==="running";
+const may=()=>want&&cards.length>0&&!document.hidden&&(now()<END||!!over),live=()=>!!out&&ctx.state==="running";
 // the button says on only while sound really runs: if the browser holds it back, it looks off and a click starts it
 function buttons(){
   const on=String(live()),l=tx().snd;
-  for(const c of cards){const b=c.querySelector(".ny-snd");if(!b)continue;
+  for(const c of over?[...cards,over]:cards){const b=c.querySelector(".ny-snd");if(!b)continue;
     if(b.getAttribute("aria-pressed")!==on)b.setAttribute("aria-pressed",on);if(b.title!==l){b.title=l;b.setAttribute("aria-label",l)}}
 }
 // a new output each time, so the end of a sound that was cut off isn't heard on the way back
@@ -59,6 +61,7 @@ function wake(){
     // the state also changes by itself: a phone call makes it "interrupted" on iOS, and may bring it back after the sound was turned off
     if(!ctx){ctx=new AC();ctx.onstatechange=()=>{if(!out&&ctx.state==="running")rest();buttons()}}
     if(!out){out=ctx.createGain();out.connect(ctx.destination)}
+    load();
     Promise.resolve(ctx.resume()).catch(()=>{}); // refused: the button looks off, and a click tries again
   }catch(e){}
   buttons();
@@ -73,18 +76,31 @@ function flip(e){
 function sound(s,n){
   if(ctx&&!out)wake();
   buttons();if(s===heard)return;heard=s;
-  if(!s)setTimeout(hush,5e3);
+  if(!s)return void setTimeout(()=>{if(!over)hush()},1e3); // the rest is cheer's
   if(!live()||document.hidden||s-(END-now())/1e3>.3)return;
-  try{const at=ctx.currentTime+.01;s?strike(ctx,out,at,s,n):bell(ctx,out,at)}catch(e){} // the clock goes on whatever the sound does
+  try{const at=ctx.currentTime+.01;strike(ctx,out,at,s,n)}catch(e){} // the clock goes on whatever the sound does
+}
+
+// midnight's sound, for the show that began at t0 (performance.now): the voice with the hands, then the chord with the wish; joined late, from where it is
+async function cheer(o,t0,still){
+  if(!may())return;
+  try{
+    wake();const [v]=await Promise.all([load(),ctx.resume()]);if(over!==o||!live())return;
+    const p=(performance.now()-t0)/1e3,at=ctx.currentTime+.01;
+    if(still)return p<2&&bell(ctx,out,at);
+    if(v&&p<v.duration){const k=ctx.createBufferSource();k.buffer=v;k.connect(out);k.start(at,p)}
+    if(p<6)bell(ctx,out,at+Math.max(0,3.75-p));
+  }catch(e){}
 }
 
 /* the card: on a tracker's entry screen and above its first box; on the main site a band across the top */
 const pine=(x,y,h)=>`<path d="M${x} ${y-h}l${.26*h} ${.38*h}h-${.12*h}l${.24*h} ${.34*h}h-${.12*h}l${.32*h} ${.28*h}h-${1.16*h}l${.32*h}-${.28*h}h-${.12*h}l${.24*h}-${.34*h}h-${.12*h}z"/>`;
 const trees=a=>a.map(t=>pine(...t)).join("");
 const HILLS=`<svg class="ny-hills" viewBox="0 0 1600 180" preserveAspectRatio="xMidYMax slice"><g fill="#0c2638">${trees([[180,98,70],[235,92,52],[520,76,88],[585,82,60],[1010,84,64],[1290,90,92],[1350,94,58],[1460,102,46]])}</g><path fill="#a9c4dd" d="M0 100Q260 50 560 80T1100 76T1600 96V180H0z"/><g fill="#081c2b">${trees([[80,148,64],[700,136,56],[760,142,40],[1180,144,70],[1540,152,50]])}</g><path class="ny-front" d="M0 150Q300 110 640 138Q980 166 1240 130Q1500 94 1600 152V181H0z"/></svg>`;
+const SPEAKER=AC?`<button type="button" class="ny-snd" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/><path class="ny-on" d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.5a7.8 7.8 0 0 1 0 11"/><path class="ny-no" d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg></button>`:"";
 const CARD=`<div class="ny-sky" aria-hidden="true"><i class="ny-aur"></i><i class="ny-glow"></i><i class="ny-fw"></i><i class="ny-fw"></i><i class="ny-fw"></i><i class="ny-snow"></i>${HILLS}</div>
 <p class="ny-k"></p><div class="ny-cd" role="timer">${["d","h","m","s"].map(u=>`<span class="ny-u" data-u="${u}" aria-hidden="true">${u==="s"?'<i class="ny-ring"></i>':""}<span class="ny-b"><b></b><em></em></span></span>`).join("")}</div>
-<div class="ny-done"><b aria-hidden="true">2027</b><p></p><button type="button" class="ny-again"></button></div>${AC?`<button type="button" class="ny-snd" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/><path class="ny-on" d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.5a7.8 7.8 0 0 1 0 11"/><path class="ny-no" d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg></button>`:""}`;
+<div class="ny-done"><b aria-hidden="true">2027</b><p></p><button type="button" class="ny-again"></button></div>${SPEAKER}`;
 const MOUNTS=[["#app>header.top","afterend"],["#gate>.gbrand","beforebegin"],["body>main","beforebegin"]];
 let cards=[];
 function mount(){
@@ -159,14 +175,18 @@ function party(){
   if(over)return;
   seen=true;if(!off)try{localStorage.setItem(SEEN,"1")}catch(e){}
   const t=tx(),o=over=document.createElement("div"),still=calm();o.className="nyx"+(still?" nyx-still":"");
-  o.innerHTML=`<canvas aria-hidden="true"></canvas><div class="nyx-in" role="status"></div><button type="button" class="nyx-x" aria-label="${t.x}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`;
-  document.body.append(o);
+  o.innerHTML=`<canvas aria-hidden="true"></canvas><div class="nyx-in" role="status"></div>${SPEAKER}<button type="button" class="nyx-x" aria-label="${t.x}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`;
+  document.body.append(o);buttons();
+  // turned on here, the show starts again, so that the voice is heard from its first word
+  const b=o.querySelector(".ny-snd");if(b)b.addEventListener("click",e=>{flip(e);if(want){close(true);party()}});
   // filled a moment later, so a screen reader hears the wish as news
-  setTimeout(()=>{o.querySelector(".nyx-in").innerHTML=`<p class="nyx-y" aria-hidden="true">202<span><i>6</i><i>7</i></span></p><div class="nyx-m">${still?"":`<div class="nyx-h" aria-hidden="true">${HAND+HAND}</div>`}<div><p class="nyx-w">${t.w}</p><p class="nyx-s">${t.b}</p></div></div>`},60);
+  setTimeout(()=>{if(over===o)cheer(o,performance.now(),still);o.querySelector(".nyx-in").innerHTML=`<p class="nyx-y" aria-hidden="true">202<span><i>6</i><i>7</i></span></p><div class="nyx-m">${still?"":`<div class="nyx-h" aria-hidden="true">${HAND+HAND}</div>`}<div><p class="nyx-w">${t.w}</p><p class="nyx-s">${t.b}</p></div></div>`},60);
   const stop=still?()=>{}:fireworks(o.querySelector("canvas"));
-  const close=()=>{if(over!==o)return;over=null;clearTimeout(timer);removeEventListener("keydown",key,true);o.classList.add("nyx-out");setTimeout(()=>{stop();o.remove()},still?0:700)};
+  const close=cut=>{if(over!==o)return;over=null;if(now()>=END)hush();clearTimeout(timer);removeEventListener("keydown",key,true);
+    if(cut){stop();return o.remove()}
+    o.classList.add("nyx-out");setTimeout(()=>{stop();o.remove()},still?0:700)};
   const key=e=>{if(e.key==="Escape"){e.stopPropagation();close()}},timer=setTimeout(close,16000);
-  addEventListener("keydown",key,true);o.addEventListener("click",close);
+  addEventListener("keydown",key,true);o.addEventListener("click",()=>close());
 }
 function fireworks(cv){
   const g=cv.getContext("2d");if(!g)return()=>{};

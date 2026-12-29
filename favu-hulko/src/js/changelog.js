@@ -2,7 +2,7 @@
 // like an app release: small fixes go into the current version, a new feature set gets the next number (3.5 → 3.6),
 // a big change starts a new major (3.x → 4.0)
 // FaVU has its own version line: it shares the FIT, FSI and FEKT trackers' code but is a new app, so it starts at 1.0.0
-const APP_VER="1.1.7",APP_DATE="2026-12-29";
+const APP_VER="1.1.8",APP_DATE="2026-12-29";
 // every major version is named after a Brno landmark, the way macOS versions are named after places in California:
 // its x.0 opens with the name in big letters, and the updates after it (x.1, x.2 …) wear the same colours, quieter
 const CODENAMES={1:{n:"Dům umění",why:["Named after Brno's House of Arts, the city's gallery for new art since 1911, because version 1 is the FaVU tracker's opening show.","Pomenovaná podľa brnianskeho Domu umenia, mestskej galérie nového umenia od roku 1911, lebo verzia 1 je vernisáž trackera pre FaVU."]}};
@@ -12,6 +12,10 @@ const codeOf=e=>CODENAMES[parseInt(e.v,10)];
    v = version; major = a major update (glows in the list and opens with its codename); n / i / f = new / improved /
    fixed, each item [English, Slovak, Czech] */
 const CHANGELOG=[
+ {v:"1.1.8",d:"2026-12-29",t:["Quicker start","Rýchlejší štart","Rychlejší start"],
+  n:[["The login screen says what the tracker does","Prihlasovacia obrazovka povie, čo tracker robí","Přihlašovací obrazovka řekne, co tracker dělá"]],
+  i:[["The first visit loads a third less data and opens sooner, mostly on slow connections and older devices","Prvá návšteva stiahne o tretinu menej dát a otvorí sa skôr, hlavne na pomalom pripojení a starších zariadeniach","První návštěva stáhne o třetinu méně dat a otevře se dřív, hlavně na pomalém připojení a starších zařízeních"],
+     ["Less work for the device when you type points or switch semesters","Menej práce pre zariadenie, keď píšeš body alebo prepínaš semestre","Méně práce pro zařízení, když píšeš body nebo přepínáš semestry"]]},
  {v:"1.1.7",d:"2026-12-29",t:["After the review","Po kontrole","Po kontrole"],
   f:[["The exam periods follow FaVU's schedule: 7 to 30 June, the final year 17 May to 4 June","Skúškové obdobie je podľa harmonogramu FaVU: 7. až 30. júna, posledný ročník 17. mája až 4. júna","Zkouškové období je podle harmonogramu FaVU: 7. až 30. června, poslední ročník 17. května až 4. června"],
      ["Extra credits from compulsory electives count towards the optional ones","Kredity navyše z povinne voliteľných predmetov sa rátajú medzi voliteľné","Kredity navíc z povinně volitelných předmětů se počítají mezi volitelné"],

@@ -2,7 +2,7 @@
 // like an app release: small fixes go into the current version, a new feature set gets the next number (3.5 → 3.6),
 // a big change starts a new major (3.x → 4.0)
 // FEKT has its own version line: it shares the FIT and FSI trackers' code but is a new app, so it starts at 1.0.0
-const APP_VER="1.1.10",APP_DATE="2026-12-29";
+const APP_VER="1.1.11",APP_DATE="2026-12-29";
 // every major version is named after a Brno landmark, the way macOS versions are named after places in California:
 // its x.0 opens with the name in big letters, and the updates after it (x.1, x.2 …) wear the same colours, quieter
 const CODENAMES={1:{n:"Mahen",why:["Named after Brno's Mahen Theatre, in 1882 the first theatre in Europe lit entirely by Edison's electric light, because version 1 is where the FEKT tracker switches on.","Pomenovaná podľa brnianskeho Mahenovho divadla, ktoré v roku 1882 ako prvé divadlo v Európe svietilo celé Edisonovým elektrickým svetlom, lebo verzia 1 je miesto, kde sa tracker pre FEKT zapína."]}};
@@ -12,6 +12,10 @@ const codeOf=e=>CODENAMES[parseInt(e.v,10)];
    v = version; major = a major update (glows in the list and opens with its codename); n / i / f = new / improved /
    fixed, each item [English, Slovak, Czech] */
 const CHANGELOG=[
+ {v:"1.1.11",d:"2026-12-29",t:["Quicker start","Rýchlejší štart","Rychlejší start"],
+  n:[["The login screen says what the tracker does","Prihlasovacia obrazovka povie, čo tracker robí","Přihlašovací obrazovka řekne, co tracker dělá"]],
+  i:[["The first visit loads a third less data and opens sooner, mostly on slow connections and older devices","Prvá návšteva stiahne o tretinu menej dát a otvorí sa skôr, hlavne na pomalom pripojení a starších zariadeniach","První návštěva stáhne o třetinu méně dat a otevře se dřív, hlavně na pomalém připojení a starších zařízeních"],
+     ["Less work for the device when you type points or switch semesters","Menej práce pre zariadenie, keď píšeš body alebo prepínaš semestre","Méně práce pro zařízení, když píšeš body nebo přepínáš semestry"]]},
  {v:"1.1.10",d:"2026-12-29",t:["After the review","Po kontrole","Po kontrole"],
   f:[["Points pasted from Studis go to the right rows, and boxes with a condition are left for you to tick","Body vložené zo Studisu idú do správnych riadkov a políčka s podmienkou si odfajkneš ty","Body vložené ze Studisu jdou do správných řádků a políčka s podmínkou si odškrtneš ty"],
      ["The final year has its own summer exam dates, 3 May to 2 June, and winter exams end on 4 February","Posledný ročník má vlastné letné skúškové, 3. mája až 2. júna, a zimné sa končí 4. februára","Poslední ročník má vlastní letní zkouškové, 3. května až 2. června, a zimní končí 4. února"],

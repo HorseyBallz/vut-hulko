@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds the FCH tracker (fch.hulko.xyz) into site/: src/ as it is, plus pwa/ (app icons and manifest; images go to img/).
+# Builds the FCH tracker (fch.hulko.xyz) into site/: src/ with its scripts and styles joined, plus pwa/ (app icons and manifest; images go to img/).
 # The code is the FEKT tracker's 1.1.1 (../fekt-hulko/src: FIT's tracker with a programme layer), but FCH has its own version
 # line (1.0.0 Mendel, js/changelog*.js) and look: css/tokens.css (palette, IBM Plex Sans), css/fch.css (loaded last), the mark
 # (js/gate.js SPARK), pwa/ icons. Made by newfac.py; what differs in content: src/js/programmes.js (made by tools/programmes.sh
@@ -11,6 +11,9 @@ S=site
 rm -rf $S; mkdir -p $S/img
 for f in pwa/*; do case $(basename "$f") in *.png|*.svg) cp "$f" $S/img/;; *) cp "$f" $S/;; esac; done
 cp -R src/. $S/
+# one small script and one small stylesheet instead of twenty-odd files (tools/bundle.mjs); the first build fetches esbuild
+[ -d node_modules/esbuild ] || npm ci --no-audit --no-fund
+node tools/bundle.mjs $S
 # what js/version.js asks for (a function on FIT): the newest version, so an open older tracker offers the update
 mkdir -p $S/api
 node -e 'const m=/APP_VER="(\d+\.\d+\.\d+)"/.exec(require("fs").readFileSync(process.argv[1],"utf8"));if(!m)throw Error("no APP_VER");

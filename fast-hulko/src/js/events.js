@@ -148,7 +148,7 @@ function refreshCard(c){
     S.open=S.open||{};if(old.open&&!old.closest(".stage"))S.open[c]=1;
     const was=noMotion()?null:twSnap(old),tmp=document.createElement("div");tmp.innerHTML=old.closest(".stage")?courseCard(d).replace("<details ","<details open "):courseCard(d);const nu=tmp.firstElementChild;old.replaceWith(nu);if(was)twPlay(nu,was);
     const tl=document.querySelector(`.tile[data-pick="${c}"]`);if(tl)tl.outerHTML=courseTile(d);
-    checkMilestones();renderSummary();renderUpNext();renderDates();renderSide();queueMicrotask(syncSegs);alignRows();animateChanges();syncPulses();requestAnimationFrame(syncPulses);
+    checkMilestones();renderSummary();renderUpNext();renderDates();renderSide();queueMicrotask(syncSegs);if(!nu.closest(".stage"))alignRows(nu.closest(".courses"));animateChanges();syncPulses();requestAnimationFrame(syncPulses);
   });
 }
 // typing points: the totals count to their new value, the bar slides and a new grade pops in, instead of jumping

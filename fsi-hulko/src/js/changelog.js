@@ -2,7 +2,7 @@
 // like an app release: small fixes go into the current version, a new feature set gets the next number (3.5 → 3.6),
 // a big change starts a new major (3.x → 4.0)
 // FSI has its own version line: it shares the FIT tracker's code but is a new app, so it starts at 1.0.0
-const APP_VER="1.1.9",APP_DATE="2026-12-29";
+const APP_VER="1.1.10",APP_DATE="2026-12-29";
 // every major version is named after a Brno landmark, the way macOS versions are named after places in California:
 // its x.0 opens with the name in big letters, and the updates after it (x.1, x.2 …) wear the same colours, quieter
 const CODENAMES={1:{n:"Kaplan",why:["Named after Viktor Kaplan, who invented the Kaplan turbine in Brno in 1912 and whose name FSI's fluid engineering institute carries, because version 1 is where the FSI tracker starts turning.","Pomenovaná podľa Viktora Kaplana, ktorý v Brne v roku 1912 vynašiel Kaplanovu turbínu a ktorého meno nesie Odbor fluidního inženýrství na FSI, lebo verzia 1 je miesto, kde sa tracker pre FSI roztáča."]}};
@@ -12,6 +12,10 @@ const codeOf=e=>CODENAMES[parseInt(e.v,10)];
    v = version; major = a major update (glows in the list and opens with its codename); n / i / f = new / improved /
    fixed, each item [English, Slovak] */
 const CHANGELOG=[
+ {v:"1.1.10",d:"2026-12-29",t:["Quicker start","Rýchlejší štart","Rychlejší start"],
+  n:[["The login screen says what the tracker does","Prihlasovacia obrazovka povie, čo tracker robí","Přihlašovací obrazovka řekne, co tracker dělá"]],
+  i:[["The first visit loads a third less data and opens sooner, mostly on slow connections and older devices","Prvá návšteva stiahne o tretinu menej dát a otvorí sa skôr, hlavne na pomalom pripojení a starších zariadeniach","První návštěva stáhne o třetinu méně dat a otevře se dřív, hlavně na pomalém připojení a starších zařízeních"],
+     ["Less work for the device when you type points or switch semesters","Menej práce pre zariadenie, keď píšeš body alebo prepínaš semestre","Méně práce pro zařízení, když píšeš body nebo přepínáš semestry"]]},
  {v:"1.1.9",d:"2026-12-29",t:["After the review","Po kontrole","Po kontrole"],
   f:[["Points pasted from Studis go to the right rows, and boxes with a condition are left for you to tick","Body vložené zo Studisu idú do správnych riadkov a políčka s podmienkou si odfajkneš ty","Body vložené ze Studisu jdou do správných řádků a políčka s podmínkou si odškrtneš ty"],
      ["The exam periods follow the dean's decision: to 2 February, to 18 June, and to 4 June in the final year","Skúškové obdobie je podľa rozhodnutia dekana: do 2. februára, do 18. júna a v poslednom ročníku do 4. júna","Zkouškové období je podle rozhodnutí děkana: do 2. února, do 18. června a v posledním ročníku do 4. června"],

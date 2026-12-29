@@ -949,16 +949,18 @@ function failNote(){const o=fails().over,t=L();return o?`<div class="verdict bad
 const betaBtn=()=>{const e=CHANGELOG.find(x=>x.link),k=LI();if(!e)return"";const l=esc(e.link[1][k]||e.link[1][1]);return`<a class="btn plain logbeta" href="${e.link[0]}" target="_blank" rel="noopener" title="${l}" aria-label="${l}"><span class="betalogo">${HMARK()}<b>Hulko</b><i>BETA</i></span></a>`};
 const reorderLink=key=>S.order&&S.order[key]?` <button type="button" class="linkbtn reord" data-reorder="${key}">↺ ${L().resetOrder}</button>`:"";
 // each row takes the height of its tallest closed card; an open card is measured with its next-step line showing, as it looks closed
-function alignRows(){
-  document.querySelectorAll("#sems .courses").forEach(g=>{
+// inn: one group of cards, when only a card of that group changed
+function alignRows(inn){
+  const all=(inn instanceof Element?[inn]:[...document.querySelectorAll("#sems .courses")]).map(g=>{
     const cols=[...g.children].map(c=>[...c.children]);
     cols.flat().forEach(d=>{d.style.removeProperty("--rowh");d.classList.add("measure")});
-    for(let i=0;i<Math.max(...cols.map(c=>c.length));i++){
-      const row=cols.map(c=>c[i]).filter(Boolean),h=Math.max(...row.map(d=>d.querySelector(":scope>summary").offsetHeight));
-      row.forEach(d=>d.style.setProperty("--rowh",h+"px"));
-    }
-    cols.flat().forEach(d=>d.classList.remove("measure"));
+    return cols;
   });
+  // every height is read before any is set: a read after a write makes the browser lay the page out again, once per row
+  const rows=all.flatMap(cols=>Array.from({length:Math.max(0,...cols.map(c=>c.length))},(_,i)=>cols.map(c=>c[i]).filter(Boolean)));
+  const hs=rows.map(row=>Math.max(...row.map(d=>d.querySelector(":scope>summary").offsetHeight)));
+  rows.forEach((row,i)=>row.forEach(d=>d.style.setProperty("--rowh",hs[i]+"px")));
+  all.flat(2).forEach(d=>d.classList.remove("measure"));
 }
 // FSI's official logo (vut.cz's own SVG): sharp at every pixel density, English or Czech
 function setLogo(img){

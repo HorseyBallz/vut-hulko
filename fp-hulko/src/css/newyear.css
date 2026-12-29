@@ -62,6 +62,10 @@
 .nyx-y span{display:grid;overflow:hidden}.nyx-y i{grid-area:1/1;font-style:normal}.nyx-y i:first-child{visibility:hidden}
 .nyx .nyx-w{margin-top:.1em;font-size:clamp(32px,7vw,76px);line-height:1.1;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
 .nyx .nyx-s{margin-top:.6em;font-size:clamp(17px,2.2vw,24px);line-height:1.4;font-weight:500;color:#dce9f8;text-wrap:balance}
+/* the hands and the wish share one place, as tall as the taller of them, so nothing jumps when one follows the other */
+.nyx-m{display:grid;justify-items:center}.nyx-m>*{grid-area:1/1}
+.nyx-h{display:flex;gap:min(4vw,30px);padding-top:min(5vw,3.5vh);pointer-events:none}.nyx-h i{--ny-d:1;width:min(38vw,32vh,240px)}.nyx-h i+i{--ny-d:-1}
+.nyx-h svg{display:block;width:100%;overflow:visible}.nyx-h i+i svg{transform:scaleX(-1)}
 .nyx-x{position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid rgba(255,255,255,.4);border-radius:50%;background:rgba(3,8,26,.55);color:#fff;cursor:pointer}
 .nyx-x svg{width:20px;height:20px}.nyx-x:focus-visible{outline:3px solid #ffd36b;outline-offset:2px}
 .nyx-out{opacity:0;pointer-events:none}
@@ -73,10 +77,11 @@
   .nyx:not(.nyx-still){animation:nyin .35s ease-out}
   .nyx:not(.nyx-still)::after{content:"";position:absolute;inset:0;background:#fff;pointer-events:none;opacity:0;animation:nyflash .9s ease-out}
   .nyx:not(.nyx-still) .nyx-y{animation:nypop .8s cubic-bezier(.16,1,.3,1)}
-  .nyx:not(.nyx-still) .nyx-y i:first-child{visibility:visible;animation:nyold .8s cubic-bezier(.65,0,.2,1) .7s both}
-  .nyx:not(.nyx-still) .nyx-y i:last-child{animation:nynew .8s cubic-bezier(.65,0,.2,1) .7s both}
-  .nyx:not(.nyx-still) .nyx-w{animation:nyup .8s cubic-bezier(.16,1,.3,1) 1.4s both}
-  .nyx:not(.nyx-still) .nyx-s{animation:nyup .8s cubic-bezier(.16,1,.3,1) 1.8s both}
+  .nyx:not(.nyx-still) .nyx-y i:first-child{visibility:visible;animation:nyold 4s cubic-bezier(.65,0,.2,1) both}
+  .nyx:not(.nyx-still) .nyx-y i:last-child{animation:nynew 4s cubic-bezier(.65,0,.2,1) both}
+  .nyx-h i{animation:nyhand 4s cubic-bezier(.65,0,.2,1) both}
+  .nyx:not(.nyx-still) .nyx-w{animation:nyup .8s cubic-bezier(.16,1,.3,1) 3.75s both}
+  .nyx:not(.nyx-still) .nyx-s{animation:nyup .8s cubic-bezier(.16,1,.3,1) 4.05s both}
 }
 @media (prefers-reduced-motion:reduce){.ny-u,.ny-gone,.ny-b b,.ny-glow,.ny .ny-k,.nyx{transition:none}}
 :root[data-perf="low"] :is(.ny-u,.ny-gone,.ny-b b,.ny-glow,.ny-k){transition:none}
@@ -86,6 +91,11 @@
 @keyframes nyin{from{opacity:0}}
 @keyframes nyflash{from{opacity:.85}}
 @keyframes nypop{from{transform:scale(.6);opacity:0}}
-@keyframes nyold{to{transform:translateY(-105%)}}
-@keyframes nynew{from{transform:translateY(105%)}}
+/* 6, 7, 6 and 7 for good: the digits and the hands turn at the same moments, so keep their percentages the same (1% is 40 ms).
+   The left hand is up on a 6, the right one on a 7 (--ny-d); one turn suits both hands, as a pair of scales tips. Two small swings, and they drop away */
+@keyframes nyold{0%,15%,45%,53%{transform:none}26%,34%,64%,100%{transform:translateY(-105%)}}
+@keyframes nynew{0%,15%,45%,53%{transform:translateY(105%)}26%,34%,64%,100%{transform:none}}
+@keyframes nyhand{0%{opacity:0;transform:translateY(60%)}
+  10%,15%,45%,53%{opacity:1;transform:translateY(calc(var(--ny-d)*-19%)) rotate(6deg)}26%,34%,64%,69%{opacity:1;transform:translateY(calc(var(--ny-d)*19%)) rotate(-6deg)}
+  77%{transform:translateY(calc(var(--ny-d)*-8%)) rotate(2deg)}85%{opacity:1;transform:translateY(calc(var(--ny-d)*6%)) rotate(-2deg)}94%,100%{opacity:0;transform:translateY(50%)}}
 @keyframes nyup{from{opacity:0;transform:translateY(28px)}}

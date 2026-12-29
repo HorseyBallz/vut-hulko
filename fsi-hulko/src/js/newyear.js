@@ -137,7 +137,16 @@ function paint(){
   }
 }
 
-/* midnight: the year rolls over from 2026 to 2027 under fireworks, then the page comes back. A click or Esc closes it */
+/* the two hands of the "six, seven" gesture: palms up, seen from the front, weighing the two numbers. One hand is drawn, the CSS mirrors the other.
+   The fingers are thick round lines, first in the outline's colour and wider, then in yellow, so palm and fingers get one outline around them */
+const HAND=(()=>{
+  const limbs=(c,k)=>["19M96 80Q58 74 42 38","19M84 90Q42 84 20 52","18M80 102Q38 104 9 77","17M84 114Q46 122 16 105","21M130 88Q134 62 120 38"].map(l=>`<path stroke="${c}" stroke-width="${+l.slice(0,2)+k}" d="${l.slice(2)}"/>`).join("");
+  const palm='d="M92 72Q74 84 76 106Q84 130 122 140L164 118Q160 88 136 74Q112 64 92 72Z"',cuff='d="M119 144L169 121"',ink="#5a2a0c",skin="#ffcb3d";
+  return `<i><svg viewBox="-6 22 200 174"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path fill="#d93a5e" stroke="${ink}" stroke-width="5" d="M122 142L168 122L190 172Q166 190 142 190Z"/><path stroke="${ink}" stroke-width="27" ${cuff}/><path stroke="#f3f8ff" stroke-width="18" ${cuff}/>${limbs(ink,9)}<path fill="${ink}" stroke="${ink}" stroke-width="9" ${palm}/>${limbs(skin,0)}<path fill="${skin}" ${palm}/><ellipse cx="112" cy="101" rx="26" ry="14" fill="#f6b534" transform="rotate(10 112 101)"/><path stroke="#b86a12" stroke-width="4" d="M116 82Q142 88 142 116"/></g></svg></i>`;
+})();
+
+/* midnight: the year rolls over from 2026 to 2027 under fireworks while the hands weigh 6 against 7, the wish takes
+   their place, then the page comes back. A click or Esc closes it */
 let over=null;
 function party(){
   if(over)return;
@@ -146,7 +155,7 @@ function party(){
   o.innerHTML=`<canvas aria-hidden="true"></canvas><div class="nyx-in" role="status"></div><button type="button" class="nyx-x" aria-label="${t.x}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`;
   document.body.append(o);
   // filled a moment later, so a screen reader hears the wish as news
-  setTimeout(()=>{o.querySelector(".nyx-in").innerHTML=`<p class="nyx-y" aria-hidden="true">202<span><i>6</i><i>7</i></span></p><p class="nyx-w">${t.w}</p><p class="nyx-s">${t.b}</p>`},60);
+  setTimeout(()=>{o.querySelector(".nyx-in").innerHTML=`<p class="nyx-y" aria-hidden="true">202<span><i>6</i><i>7</i></span></p><div class="nyx-m">${still?"":`<div class="nyx-h" aria-hidden="true">${HAND+HAND}</div>`}<div><p class="nyx-w">${t.w}</p><p class="nyx-s">${t.b}</p></div></div>`},60);
   const stop=still?()=>{}:fireworks(o.querySelector("canvas"));
   const close=()=>{if(over!==o)return;over=null;clearTimeout(timer);removeEventListener("keydown",key,true);o.classList.add("nyx-out");setTimeout(()=>{stop();o.remove()},still?0:700)};
   const key=e=>{if(e.key==="Escape"){e.stopPropagation();close()}},timer=setTimeout(close,16000);

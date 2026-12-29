@@ -13,7 +13,7 @@ const codeOf=e=>CODENAMES[parseInt(e.v,10)];
    fixed, each item [English, Slovak, Czech] */
 const CHANGELOG=[
  {v:"1.1.9",d:"2026-12-28",t:["New Year countdown","Odpočítavanie do nového roka","Odpočet do nového roku"],
-  n:[["A live countdown to 2027 from 30 December, with fireworks at midnight. Turn it off in Settings → Appearance → Christmas","Živé odpočítavanie do roku 2027 od 30. decembra, o polnoci s ohňostrojom. Vypneš ho v Nastavenia → Zobrazenie → Vianoce","Živý odpočet do roku 2027 od 30. prosince, o půlnoci s ohňostrojem. Vypneš ho v Nastavení → Zobrazení → Vánoce"]]},
+  n:[["A live countdown to 2027 from 30 December, with fireworks at midnight. It beats harder as midnight comes closer, and the speaker button adds ticking. Turn it off in Settings → Appearance → Christmas","Živé odpočítavanie do roku 2027 od 30. decembra, o polnoci s ohňostrojom. Čím bližšie je polnoc, tým silnejšie pulzuje, a tlačidlo s reproduktorom pridá tikanie. Vypneš ho v Nastavenia → Zobrazenie → Vianoce","Živý odpočet do roku 2027 od 30. prosince, o půlnoci s ohňostrojem. Čím blíž je půlnoc, tím silněji pulzuje, a tlačítko s reproduktorem přidá tikání. Vypneš ho v Nastavení → Zobrazení → Vánoce"]]},
  {v:"1.1.8",d:"2026-12-27",t:["Post-Christmas update","Povianočná aktualizácia","Povánoční aktualizace"],
   f:[["A maximum with a decimal can be typed: 7.5 no longer becomes 75","Maximum s desatinným číslom sa dá napísať: zo 7,5 už nie je 75","Maximum s desetinným číslem jde napsat: ze 7,5 už není 75"],
      ["Hulko opens again on iPhones and Macs with Safari older than 16.4","Hulko sa znova otvorí na iPhonoch a Macoch so Safari starším ako 16.4","Hulko se znovu otevře na iPhonech a Macích se Safari starším než 16.4"],

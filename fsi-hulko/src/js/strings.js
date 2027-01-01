@@ -74,7 +74,7 @@ const T={
   note1S:"Year 1 needs 30 credits in total. If you passed 15 in winter, you need 15 more this summer.",
   noteY:"From year 2 the minimum is 30 credits per year. Winter and summer count together.",
   advT:"Advent calendar",advLeft:n=>`${n} day${n>1?"s":""} until Christmas Eve`,advXmas:"Merry Christmas!",
-  xmasT:"Christmas",xmasD:"Snow, lights, the hat and the advent calendar",xsnow:"Snow",xlights:"Lights",xhat:"Hat on the logo",xadvent:"Advent calendar",xadventD:"Opens by itself once a day until the 24th",xnewyear:"New Year countdown",xnewyearD:"29 December to 1 January, with fireworks at midnight"},
+  xmasT:"Christmas",xmasD:"Snow, lights, the hat and the advent calendar",xsnow:"Snow",xlights:"Lights",xhat:"Hat on the logo",xadvent:"Advent calendar",xadventD:"Opens by itself once a day until the 24th",xnewyear:"New Year countdown",xnewyearD:"29 December to 3 January, with fireworks at midnight"},
  sk:{title:"Hulko",sub:"Študijný index · Bakalársky program Informačné technológie · BIT",
   done:"hotovo",of:"zo 180 kreditov",inprog:"prebieha tento semester",
   
@@ -149,7 +149,7 @@ const T={
   note1S:"V 1. ročníku treba spolu 30 kreditov. Ak si v zime získal 15, v lete potrebuješ ďalších 15.",
   noteY:"Od 2. ročníka je minimum 30 kreditov za ročník. Zimný a letný semester sa sčítavajú.",
   advT:"Adventný kalendár",advLeft:n=>`Do Štedrého dňa ${n===1?"zostáva 1 deň":n<5?`zostávajú ${n} dni`:`zostáva ${n} dní`}`,advXmas:"Veselé Vianoce!",
-  xmasT:"Vianoce",xmasD:"Sneh, svetielka, čiapka a adventný kalendár",xsnow:"Sneh",xlights:"Svetielka",xhat:"Čiapka na logu",xadvent:"Adventný kalendár",xadventD:"Otvorí sa sám raz denne až do 24.",xnewyear:"Odpočítavanie do nového roka",xnewyearD:"Od 29. decembra do 1. januára, o polnoci s ohňostrojom"}
+  xmasT:"Vianoce",xmasD:"Sneh, svetielka, čiapka a adventný kalendár",xsnow:"Sneh",xlights:"Svetielka",xhat:"Čiapka na logu",xadvent:"Adventný kalendár",xadventD:"Otvorí sa sám raz denne až do 24.",xnewyear:"Odpočítavanie do nového roka",xnewyearD:"Od 29. decembra do 3. januára, o polnoci s ohňostrojom"}
 };
 // strings for the features added later (what-if slider, average, notes, up next, …)
 Object.assign(T.en,{
